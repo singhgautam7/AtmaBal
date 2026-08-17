@@ -2,6 +2,8 @@
 
 > "Inner strength; the courage to stand for yourself."
 
+[Live link](http://atmabal.in/)
+
 A calm, editorial reference tool for women in India — to understand what local
 crime data actually says, know their rights in plain language, and find real
 help. **Motivator, not shelter.** Multi-city by design, launching with Bengaluru,
