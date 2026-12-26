@@ -1,4 +1,7 @@
 import { ImageResponse } from 'next/og';
+import { pageI18n } from '@/i18n/server';
+
+const meta = pageI18n('en').t('meta');
 
 /**
  * Branded link-preview card (WhatsApp / Instagram / Snapchat / X).
@@ -12,7 +15,7 @@ import { ImageResponse } from 'next/og';
 // Generated once at build time (required for `output: export`).
 export const dynamic = 'force-static';
 
-export const alt = 'Atma Bal - know your rights, find help';
+export const alt = meta('share.title');
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -42,26 +45,17 @@ export default function OgImage() {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 26 }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={DIYA} width={92} height={92} alt="" />
-          <div style={{ fontSize: 40, fontWeight: 700, color: '#3A2E26', letterSpacing: -0.5 }}>
-            Atma Bal
-          </div>
+          <div style={{ fontSize: 40, fontWeight: 700, color: '#2a2420' }}>{meta('brand')}</div>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
-          <div style={{ fontSize: 74, fontWeight: 700, color: '#BE5A38', lineHeight: 1.05, letterSpacing: -1.5, maxWidth: 940 }}>
-            Know your rights. Find help.
+          <div style={{ fontSize: 64, fontWeight: 700, color: '#ad4f2f', lineHeight: 1.1, maxWidth: 940 }}>
+            {meta('share.title')}
           </div>
-          <div style={{ fontSize: 33, color: '#6B5A4C', lineHeight: 1.3, maxWidth: 900 }}>
-            Understand crime in your city, know your legal options, and find verified
-            helplines and stations. For women in India.
+          <div style={{ fontSize: 33, color: '#5e554c', lineHeight: 1.3, maxWidth: 900 }}>
+            {meta('share.description')}
           </div>
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 26, color: '#8A7A6C' }}>
-          <div style={{ width: 12, height: 12, borderRadius: 12, background: '#BE5A38', display: 'flex' }} />
-          We store nothing you do here. Everything runs on your device.
         </div>
       </div>
     ),

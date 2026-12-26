@@ -1,95 +1,113 @@
-import { setRequestLocale } from 'next-intl/server';
-import { useTranslations } from 'next-intl';
-import type { ComponentType } from 'react';
-import { SiteHeader } from '@/components/layout/site-header';
-import { TrustFooter } from '@/components/layout/trust-footer';
-import { LocaleLink } from '@/components/layout/locale-link';
-import {
-  IconChart,
-  IconRights,
-  IconHelp,
-  IconHeart,
-  IconShield,
-  IconChevronRight,
-} from '@/components/icons';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import type { CSSProperties, ReactNode } from 'react';
+import { IconChevronRight, IconDrop, IconSearch, IconShield, IconWind } from '@/components/icons';
+import { PageShell } from '@/components/layout/page-shell';
+import { CallButton } from '@/components/ui/call-button';
+import { pageI18n, pageMetadata } from '@/i18n/server';
+import { cn } from '@/lib/cn';
 
-export default async function HomePage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await params;
-  setRequestLocale(locale);
-  return (
-    <div className="flex min-h-screen flex-col">
-      <SiteHeader />
-      <Hero />
-      <TrustFooter />
-    </div>
-  );
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const i18n = pageI18n((await params).locale, ['home']);
+  const meta = i18n.t('meta');
+  return pageMetadata(i18n, ['home'], '', {
+    title: meta('pages.home.title'),
+    description: meta('pages.home.description'),
+  });
 }
 
-const ENTRIES: {
-  key: 'crime' | 'options' | 'help' | 'tools' | 'overwhelmed';
-  href: string;
-  Icon: ComponentType<{ size?: number }>;
-}[] = [
-  { key: 'crime', href: '/crime', Icon: IconChart },
-  { key: 'options', href: '/options', Icon: IconRights },
-  { key: 'help', href: '/map?city=bengaluru', Icon: IconHelp },
-  { key: 'tools', href: '/tools', Icon: IconShield },
-  { key: 'overwhelmed', href: '/grounding', Icon: IconHeart },
-];
+export default async function HomePage({ params }: Props) {
+  const i18n = pageI18n((await params).locale, ['home']);
+  const t = i18n.t('home');
+  const c = i18n.t('common');
+  const href = (route: string) => `/${i18n.locale}/${route}/`;
 
-function Hero() {
-  const t = useTranslations('hero');
+  const card = (route: string, key: string, icon: ReactNode, tone: string, order: number) => (
+    <Link
+      style={{ '--i': order } as CSSProperties}
+      href={href(route)}
+      prefetch={false}
+      className={cn(
+        'press rise flex min-h-[84px] items-center gap-3 rounded-lg px-3.5 py-3 text-ink lg:min-h-[100px] lg:flex-1 lg:gap-5 lg:px-6',
+        tone,
+      )}
+    >
+      {icon}
+      <span className="flex flex-1 flex-col gap-0.5">
+        <span className="title-card text-[20px] lg:text-[24px]">{t(`cards.${key}.title`)}</span>
+        <span className="leading-snug text-ink-soft">{t(`cards.${key}.text`)}</span>
+      </span>
+      <IconChevronRight className="hidden flex-none lg:block" />
+    </Link>
+  );
+
+  const links = [
+    ['helping', c('nav.helping')],
+    ['travel', c('nav.travel')],
+    ['map', t('links.map')],
+    ['work', c('nav.work')],
+    ['under18', c('nav.under18')],
+    ['crime', c('nav.crime')],
+  ] as const;
+
   return (
-    <main id="main" className="mx-auto w-full max-w-[1100px] flex-1 px-5 sm:px-8">
-      <div className="grid items-center gap-10 py-12 sm:py-16 md:grid-cols-[1.05fr_0.95fr] md:gap-12">
-        {/* Statement */}
-        <div>
-          <div className="text-[13px] font-semibold uppercase tracking-[0.14em] text-accent-deep">
-            {t('eyebrow')}
+    <PageShell i18n={i18n} page="" helpStrip="home">
+      <div className="flex flex-col gap-3 lg:gap-[18px]">
+        <h1 className="title-page rise mb-0.5">{t('title')}</h1>
+
+        <div className="flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:gap-4">
+          <section className="flex flex-col justify-between gap-3.5 rounded-lg bg-emergency px-4 pb-4 pt-[18px] text-on-emergency lg:gap-5 lg:px-[30px] lg:pb-[26px] lg:pt-7">
+            <Link
+              href={href('unsafe')}
+              prefetch={false}
+              className="flex items-start justify-between gap-3 text-on-emergency"
+            >
+              <span className="flex flex-col gap-1">
+                <span className="title-card lg:text-[36px]">{t('unsafe.title')}</span>
+                <span className="leading-snug lg:text-[18px]">{t('unsafe.text')}</span>
+              </span>
+              <IconChevronRight size={24} strokeWidth={2} className="mt-1 flex-none" />
+            </Link>
+            <CallButton id="emergency" variant="hero" />
+          </section>
+
+          <div className="flex flex-col gap-3">
+            {card('options', 'options', <IconShield size={30} className="flex-none text-accent-deep" />, 'bg-accent-soft', 1)}
+            {card('periods', 'periods', <IconDrop size={30} className="flex-none text-accent-deep" />, 'bg-accent-soft', 2)}
+            {card('calm', 'calm', <IconWind size={30} className="flex-none text-teal" />, 'bg-teal-soft', 3)}
           </div>
-          <h1 className="mt-4 max-w-[460px] font-display text-[32px] font-normal leading-[1.28] text-ink sm:text-[40px]">
-            {t('title')}
-          </h1>
-          <p className="mt-5 max-w-[460px] text-[16px] leading-relaxed text-ink-soft sm:text-[17px]">
-            {t('lede')}
-          </p>
-          <p className="mt-5 text-[14px] text-ink-faint">{t('cityNote')}</p>
         </div>
 
-        {/* Entry cards */}
-        <div className="flex flex-col gap-3">
-          {ENTRIES.map(({ key, href, Icon }) => (
-            <LocaleLink
-              key={key}
-              href={href}
-              className="group flex items-center gap-4 rounded-md border border-line bg-surface px-5 py-[18px] text-ink transition-colors hover:border-accent-line hover:bg-accent-soft"
+        {/* A link, not a form: a typed search must never end up in the address. */}
+        <Link
+          href={href('search')}
+          prefetch={false}
+          className="mt-3 flex min-h-[52px] items-center gap-2.5 rounded-pill border-[1.5px] border-line-control bg-surface px-4 text-ink-faint lg:hidden"
+        >
+          <IconSearch size={20} strokeWidth={1.8} />
+          {c('header.searchAll')}
+        </Link>
+
+        <nav
+          aria-label={c('header.more')}
+          style={{ '--i': 4 } as CSSProperties}
+          className="rise rounded-lg border border-line bg-surface px-4 py-1 lg:grid lg:grid-cols-3 lg:gap-3 lg:border-0 lg:bg-transparent lg:p-0"
+        >
+          {links.map(([route, label]) => (
+            <Link
+              key={route}
+              href={href(route)}
+              prefetch={false}
+              className="flex min-h-14 items-center justify-between gap-3 border-b border-line text-[17px] font-medium text-ink last:border-b-0 lg:rounded-md lg:border lg:border-line-strong lg:bg-surface lg:px-[18px] lg:last:border-b"
             >
-              <span className="flex h-[46px] w-[46px] flex-none items-center justify-center rounded-xl bg-accent-soft text-accent-deep">
-                <Icon size={22} />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block font-display text-[19px] font-medium leading-tight">
-                  {t(`entries.${key}.title`)}
-                </span>
-                <span className="mt-0.5 block text-[14px] leading-snug text-ink-soft">
-                  {t(`entries.${key}.desc`)}
-                </span>
-              </span>
-              <IconChevronRight
-                size={20}
-                className="flex-none text-ink-faint transition-transform group-hover:translate-x-0.5"
-              />
-            </LocaleLink>
+              {label}
+              <IconChevronRight size={18} strokeWidth={2} className="flex-none text-ink-faint" />
+            </Link>
           ))}
-          <p className="mt-1 px-1 text-[12.5px] leading-snug text-ink-faint">
-            {t('reassurance')}
-          </p>
-        </div>
+        </nav>
       </div>
-    </main>
+    </PageShell>
   );
 }

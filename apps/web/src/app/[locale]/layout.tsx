@@ -1,20 +1,19 @@
 import type { ReactNode } from 'react';
-import { notFound } from 'next/navigation';
-import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, setRequestLocale } from 'next-intl/server';
-import { isLocale, isLocaleReady, locales, type Locale } from '@/i18n/routing';
-import { LocaleNotice } from '@/components/layout/locale-notice';
+import '@/styles/globals.css';
+import { SwRegister } from '@/components/sw-register';
+import { getLanguage, locales } from '@/i18n/routing';
+import { fontClass } from '../fonts';
+import { THEME_SCRIPT, rootMetadata, rootViewport } from '../metadata';
+
+export const metadata = rootMetadata;
+export const viewport = rootViewport;
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-/**
- * Locale segment - providers only. The document shell lives in the root layout;
- * here we set the request locale (for static rendering), load the (English-
- * fallback) messages, and show the "not yet in this language" notice for any
- * not-ready locale.
- */
+/** Root layout of every page under a language. */
 export default async function LocaleLayout({
   children,
   params,
@@ -23,16 +22,21 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  if (!isLocale(locale)) notFound();
-
-  setRequestLocale(locale);
-  const messages = await getMessages();
-  const ready = isLocaleReady(locale as Locale);
-
   return (
-    <NextIntlClientProvider messages={messages}>
-      {!ready && <LocaleNotice locale={locale as Locale} />}
-      {children}
-    </NextIntlClientProvider>
+    <html
+      lang={locale}
+      dir={getLanguage(locale)?.direction ?? 'ltr'}
+      className={fontClass(locale)}
+      data-theme="light"
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body>
+        {children}
+        <SwRegister />
+      </body>
+    </html>
   );
 }

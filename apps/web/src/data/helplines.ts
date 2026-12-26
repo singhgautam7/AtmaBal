@@ -1,123 +1,67 @@
 /**
- * National helpline directory. Numbers are India-wide short codes / official
- * lines. Each carries a last_verified date; where a number could not be
- * confidently verified, lastVerified is null and the UI flags it for re-check
- * before launch (never presented as verified).
- *
- * Structured data (English now) so hi/kn can be translated later.
+ * The only place phone numbers live. Names and descriptions are text, in
+ * locales/<lang>/helplines.json under `lines.<id>`.
  */
-export type HelpCategory =
+export type HelplineId =
   | 'emergency'
-  | 'domestic_violence'
   | 'women'
-  | 'cyber'
-  | 'senior'
   | 'child'
-  | 'mental_health'
-  | 'legal_aid';
+  | 'cyber'
+  | 'ncw'
+  | 'mental'
+  | 'legalAid';
+
+export type HelpCategory = 'emergency' | 'women' | 'child' | 'online' | 'legal' | 'mental';
 
 export interface Helpline {
-  id: string;
-  name: string;
+  id: HelplineId;
+  /** As shown. */
   number: string;
+  /** Digits only, for tel: links. */
+  dial: string;
   categories: HelpCategory[];
-  whatFor: string;
-  /** ISO date, or null if it could not be confidently verified (flagged). */
-  lastVerified: string | null;
+  /** Full-length number for networks where the short code fails. */
+  fallback?: { number: string; dial: string; sourceUrl: string };
+  sourceTitle: string;
+  sourceUrl: string;
+  checkedOn: string;
 }
 
-export const CATEGORY_LABELS: Record<HelpCategory, string> = {
-  emergency: 'Emergency',
-  domestic_violence: 'Domestic violence',
-  women: "Women's helpline",
-  cyber: 'Cyber crime',
-  senior: 'Senior citizens',
-  child: 'Children',
-  mental_health: 'Mental health',
-  legal_aid: 'Legal aid',
-};
+const PIB = 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=';
+const NCW_FACTSHEET = 'https://pib.gov.in/FactsheetDetails.aspx?Id=150678';
+const TELE_MANAS = `${PIB}2188003`;
 
-const V = '2026-07-26';
+const line = (
+  id: HelplineId,
+  number: string,
+  categories: HelpCategory[],
+  sourceTitle: string,
+  sourceUrl: string,
+  fallback?: { number: string; sourceUrl: string },
+): Helpline => ({
+  id,
+  number,
+  dial: number.replace(/\D/g, ''),
+  categories,
+  fallback: fallback && { ...fallback, dial: fallback.number.replace(/\D/g, '') },
+  sourceTitle,
+  sourceUrl,
+  checkedOn: '2026-12-26',
+});
 
-export const HELPLINES: Helpline[] = [
-  {
-    id: 'emergency-112',
-    name: 'Emergency Response Support System',
-    number: '112',
-    categories: ['emergency'],
-    whatFor: 'One number for any emergency - police, fire, ambulance - across India.',
-    lastVerified: V,
-  },
-  {
-    id: 'police-100',
-    name: 'Police',
-    number: '100',
-    categories: ['emergency'],
-    whatFor: 'Direct police line, if you cannot reach 112.',
-    lastVerified: V,
-  },
-  {
-    id: 'women-181',
-    name: 'Women Helpline (181)',
-    number: '181',
-    categories: ['women', 'domestic_violence'],
-    whatFor: 'Women in distress, including domestic violence - support, referrals and rescue.',
-    lastVerified: V,
-  },
-  {
-    id: 'ncw',
-    name: 'National Commission for Women',
+/** Only numbers an official page shows. `checkedOn` is when that page was opened. */
+export const HELPLINES: Record<HelplineId, Helpline> = {
+  emergency: line('emergency', '112', ['emergency'], 'Emergency Response Support System, PIB', `${PIB}1910101`),
+  women: line('women', '181', ['women', 'emergency'], 'Women Helpline, PIB', `${PIB}1910101`),
+  child: line('child', '1098', ['child'], 'Child Helpline, Ministry of Women and Child Development', 'https://wcd.gov.in/child/child-helpline'),
+  cyber: line('cyber', '1930', ['online'], 'Cyber fraud helpline, PIB (Ministry of Home Affairs)', `${PIB}1814120`),
+  ncw: line('ncw', '14490', ['women', 'legal'], 'National Commission for Women', 'https://www.ncw.gov.in/', {
     number: '7827170170',
-    categories: ['women', 'domestic_violence'],
-    whatFor: 'Complaints and guidance on crimes and discrimination against women.',
-    lastVerified: null, // exact current number to be re-confirmed before launch
-  },
-  {
-    id: 'cyber-1930',
-    name: 'Cyber Crime Helpline',
-    number: '1930',
-    categories: ['cyber'],
-    whatFor: 'Report online financial fraud and cyber crime, including image-based abuse.',
-    lastVerified: V,
-  },
-  {
-    id: 'child-1098',
-    name: 'Childline',
-    number: '1098',
-    categories: ['child'],
-    whatFor: 'Children in need of care and protection - 24x7.',
-    lastVerified: V,
-  },
-  {
-    id: 'senior-14567',
-    name: 'Elderline',
-    number: '14567',
-    categories: ['senior'],
-    whatFor: 'Senior citizens - emotional support, abuse, and access to services.',
-    lastVerified: V,
-  },
-  {
-    id: 'telemanas-14416',
-    name: 'Tele-MANAS',
-    number: '14416',
-    categories: ['mental_health'],
-    whatFor: 'Free 24x7 mental-health support in multiple languages.',
-    lastVerified: V,
-  },
-  {
-    id: 'kiran',
-    name: 'KIRAN Mental Health Helpline',
-    number: '1800-599-0019',
-    categories: ['mental_health'],
-    whatFor: 'Mental-health support, distress and crisis - toll-free, 24x7.',
-    lastVerified: V,
-  },
-  {
-    id: 'nalsa-15100',
-    name: 'NALSA Legal Aid',
-    number: '15100',
-    categories: ['legal_aid'],
-    whatFor: 'Free legal aid and advice through Legal Services Authorities.',
-    lastVerified: V,
-  },
-];
+    sourceUrl: NCW_FACTSHEET,
+  }),
+  mental: line('mental', '14416', ['mental'], 'Tele MANAS, PIB (Ministry of Health)', TELE_MANAS, {
+    number: '1-800-891-4416',
+    sourceUrl: TELE_MANAS,
+  }),
+  legalAid: line('legalAid', '15100', ['legal'], 'National Legal Services Authority', 'https://nalsa.gov.in/'),
+};

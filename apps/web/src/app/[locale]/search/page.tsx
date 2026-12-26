@@ -1,23 +1,35 @@
-import { setRequestLocale } from 'next-intl/server';
-import { SiteHeader } from '@/components/layout/site-header';
-import { TrustFooter } from '@/components/layout/trust-footer';
+import type { Metadata } from 'next';
+import { PageShell } from '@/components/layout/page-shell';
 import { SiteSearch } from '@/components/tools/site-search';
+import { CallButton } from '@/components/ui/call-button';
+import { LinkList, pageLink } from '@/components/ui/link-list';
+import { namespacesFor } from '@/data/guides';
+import { pageI18n, pageMetadata } from '@/i18n/server';
 
-export default async function SearchPage({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
-  setRequestLocale(locale);
+const MAIN = ['unsafe', 'options', 'guides', 'helplines'];
+const NS = ['search', ...namespacesFor(MAIN)];
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  return pageMetadata(pageI18n((await params).locale, NS), NS, 'search');
+}
+
+export default async function SearchPage({ params }: Props) {
+  const i18n = pageI18n((await params).locale, NS);
+  const t = i18n.t('search');
   return (
-    <div className="flex min-h-screen flex-col">
-      <SiteHeader />
-      <main id="main" className="mx-auto w-full max-w-[680px] flex-1 px-5 py-10 sm:px-8">
-        <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-accent-deep">Search</span>
-        <h1 className="mt-2 font-display text-[28px] font-normal leading-tight text-ink">Search Atma Bal</h1>
-        <p className="mt-2 text-[14px] leading-relaxed text-ink-soft">
-          Find a right, a tool, a guide or a helpline. Everything runs on your device.
-        </p>
-        <SiteSearch />
-      </main>
-      <TrustFooter />
-    </div>
+    <PageShell i18n={i18n} page="search" client={['search']}>
+      <div className="flex max-w-[700px] flex-col gap-4 text-[17px]">
+        <h1 className="title-page">{t('title')}</h1>
+        <p>{t('intro')}</p>
+        {/* The index is in the page's real language, which may be English. */}
+        <SiteSearch locale={i18n.locale} focus>
+          <h2 className="title-section">{t('main')}</h2>
+          <LinkList items={MAIN.map((route) => pageLink(i18n, route))} />
+          <CallButton id="emergency" variant="row" />
+          <CallButton id="women" variant="row" />
+        </SiteSearch>
+      </div>
+    </PageShell>
   );
 }

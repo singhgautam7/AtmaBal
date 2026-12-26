@@ -1,0 +1,189 @@
+{
+  "_meta": {
+    "kind": "medical",
+    "complete": true,
+    "reviewed": false
+  },
+  "hub": {
+    "title": "My body",
+    "intro": "Plain answers about your body and your choices. Read what you need."
+  },
+  "guides": {
+    "hpv": {
+      "title": "HPV vaccine",
+      "card": "Free for girls aged {bodyHpvAge}",
+      "answer": "Girls aged {bodyHpvAge} can get one dose free at government health facilities. It helps prevent cervical cancer.",
+      "sections": {
+        "who": {
+          "title": "Who and where",
+          "items": {
+            "age": "The free programme is for girls aged {bodyHpvAge}.",
+            "where": "Go to a government health facility that gives the vaccine. Ask a health worker which one is near you.",
+            "register": "You can walk in, register on U-WIN, or ask a health worker to register you.",
+            "dose": "It is a single dose.",
+            "older": "If you are older, ask a doctor what is right for you."
+          }
+        },
+        "prevents": {
+          "title": "What it prevents",
+          "body": "The vaccine protects against the types of HPV that cause most cervical cancer. HPV is a very common virus."
+        },
+        "before": {
+          "title": "On the day",
+          "items": {
+            "eat": "Eat something first. Do not go on an empty stomach.",
+            "wait": "Stay for {bodyHpvWait} minutes after the dose.",
+            "tell": "Tell the staff if you are ill, pregnant, allergic to yeast, have reacted to a vaccine before, or have had an HPV vaccine."
+          }
+        },
+        "effects": {
+          "title": "Common side effects",
+          "body": "These are usually mild and do not last long.",
+          "items": {
+            "arm": "Pain or swelling where the injection was given",
+            "head": "Headache or dizziness",
+            "temp": "A high temperature",
+            "sick": "Feeling sick or tired"
+          }
+        }
+      },
+      "doctor": {
+        "title": "Get help",
+        "items": {
+          "allergy": "A severe allergic reaction is very rare. If breathing or swallowing is hard, your lips, tongue, throat or face swell, or you feel faint, call {tel_emergency} or tell the staff at once."
+        }
+      },
+      "more": {
+        "screening": {
+          "q": "Do I still need screening later?",
+          "a": "Yes. The vaccine does not stop every case. The World Health Organization advises cervical screening from age {bodyScreenAge}, even after vaccination. Ask a doctor when to start."
+        }
+      }
+    },
+    "abortion": {
+      "title": "Abortion and the law",
+      "card": "What the law allows, and your privacy",
+      "answer": "Abortion is legal in India in the situations the law lists. A registered doctor must do it, at an approved place.",
+      "care": {
+        "title": "After an abortion, get care now if you have",
+        "items": {
+          "bleed": "Heavy bleeding",
+          "fever": "Fever",
+          "pain": "Severe pain in the stomach",
+          "faint": "Fainting, a swollen belly or bad vomiting",
+          "call": "Go to a hospital, or call {tel_emergency}."
+        }
+      },
+      "sections": {
+        "weeks": {
+          "title": "How far along",
+          "items": {
+            "one": "Up to {bodyMtpWeeksOne} weeks: one doctor’s opinion is needed.",
+            "two": "From {bodyMtpWeeksOne} to {bodyMtpWeeksTwo} weeks: two doctors must agree, and only for the groups listed below.",
+            "board": "After {bodyMtpWeeksTwo} weeks: a state Medical Board can allow it for a serious problem found in the baby. Courts have also allowed it in some other cases. For free legal help, call {tel_legalAid} soon.",
+            "life": "If it is needed at once to save your life, a doctor can act at any stage."
+          }
+        },
+        "reasons": {
+          "title": "Reasons the law accepts",
+          "body": "A doctor must believe in good faith that going on would risk your life or seriously harm your physical or mental health, or that there is a serious risk for the baby. Pregnancy after rape is presumed to be serious harm to mental health. Up to {bodyMtpWeeksOne} weeks, pregnancy after failed contraception can also count."
+        },
+        "groups": {
+          "title": "Who can, from {bodyMtpWeeksOne} to {bodyMtpWeeksTwo} weeks",
+          "items": {
+            "assault": "Survivors of sexual assault, rape or incest, including by a husband",
+            "minor": "Girls under {bodyAdultAge}",
+            "status": "A change in marital status during the pregnancy, such as divorce or being widowed",
+            "disability": "Women with a major physical disability, mental illness or intellectual disability",
+            "other": "A serious problem in the baby, or a disaster or emergency declared by the government"
+          }
+        },
+        "consent": {
+          "title": "Consent and privacy",
+          "items": {
+            "adult": "If you are {bodyAdultAge} or older, the law asks for your consent. It does not ask for a husband’s, partner’s or parent’s.",
+            "guardian": "Under {bodyAdultAge}, or for a woman with a mental illness, a guardian must agree in writing.",
+            "private": "The doctor must not reveal your name or details, except to someone the law allows. This is section {bodyMtpSection} of the Act."
+          }
+        },
+        "safe": {
+          "title": "Stay safe",
+          "body": "Do not take abortion tablets without a doctor. Even early on, up to {bodyMtpPillWeeks} weeks, the rules require a registered doctor. Use a government hospital or a place the government has approved."
+        },
+        "under18": {
+          "title": "If you are under {bodyAdultAge}",
+          "body": "You can get an abortion with a guardian’s consent. The doctor must by law tell the police about sexual activity with anyone under {bodyAdultAge}. The Supreme Court said that if you and your guardian ask, the doctor need not give your name in that report."
+        }
+      },
+      "more": {
+        "unmarried": {
+          "q": "I am not married. Does this apply to me?",
+          "a": "Yes. In {bodyXvYear} the Supreme Court said unmarried and single women are covered too. From {bodyMtpWeeksOne} to {bodyMtpWeeksTwo} weeks, this includes a big change in your life circumstances during the pregnancy."
+        },
+        "case": {
+          "q": "Must I file a police case after rape to get this?",
+          "a": "The Supreme Court said you do not need a formal legal case to use this ground. Different duties apply if you are under {bodyAdultAge}."
+        },
+        "wait": {
+          "q": "What if I have not decided?",
+          "a": "That is fine. You can see a doctor just to ask questions. The limits are counted in weeks, so asking early keeps more options open."
+        }
+      }
+    },
+    "low-cost-pads": {
+      "title": "Low cost pads",
+      "card": "₹{bodyPadPrice} a pad at Jan Aushadhi Kendras",
+      "answer": "Jan Aushadhi Kendras sell Suvidha sanitary pads at ₹{bodyPadPrice} a pad.",
+      "sections": {
+        "price": {
+          "title": "Price",
+          "body": "A pack costs about ₹{bodyPadPackLow} to ₹{bodyPadPackHigh}. Ask at the counter which packs and sizes they have today."
+        },
+        "find": {
+          "title": "How to find one",
+          "items": {
+            "app": "Use the official Jan Aushadhi Sugam app to find a Kendra near you.",
+            "map": "Our Near me page shows pharmacies. Not all of them are Jan Aushadhi Kendras.",
+            "ask": "At the shop, ask for Suvidha sanitary napkins."
+          }
+        }
+      }
+    },
+    "see-doctor": {
+      "title": "Seeing a gynaecologist",
+      "card": "What may happen, and your rights",
+      "answer": "You can see a gynaecologist about periods, pain, discharge or any worry about your body, married or not.",
+      "sections": {
+        "happens": {
+          "title": "What may happen",
+          "items": {
+            "ask": "The doctor may ask about your periods, pain and health.",
+            "exam": "They may suggest an examination or a test. Ask what it is for first.",
+            "stop": "You can ask them to stop at any time."
+          }
+        },
+        "rights": {
+          "title": "What you can ask for",
+          "body": "Most of these come from the patient rights charter published by the health ministry.",
+          "items": {
+            "woman": "If a male doctor examines you, a female person must be present.",
+            "consent": "You can ask what a test or treatment is, and agree or say no.",
+            "privacy": "You have a right to privacy, dignity and confidentiality during treatment.",
+            "second": "You can ask for a second opinion.",
+            "askfor": "You can ask for a woman doctor, or to bring someone with you. This may not always be possible."
+          }
+        },
+        "under18": {
+          "title": "If you are under {bodyAdultAge}",
+          "body": "Government adolescent health clinics are meant for girls and boys aged {bodyRkskAgeFrom} to {bodyRkskAgeTo}, married or not. Know this first: the law says anyone who knows of sexual activity with a person under {bodyAdultAge} must tell the police. This includes doctors. You can talk to Childline on {tel_child}."
+        }
+      },
+      "more": {
+        "cost": {
+          "q": "What will it cost?",
+          "a": "Ask before you start. Clinics and hospitals are meant to display their rates."
+        }
+      }
+    }
+  }
+}

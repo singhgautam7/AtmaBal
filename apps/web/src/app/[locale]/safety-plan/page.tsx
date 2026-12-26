@@ -1,40 +1,30 @@
-import { setRequestLocale } from 'next-intl/server';
-import { SiteHeader } from '@/components/layout/site-header';
-import { TrustFooter } from '@/components/layout/trust-footer';
-import { QuickExit } from '@/components/layout/quick-exit';
-import { SafeBrowsingNote } from '@/components/layout/safe-browsing-note';
+import type { Metadata } from 'next';
+import { PageShell } from '@/components/layout/page-shell';
 import { SafetyChecklist } from '@/components/tools/safety-checklist';
+import { ReviewLabel } from '@/components/tools/review-banner';
+import { pageI18n, pageMetadata } from '@/i18n/server';
 
-export default async function SafetyPlanPage({ params }: { params: Promise<{ locale: string }> }) {
+type Props = { params: Promise<{ locale: string }> };
+const NS = ['tools'];
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  setRequestLocale(locale);
+  return pageMetadata(pageI18n(locale, NS), NS, 'safety-plan');
+}
+
+export default async function SafetyPlanPage({ params }: Props) {
+  const i18n = pageI18n((await params).locale, NS);
+  const t = i18n.t('tools');
   return (
-    <div className="flex min-h-screen flex-col">
-      <div data-noprint>
-        <SiteHeader />
-      </div>
-      <main id="main" className="mx-auto w-full max-w-[760px] flex-1 px-5 py-10 sm:px-8">
-        <div data-noprint className="flex items-start justify-between gap-4">
-          <div>
-            <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-accent-deep">Safety planning</span>
-            <h1 className="mt-2 font-display text-[28px] font-normal leading-tight text-ink sm:text-[30px]">
-              A calm safety-planning checklist
-            </h1>
-            <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">
-              For when things at home feel unsafe. This is a gentle set of ideas some people find helpful -
-              for staying safer now, and for leaving safely if and when you choose to. Go at your own pace.
-            </p>
-          </div>
-          <QuickExit />
+    <PageShell i18n={i18n} page="safety-plan" client={['tools']}>
+      <div className="flex flex-col gap-4">
+        <div data-noprint className="flex max-w-[700px] flex-col gap-3">
+          <h1 className="title-page">{t('safety.title')}</h1>
+          <p className="text-[17px]">{t('safety.intro')}</p>
+          <ReviewLabel />
         </div>
         <SafetyChecklist />
-        <div data-noprint>
-          <SafeBrowsingNote className="mt-8" />
-        </div>
-      </main>
-      <div data-noprint>
-        <TrustFooter />
       </div>
-    </div>
+    </PageShell>
   );
 }

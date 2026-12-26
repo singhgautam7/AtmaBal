@@ -18,7 +18,7 @@ uv sync --extra dev          # create venv + install
 uv run atmabal init                 # create/upgrade the SQLite schema (migrations)
 uv run atmabal ingest-stations      # REAL: fetch Bengaluru stations from OSM (Overpass) + Nominatim
 uv run atmabal ingest-ncrb <pdf>    # parse an NCRB "Crime in India" city table (pdfplumber)
-uv run atmabal export               # write ../data/<city>/*.json + stations.geojson
+uv run atmabal export               # write ../data/<city>/crime.json (places: see places.py)
 uv run atmabal verify               # assert every legal/helpline/stat row has a source + review date
 uv run pytest                       # tests
 ```

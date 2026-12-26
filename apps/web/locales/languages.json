@@ -1,0 +1,15 @@
+[
+  { "code": "en", "nativeName": "English", "direction": "ltr", "ready": true },
+  { "code": "hi", "nativeName": "हिन्दी", "direction": "ltr", "ready": true },
+  { "code": "bn", "nativeName": "বাংলা", "direction": "ltr", "ready": true },
+  { "code": "mr", "nativeName": "मराठी", "direction": "ltr", "ready": true },
+  { "code": "te", "nativeName": "తెలుగు", "direction": "ltr", "ready": true },
+  { "code": "ta", "nativeName": "தமிழ்", "direction": "ltr", "ready": true },
+  { "code": "gu", "nativeName": "ગુજરાતી", "direction": "ltr", "ready": true },
+  { "code": "kn", "nativeName": "ಕನ್ನಡ", "direction": "ltr", "ready": true },
+  { "code": "ml", "nativeName": "മലയാളം", "direction": "ltr", "ready": true },
+  { "code": "pa", "nativeName": "ਪੰਜਾਬੀ", "direction": "ltr", "ready": true },
+  { "code": "or", "nativeName": "ଓଡ଼ିଆ", "direction": "ltr", "ready": true },
+  { "code": "as", "nativeName": "অসমীয়া", "direction": "ltr", "ready": true },
+  { "code": "ur", "nativeName": "اردو", "direction": "rtl", "ready": true }
+]

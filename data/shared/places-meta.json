@@ -1,0 +1,215 @@
+{
+ "lastUpdated": "2026-12-26",
+ "attribution": "Map data © OpenStreetMap contributors (ODbL)",
+ "cities": {
+  "bengaluru": {
+   "coverage": "verified",
+   "counts": {
+    "women": 8,
+    "police": 127,
+    "osc": 5,
+    "hospital": 724,
+    "washroom": 441,
+    "pharmacy": 1031
+   }
+  },
+  "ahmedabad": {
+   "coverage": "basic",
+   "counts": {
+    "women": 1,
+    "police": 29,
+    "osc": 2,
+    "hospital": 567,
+    "washroom": 41,
+    "pharmacy": 7
+   }
+  },
+  "chennai": {
+   "coverage": "basic",
+   "counts": {
+    "women": 0,
+    "police": 107,
+    "osc": 2,
+    "hospital": 615,
+    "washroom": 151,
+    "pharmacy": 309
+   }
+  },
+  "coimbatore": {
+   "coverage": "basic",
+   "counts": {
+    "women": 1,
+    "police": 33,
+    "osc": 1,
+    "hospital": 221,
+    "washroom": 28,
+    "pharmacy": 65
+   }
+  },
+  "delhi": {
+   "coverage": "basic",
+   "counts": {
+    "women": 1,
+    "police": 227,
+    "osc": 11,
+    "hospital": 774,
+    "washroom": 902,
+    "pharmacy": 467
+   }
+  },
+  "ghaziabad": {
+   "coverage": "basic",
+   "counts": {
+    "women": 0,
+    "police": 53,
+    "osc": 1,
+    "hospital": 275,
+    "washroom": 436,
+    "pharmacy": 151
+   }
+  },
+  "hyderabad": {
+   "coverage": "basic",
+   "counts": {
+    "women": 1,
+    "police": 81,
+    "osc": 2,
+    "hospital": 741,
+    "washroom": 87,
+    "pharmacy": 290
+   }
+  },
+  "indore": {
+   "coverage": "basic",
+   "counts": {
+    "women": 0,
+    "police": 16,
+    "osc": 1,
+    "hospital": 215,
+    "washroom": 266,
+    "pharmacy": 676
+   }
+  },
+  "jaipur": {
+   "coverage": "basic",
+   "counts": {
+    "women": 1,
+    "police": 22,
+    "osc": 1,
+    "hospital": 326,
+    "washroom": 47,
+    "pharmacy": 41
+   }
+  },
+  "kanpur": {
+   "coverage": "basic",
+   "counts": {
+    "women": 0,
+    "police": 7,
+    "osc": 1,
+    "hospital": 178,
+    "washroom": 24,
+    "pharmacy": 11
+   }
+  },
+  "kochi": {
+   "coverage": "basic",
+   "counts": {
+    "women": 2,
+    "police": 66,
+    "osc": 1,
+    "hospital": 174,
+    "washroom": 106,
+    "pharmacy": 303
+   }
+  },
+  "kolkata": {
+   "coverage": "basic",
+   "counts": {
+    "women": 9,
+    "police": 42,
+    "osc": 1,
+    "hospital": 191,
+    "washroom": 70,
+    "pharmacy": 128
+   }
+  },
+  "kozhikode": {
+   "coverage": "basic",
+   "counts": {
+    "women": 1,
+    "police": 37,
+    "osc": 1,
+    "hospital": 116,
+    "washroom": 30,
+    "pharmacy": 108
+   }
+  },
+  "lucknow": {
+   "coverage": "basic",
+   "counts": {
+    "women": 0,
+    "police": 21,
+    "osc": 1,
+    "hospital": 203,
+    "washroom": 23,
+    "pharmacy": 20
+   }
+  },
+  "mumbai": {
+   "coverage": "basic",
+   "counts": {
+    "women": 0,
+    "police": 125,
+    "osc": 3,
+    "hospital": 971,
+    "washroom": 321,
+    "pharmacy": 242
+   }
+  },
+  "nagpur": {
+   "coverage": "basic",
+   "counts": {
+    "women": 0,
+    "police": 29,
+    "osc": 2,
+    "hospital": 344,
+    "washroom": 24,
+    "pharmacy": 65
+   }
+  },
+  "patna": {
+   "coverage": "basic",
+   "counts": {
+    "women": 0,
+    "police": 19,
+    "osc": 1,
+    "hospital": 134,
+    "washroom": 19,
+    "pharmacy": 31
+   }
+  },
+  "pune": {
+   "coverage": "basic",
+   "counts": {
+    "women": 0,
+    "police": 72,
+    "osc": 2,
+    "hospital": 543,
+    "washroom": 83,
+    "pharmacy": 243
+   }
+  },
+  "surat": {
+   "coverage": "basic",
+   "counts": {
+    "women": 1,
+    "police": 3,
+    "osc": 1,
+    "hospital": 631,
+    "washroom": 5,
+    "pharmacy": 4
+   }
+  }
+ }
+}

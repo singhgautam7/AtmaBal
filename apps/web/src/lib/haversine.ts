@@ -18,8 +18,3 @@ export function haversineKm(
     Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) ** 2;
   return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
 }
-
-/** Format a km distance the way the UI shows it (e.g. "2.1 km"). */
-export function formatKm(km: number): string {
-  return `${km.toFixed(1)} km`;
-}

@@ -2,20 +2,14 @@
 
 import { useEffect } from 'react';
 
-/**
- * Registers the offline service worker (public/sw.js). Best-effort and silent:
- * if the browser doesn't support it, or registration fails, the site still works
- * fully online. No data is collected.
- */
+/** Registers the offline service worker for the language in the address. */
 export function SwRegister() {
   useEffect(() => {
-    if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
-    // Version the SW URL with the build id so each deploy installs a fresh SW
-    // and clears the old offline cache.
+    if (process.env.NODE_ENV !== 'production' || !('serviceWorker' in navigator)) return;
+    // The build id in the URL makes every deploy install a fresh worker.
     const v = process.env.NEXT_PUBLIC_SW_VERSION || '1';
-    const register = () => navigator.serviceWorker.register(`/sw.js?v=${v}`).catch(() => {});
-    // By the time React hydrates a static page, `load` has usually already fired,
-    // so register now if the document is ready, else wait for load.
+    const lang = window.location.pathname.split('/')[1] || 'en';
+    const register = () => navigator.serviceWorker.register(`/sw.js?v=${v}&lang=${lang}`).catch(() => {});
     if (document.readyState === 'complete') register();
     else {
       window.addEventListener('load', register);

@@ -1,39 +1,38 @@
 @import 'tailwindcss';
 @import './tokens.css';
 
-/*
- * Map the design tokens into Tailwind's theme so utilities like `bg-paper`,
- * `text-ink-soft`, `border-line`, `rounded-md`, `font-display` resolve to the
- * single source of truth in tokens.css.
- */
+/* Languages with long words: layouts stack or shrink. */
+@custom-variant long (&:lang(ta), &:lang(ml));
+
+/* Tokens as Tailwind utilities: bg-accent-fill, bg-emergency, border-line-control, shadow-help... */
 @theme inline {
   --color-canvas: var(--canvas);
   --color-paper: var(--paper);
   --color-surface: var(--surface);
-
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-ink-faint: var(--ink-faint);
-
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
-
+  --color-line-control: var(--line-control);
   --color-accent: var(--accent);
+  --color-accent-fill: var(--accent-fill);
   --color-accent-deep: var(--accent-deep);
   --color-accent-soft: var(--accent-soft);
   --color-accent-line: var(--accent-line);
-
-  --color-data-public: var(--data-public);
-  --color-data-domestic: var(--data-domestic);
-  --color-conv: var(--conv);
-  --color-acq: var(--acq);
-
-  --color-cat-3: var(--cat-3);
+  --color-on-fill: var(--on-fill);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-emergency: var(--emergency);
+  --color-on-emergency: var(--on-emergency);
   --color-cat-4: var(--cat-4);
-  --color-cat-5: var(--cat-5);
-  --color-cat-6: var(--cat-6);
-  --color-cat-7: var(--cat-7);
-  --color-cat-8: var(--cat-8);
+  --color-map-land: var(--map-land);
+  --color-map-park: var(--map-park);
+  --color-map-water: var(--map-water);
+  --color-map-street: var(--map-street);
+  --color-map-road: var(--map-road);
+  --color-map-road-edge: var(--map-road-edge);
+  --color-map-label: var(--map-label);
 
   --font-display: var(--font-display);
   --font-sans: var(--font-sans);
@@ -41,56 +40,393 @@
   --radius-lg: var(--radius-lg);
   --radius-md: var(--radius-md);
   --radius-sm: var(--radius-sm);
+  --radius-sheet: var(--radius-sheet);
+  --radius-pill: var(--radius-pill);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-pop: var(--shadow-pop);
+  --shadow-nav: var(--shadow-nav);
+  --shadow-help: var(--shadow-help);
+  --shadow-sheet: var(--shadow-sheet);
+}
+
+:root {
+  --lh-head: 1.25;
+  --lh-body: 1.45;
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 130px;
   }
 
   body {
     background: var(--paper);
     color: var(--ink);
     font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: var(--lh-body);
+    text-wrap: pretty;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
+    overflow-wrap: break-word;
+  }
+
+  ::placeholder {
+    color: var(--ink-faint);
+    opacity: 1;
+  }
+
+  /* A long label must not squash its icon. */
+  svg {
+    flex-shrink: 0;
+  }
+  [dir='rtl'] svg[data-flip] {
+    scale: -1 1;
+  }
+
+  /* Indian scripts and Urdu stand taller than Latin letters. */
+  html:not(:lang(en)) {
+    --lh-head: 1.4;
+    --lh-body: 1.65;
+    line-height: var(--lh-body);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    line-height: var(--lh-head);
+    font-weight: 600;
   }
 
   ::selection {
     background: var(--accent-soft);
   }
 
-  /* Visible, consistent focus for keyboard users (a11y — users may be
-     one-handed, at night, stressed). Never remove focus styling. */
   :focus-visible {
-    outline: 2px solid var(--focus-ring);
+    outline: 3px solid var(--focus-ring);
     outline-offset: 2px;
-    border-radius: 4px;
+  }
+  /* The emergency card is the inverse of the page: ring in its own text colour. */
+  .bg-emergency :focus-visible {
+    outline-color: var(--on-emergency);
   }
 
   a {
     color: var(--accent-deep);
     text-decoration: none;
   }
-  a:hover {
-    color: var(--accent);
+
+  button,
+  a,
+  summary {
+    -webkit-tap-highlight-color: transparent;
   }
 
-  /* Tailwind v4's preflight no longer sets a pointer cursor on buttons — restore
-     it so every button/role=button reads as clickable. */
   button:not(:disabled),
-  [role='button']:not([aria-disabled='true']),
+  summary,
   label[for],
   select {
     cursor: pointer;
   }
-  button:disabled {
-    cursor: not-allowed;
+}
+
+@layer components {
+  /* Type scale (handoff section 4). Utilities can still override. */
+  .card {
+    padding: 18px 16px;
+  }
+  .title-page {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: var(--lh-head);
+    text-wrap: balance;
+  }
+  .title-guide {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 500;
+    line-height: calc(var(--lh-head) - 0.07);
+    text-wrap: balance;
+  }
+  .title-card {
+    font-family: var(--font-display);
+    font-size: 25px;
+    font-weight: 600;
+    line-height: calc(var(--lh-head) - 0.05);
+  }
+  .title-section {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 600;
+    line-height: var(--lh-head);
+  }
+  @media (max-width: 63.99rem) {
+    .title-section:lang(ml) {
+      font-size: 19px;
+    }
+    .title-page:lang(ml),
+    .title-card:lang(ml) {
+      font-size: 22px;
+    }
+    .title-guide:lang(ml) {
+      font-size: 27px;
+    }
+  }
+  @media (min-width: 64rem) {
+    .title-page {
+      font-size: 38px;
+    }
+    .title-guide {
+      font-size: 42px;
+    }
+  }
+
+  /* A choice, chip or tile changes colour softly. Same time and curve as a press. */
+  button,
+  .choice {
+    transition:
+      color var(--dur-press) var(--ease-press),
+      background-color var(--dur-press) var(--ease-press),
+      border-color var(--dur-press) var(--ease-press);
+  }
+
+  /* Press and hover motion. */
+  .press {
+    transition:
+      transform var(--dur-press) var(--ease-press),
+      filter var(--dur-press) var(--ease-press),
+      color var(--dur-press) var(--ease-press),
+      background-color var(--dur-press) var(--ease-press),
+      border-color var(--dur-press) var(--ease-press);
+  }
+  .press:hover {
+    filter: brightness(var(--hover-brightness));
+  }
+  .press:active {
+    transform: scale(0.98);
+  }
+
+  /*
+   * Rise: pages, steps and messages fade in and move up a little. Runs once,
+   * never loops, only transform and opacity. `--i` staggers a group by 60 ms.
+   * Not on "I feel unsafe" (page-shell.tsx leaves the class out there).
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .rise {
+      animation: rise var(--dur-rise) var(--ease-rise) calc(var(--i, 0) * 60ms) backwards;
+    }
+    details.fold {
+      interpolate-size: allow-keywords;
+    }
+    details.fold::details-content {
+      block-size: 0;
+      overflow-y: clip;
+      transition:
+        block-size var(--dur-rise) var(--ease-rise),
+        content-visibility var(--dur-rise) allow-discrete;
+    }
+    details.fold[open]::details-content {
+      block-size: auto;
+    }
+    details.fold > summary > svg {
+      transition: transform var(--dur-rise) var(--ease-rise);
+    }
+  }
+
+  /* The clear button in a search box, in our colours. */
+  input[type='search']::-webkit-search-cancel-button {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    background: var(--ink-soft);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+
+  details.fold > summary {
+    list-style: none;
+  }
+  details.fold > summary::-webkit-details-marker {
+    display: none;
+  }
+  details.fold[open] > summary > svg {
+    transform: rotate(180deg);
+  }
+
+  /*
+   * Calling: chosen only by the kind of pointer. Touch devices get the dial
+   * button; everything else gets the large number to type into a phone.
+   */
+  .touch-only {
+    display: none !important;
+  }
+  .mouse-only {
+    display: flex;
+  }
+  @media (hover: none) and (pointer: coarse) {
+    .touch-only {
+      display: flex !important;
+    }
+    .mouse-only {
+      display: none !important;
+    }
+  }
+
+  /*
+   * PopSheet: a bottom sheet on phones, a panel under its button on wide screens.
+   * Slides in and out with the map sheet's time and curve.
+   */
+  .pop-sheet {
+    position: fixed;
+    inset: auto 0 0;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    max-height: 85dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0;
+    border: 0;
+    border-radius: 24px 24px 0 0;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: var(--shadow-sheet);
+  }
+  .pop-sheet::backdrop {
+    background: rgb(27 22 19 / 0.45);
+  }
+  @media (max-width: 63.99rem) {
+    html:has(.pop-sheet[open]) {
+      overflow: hidden;
+    }
+  }
+  @media (min-width: 64rem) {
+    .pop-sheet {
+      position: absolute;
+      inset: var(--pop-top) var(--pop-right) auto var(--pop-left);
+      width: max-content;
+      min-width: var(--pop-min);
+      max-height: none;
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: var(--shadow-pop);
+    }
+    .pop-sheet::backdrop {
+      background: transparent;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pop-sheet,
+    .pop-sheet::backdrop {
+      opacity: 0;
+      transition:
+        opacity var(--dur-rise) var(--ease-rise),
+        transform var(--dur-rise) cubic-bezier(0.22, 1, 0.36, 1),
+        overlay var(--dur-rise) allow-discrete,
+        display var(--dur-rise) allow-discrete;
+    }
+    .pop-sheet {
+      opacity: 1;
+      transform: translateY(100%);
+    }
+    .pop-sheet[open],
+    .pop-sheet[open]::backdrop {
+      opacity: 1;
+      transform: none;
+    }
+    @starting-style {
+      .pop-sheet[open] {
+        transform: translateY(100%);
+      }
+      .pop-sheet[open]::backdrop {
+        opacity: 0;
+      }
+    }
+    @media (min-width: 64rem) {
+      .pop-sheet {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      @starting-style {
+        .pop-sheet[open] {
+          opacity: 0;
+          transform: translateY(-8px);
+        }
+      }
+    }
+  }
+
+  /* Opening another page: the tapped link, the line on top, and the outline. */
+  nav a[data-pending] {
+    background: var(--accent-soft);
+    color: var(--accent-deep);
+  }
+  nav:has(a[data-pending]) a[aria-current]:not([data-pending]) {
+    background: none;
+    color: var(--ink-soft);
+  }
+  .nav-line {
+    transform-origin: left;
+    animation: nav-line 8s cubic-bezier(0.05, 0.8, 0.2, 1) both;
+  }
+  /* Waits a moment, so a page that is ready at once does not flash. */
+  .nav-cover {
+    animation: nav-cover 160ms var(--ease-rise) 90ms both;
+  }
+
+  /* <html data-immersive>: full-screen exercise. Only Get help now stays. */
+  html[data-immersive] .site-nav {
+    visibility: hidden;
   }
 }
 
-/* Respect users who ask for less motion (breathing animation, transitions). */
+/* "I feel unsafe": nothing moves or fades, presses and folds included. */
+.still *,
+.still *::details-content {
+  animation: none !important;
+  transition: none !important;
+}
+.still .press:active {
+  transform: none;
+}
+
+@keyframes nav-line {
+  from {
+    transform: scaleX(0.12);
+  }
+  to {
+    transform: scaleX(0.94);
+  }
+}
+@keyframes nav-cover {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Theme switch: one cross-fade of the whole page. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
+  animation-timing-function: var(--ease-rise);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
   *,
   *::before,
   *::after {
@@ -99,102 +435,56 @@
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+  .press:active {
+    transform: none;
+  }
 }
 
-/* Page-transition enter animation (replayed on every route change by template.tsx). */
-@keyframes pageEnter {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.page-enter {
-  animation: pageEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* Screen-reader-only utility. */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-/*
- * Guided box-breathing animation for the grounding page (CSS-driven, matching
- * the concept's @keyframes). Three 4s phases over a 12s loop.
- */
-@keyframes brFill0 {
-  0% { width: 0; }
-  33.33% { width: 100%; }
-  100% { width: 100%; }
-}
-@keyframes brFill1 {
-  0%, 33.33% { width: 0; }
-  66.66% { width: 100%; }
-  100% { width: 100%; }
-}
-@keyframes brFill2 {
-  0%, 66.66% { width: 0; }
-  100% { width: 100%; }
-}
-@keyframes brLbl0 {
-  0%, 30% { opacity: 1; }
-  33%, 100% { opacity: 0; }
-}
-@keyframes brLbl1 {
-  0%, 33% { opacity: 0; }
-  36%, 63% { opacity: 1; }
-  66%, 100% { opacity: 0; }
-}
-@keyframes brLbl2 {
-  0%, 66% { opacity: 0; }
-  69%, 97% { opacity: 1; }
-  100% { opacity: 0; }
-}
-@keyframes brGlow {
-  0%, 100% { opacity: 0.35; transform: translate(-50%, -50%) scale(0.85); }
-  50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.12); }
-}
-
-/* Grounding page — slow drifting ambient blobs behind the content. */
-@keyframes gFloatA {
-  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.55; }
-  50% { transform: translate(6%, -5%) scale(1.15); opacity: 0.8; }
-}
-@keyframes gFloatB {
-  0%, 100% { transform: translate(0, 0) scale(1.1); opacity: 0.5; }
-  50% { transform: translate(-7%, 6%) scale(0.92); opacity: 0.75; }
-}
-@keyframes gFloatC {
-  0%, 100% { transform: translate(0, 0) scale(0.95); opacity: 0.4; }
-  50% { transform: translate(4%, 8%) scale(1.1); opacity: 0.65; }
-}
-
-/* Print stylesheet: outcomes, complaint letters and logs must print cleanly so a
- * woman can carry them to a station or lawyer. Chrome + controls are marked
- * .no-print / [data-noprint]; the document itself (.tool-print) prints borderless. */
 @media print {
+  /* Paper is white, whatever the theme on screen. */
+  html:root:root {
+    color-scheme: light;
+    --paper: #fff;
+    --surface: #fff;
+    --ink: #2a2420;
+    --ink-soft: #2a2420;
+    --ink-faint: #5e554c;
+    --accent-soft: #fff;
+    --teal-soft: #fff;
+    --accent-deep: #9b4526;
+    --emergency: #fff;
+    --on-emergency: #2a2420;
+  }
   .no-print,
-  [data-noprint] { display: none !important; }
-  body { background: #fff; }
-  @page { margin: 16mm; }
+  [data-noprint] {
+    display: none !important;
+  }
+  details::details-content,
+  details.fold::details-content {
+    content-visibility: visible;
+    block-size: auto;
+  }
+  @page {
+    margin: 16mm;
+  }
+  section,
+  article,
+  li {
+    break-inside: avoid;
+  }
   .tool-print {
     border: none !important;
     box-shadow: none !important;
     padding: 0 !important;
     overflow: visible !important;
   }
-  /* keep form values visible when a filled log/letter is printed */
   .tool-print textarea,
   .tool-print input {
     border: none !important;
     color: #2a2420 !important;
     resize: none !important;
   }
-  .tool-print table { font-size: 11px; }
-  article { break-inside: avoid; }
+  .tool-print table {
+    font-size: 11px;
+  }
 }

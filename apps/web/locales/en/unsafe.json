@@ -1,0 +1,127 @@
+{
+  "_meta": { "kind": "safety", "complete": true, "reviewed": false },
+  "title": "I feel unsafe right now",
+  "emergencyAria": "Emergency number",
+  "emergency": "Emergency",
+  "women": "Women Helpline",
+  "noScript": "Calling works now. The other buttons on this page need JavaScript.",
+  "share": {
+    "title": "Share my location",
+    "note": "This sends where you are now. It is not live tracking.",
+    "asking": "Finding where you are. If your phone asks, allow location.",
+    "denied": "Location is blocked for this site.",
+    "allow": "To allow it, open the site settings from your browser menu or the address bar. Set Location to Allow. Also check that location is on for your phone. Then try again.",
+    "failed": "We could not find where you are. Move near a window or outdoors and try again, or type where you are.",
+    "offline": "You are offline. Your phone may still find your location, and a text message does not need internet.",
+    "retry": "Try again",
+    "again": "Get my location again",
+    "ready": "Your message is ready",
+    "placeLabel": "Or type where you are",
+    "placeHint": "For example a shop, bus stop or landmark",
+    "messageLabel": "Your message",
+    "send": "Share",
+    "whatsapp": "WhatsApp",
+    "sms": "Text message",
+    "copy": "Copy message",
+    "unknown": "We cannot know if it was sent. Check in the app you used."
+  },
+  "accuracy": {
+    "good": "Within about {n} metres.",
+    "rough": "Within about {n} metres. This may be off.",
+    "veryRough": "Within about {n, plural, one {# kilometre} other {# kilometres}}. This may be off."
+  },
+  "message": {
+    "start": "I may need help.",
+    "place": "I am at: {place}",
+    "link": "My location on a map: {link}",
+    "time": "Time: {time}",
+    "onePoint": "This is one point, not live tracking."
+  },
+  "safe": {
+    "title": "Take me somewhere safe",
+    "note": "Police, hospital or an open place",
+    "noteWide": "Nearest checked police station, a hospital, or an open place in Google Maps",
+    "police": "Police station near me",
+    "hospital": "Hospital near me",
+    "shops": "Shops open now near me",
+    "queryPolice": "police station near me",
+    "queryHospital": "hospital near me",
+    "queryShops": "shops open now near me",
+    "map": "See police stations on our map",
+    "nearest": "Nearest checked police station on our list",
+    "distance": "About {km} km in a straight line",
+    "directions": "Directions",
+    "looking": "Looking at our list",
+    "none": "We have no checked police station near you. Use the links above.",
+    "offline": "Our list could not load. You may be offline. You can still call {tel_emergency}.",
+    "hint": "Share your location above to also see the nearest checked police station."
+  },
+  "fake": {
+    "title": "Fake call",
+    "when": "Ring",
+    "now": "Now",
+    "soon": "In 10 seconds",
+    "later": "In 1 minute",
+    "who": "Who is calling",
+    "mum": "Mum",
+    "office": "Office",
+    "home": "Home",
+    "typed": "Or type a name",
+    "silent": "If your phone is on silent you may hear nothing. Keep the screen on until it rings.",
+    "start": "Start",
+    "waiting": "Your call will ring soon. Keep the screen on.",
+    "cancel": "Cancel call",
+    "incoming": "Incoming call",
+    "answer": "Answer",
+    "decline": "Decline",
+    "end": "End call",
+    "sayTitle": "You can say",
+    "say": {
+      "way": "“I’m on my way. I’ll be there soon.”",
+      "stay": "“Stay on the line with me.”",
+      "see": "“I can see the place. Come out and meet me.”",
+      "shared": "“I’ll send you where I am.”"
+    },
+    "noSound": "The sound did not start. Turn the volume up and try again."
+  },
+  "alarm": {
+    "start": "Loud alarm",
+    "stop": "Stop alarm",
+    "hint": "If you hear nothing, turn the volume up and check silent mode.",
+    "failed": "The sound did not start. Tap the button again."
+  },
+  "live": {
+    "title": "Want someone to follow you live?",
+    "body": "You can start live location in WhatsApp or Google Maps on your phone.",
+    "show": "Show me how",
+    "whatsappAndroid": {
+      "title": "WhatsApp on Android",
+      "items": {
+        "open": "Open a chat with the person.",
+        "attach": "Tap the paper clip, then Location, then Share live location.",
+        "allow": "If asked, allow precise location.",
+        "send": "Choose how long, then tap send."
+      }
+    },
+    "whatsappIphone": {
+      "title": "WhatsApp on iPhone",
+      "items": {
+        "open": "Open a chat with the person.",
+        "attach": "Tap the plus button, then Location, then Share live location.",
+        "send": "Choose how long, then tap send."
+      }
+    },
+    "maps": {
+      "title": "Google Maps",
+      "items": {
+        "open": "Open Google Maps and sign in.",
+        "menu": "Tap your profile picture, then Location sharing, then New share.",
+        "time": "Choose how long.",
+        "person": "Choose the person, then tap Share. They need to be in your Google Contacts with a Gmail address.",
+        "link": "No Google account on their side? Copy the sharing link and send it to them."
+      }
+    },
+    "helpWhatsapp": "WhatsApp help page",
+    "helpMaps": "Google Maps help page"
+  }
+}

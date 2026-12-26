@@ -1,0 +1,101 @@
+{
+  "_meta": {
+    "kind": "legal",
+    "complete": true,
+    "reviewed": false
+  },
+  "title": "Your rights",
+  "intro": "One right on each part. You can save any of them as a picture and keep it on your phone.",
+  "law": "The law behind this",
+  "refused": "If the police will not file your FIR",
+  "cards": {
+    "zeroFir": {
+      "tag": "At the police station",
+      "title": "You can file at any police station",
+      "body": "It does not matter where it happened. For some offences the police may first check the facts. If they refuse to record it, you can write by post to the Superintendent of Police.",
+      "law": "Section {safetyBnssFir} of the Bharatiya Nagarik Suraksha Sanhita: information may be given wherever the offence happened. Section {safetyBnssEnquiry}: for offences punishable with {safetyEnquiryMin} years or more but less than {safetyEnquiryMax}, a first check of up to {safetyEnquiryDays} days, with a senior officer’s permission. Section {safetyBnssRefusal}: write to the Superintendent of Police, and after that apply to a Magistrate."
+    },
+    "freeCopy": {
+      "tag": "Your copy",
+      "title": "Your copy of the FIR is free",
+      "body": "Ask for it at once and keep it safe.",
+      "law": "Section {safetyBnssCopy} of the Bharatiya Nagarik Suraksha Sanhita."
+    },
+    "eFir": {
+      "tag": "Without going in",
+      "title": "You can report electronically",
+      "body": "You can send the information electronically. Sign it within {safetySignDays} days so it is taken on record.",
+      "law": "Section {safetyBnssFir} of the Bharatiya Nagarik Suraksha Sanhita."
+    },
+    "womanOfficer": {
+      "tag": "Your statement",
+      "title": "A woman officer records it",
+      "body": "For rape, sexual harassment, stalking and some other offences, a woman officer records your information and statement. In rape cases, the police take your statement at your home or a place you choose.",
+      "law": "Bharatiya Nagarik Suraksha Sanhita, sections {safetyBnssFir} and {legalBnssStatement}: a woman police officer or any woman officer. Section {legalBnssRapeStatement}: in rape cases, as far as possible a woman police officer, with a parent, guardian, near relative or local social worker there. Section {legalBnssMagistrate}: a Magistrate also records your statement, a woman Magistrate as far as possible. Section {legalBnssHome}: a woman cannot be made to attend as a witness away from where she lives."
+    },
+    "medical": {
+      "tag": "Medical care",
+      "title": "Hospitals must treat you free",
+      "body": "After rape, an acid attack and some other offences, every public or private hospital must treat you free and at once. The hospital must also tell the police. A rape examination needs your consent.",
+      "law": "Bharatiya Nagarik Suraksha Sanhita: section {legalBnssTreat} on treatment and section {legalBnssExam} on the examination."
+    },
+    "osc": {
+      "tag": "Support",
+      "title": "One Stop Centre",
+      "body": "Medical, legal and police help, counselling and short shelter in one place. You can go by yourself. An FIR is your choice. The centre records your visit and may tell district officials and the police.",
+      "law": "A government scheme of the Ministry of Women and Child Development, not a law section."
+    }
+  },
+  "guides": {
+    "fir-refused": {
+      "title": "Police will not file my FIR",
+      "card": "What you can do if they refuse",
+      "answer": "Police must record information about a serious offence, wherever it happened. If they refuse, you can write to the Superintendent of Police.",
+      "now": {
+        "title": "At the station",
+        "items": {
+          "say": "Say: “I am giving information about an offence. Please record it under section {safetyBnssFir}.”",
+          "area": "If they say it is another area, say it must still be recorded. This is often called a Zero FIR.",
+          "note": "Write down the date, time, station, who you spoke to by rank, and what they said.",
+          "copy": "If they record it, ask for your free copy."
+        }
+      },
+      "sections": {
+        "rights": {
+          "title": "What the law says",
+          "items": {
+            "how": "You can give it by speaking or electronically. If electronic, sign it within {safetySignDays} days.",
+            "woman": "If you are the woman concerned, for offences such as rape, stalking or voyeurism, a woman officer records it.",
+            "copy": "A copy is given to the informant or victim at once, free."
+          }
+        },
+        "refused": {
+          "title": "If they refuse",
+          "items": {
+            "sp": "Send the facts in writing, by post, to the Superintendent of Police. Keep a copy and the postal receipt.",
+            "magistrate": "If that fails, you can apply to a Magistrate. Your application needs a sworn statement (affidavit).",
+            "help": "You can ask for free legal help on {tel_legalAid}."
+          }
+        },
+        "wait": {
+          "title": "Not deciding yet is fine",
+          "body": "You can write things down now and decide later."
+        }
+      },
+      "more": {
+        "enquiry": {
+          "q": "They say they must first enquire. Is that allowed?",
+          "a": "Sometimes. If the offence carries {safetyEnquiryMin} years or more but less than {safetyEnquiryMax}, police may first check whether there is a case, within {safetyEnquiryDays} days. They need permission from a Deputy Superintendent of Police or above."
+        },
+        "officer": {
+          "q": "Can an officer be punished for not recording?",
+          "a": "For some offences, including rape, voyeurism, acid attack and trafficking, failing to record is itself an offence under section {safetyBnsNotRecording} of the Bharatiya Nyaya Sanhita."
+        },
+        "law": {
+          "q": "Which sections can I quote?",
+          "a": "Under the Bharatiya Nagarik Suraksha Sanhita: {safetyBnssFir} (recording), {safetyBnssCopy} (free copy), {safetyBnssEnquiry} (preliminary enquiry), {safetyBnssRefusal} (refusal) and {safetyBnssMagistrate} (Magistrate)."
+        }
+      }
+    }
+  }
+}

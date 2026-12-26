@@ -1,0 +1,278 @@
+{
+  "_meta": {
+    "kind": "safety",
+    "complete": true,
+    "reviewed": false
+  },
+  "hub": {
+    "title": "Official websites",
+    "intro": "What each site is for, what to keep ready, and what to do if it does not open. You do not have to file anything today."
+  },
+  "shared": {
+    "danger": "In danger now? Call first.",
+    "under18": "If anyone in a picture or video is under {safetyAdultAge}, do not copy, forward or upload it. Get help from {tel_child} or the police.",
+    "open": "Open the website",
+    "opens": "It opens in a new tab. This page stays here.",
+    "address": "Website address",
+    "copyAddress": "Copy address",
+    "troubleTitle": "Site not opening?",
+    "troubleIntro": "Try these.",
+    "tryWait": "Wait a little and refresh the page.",
+    "trySwitch": "Switch between wifi and mobile data.",
+    "tryVpn": "Turn off a VPN.",
+    "tryBrowser": "Try Chrome or another browser.",
+    "tryComputer": "If the form breaks on a phone, use a computer.",
+    "tryTime": "Try early in the morning or late in the evening.",
+    "tryOtp": "If a code does not arrive, wait a minute and ask for it again.",
+    "tryWarning": "If you see a certificate or not private warning, do not enter any details.",
+    "offlineTitle": "You are offline",
+    "offlineBody": "The website needs the internet. Calls still work.",
+    "backTitle": "Did it work?",
+    "backYes": "Yes",
+    "backNo": "It did not open",
+    "backLater": "Not now",
+    "backYesNote": "Good. Save any number or reference the site gave you.",
+    "cannotTitle": "What it cannot do",
+    "readyTitle": "Keep ready",
+    "stepsTitle": "Steps",
+    "problemsTitle": "Common problems",
+    "fallbackTitle": "If the site does not work",
+    "fallbackPrint": "You can print the complaint letter or the incident log from here. Write on the top: Date the website failed, and the date.",
+    "linksTitle": "Other pages on this site",
+    "relatedTitle": "Read next",
+    "safetyTitle": "Stay safe",
+    "safetyPay": "Do not pay a person who is threatening you.",
+    "safetyKeep": "Do not delete chats before you save proof. Keep links, usernames, dates and screenshots.",
+    "safetyGov": "Government website addresses end in .gov.in or .nic.in.",
+    "safetyFee": "Be careful of anyone who asks for money to file a report for you.",
+    "safetyOtp": "Never share a code sent to your phone with a caller.",
+    "safetyClose": "The official website opens in its own tab. Close that tab too when you are done.",
+    "checked": "Steps checked on {date}. Sites change, so a button may look different.",
+    "sourcesTitle": "Sources"
+  },
+  "platforms": {
+    "title": "Report on the app itself",
+    "intro": "This works without any government website. Save proof first.",
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "meta": "Meta, threats to share intimate pictures",
+    "whatsapp": "WhatsApp",
+    "x": "X",
+    "telegram": "Telegram",
+    "snapchat": "Snapchat",
+    "google": "Google Search, fake sexual pictures of you"
+  },
+  "helper": {
+    "title": "Check your complaint text",
+    "intro": "The site asks for at least {officialMinChars} characters and does not accept some symbols. What you type stays on this screen. It is not saved or sent.",
+    "label": "What happened",
+    "count": "{count} characters. The site asks for at least {officialMinChars}.",
+    "enough": "Long enough.",
+    "long": "One form on the site stops at {officialMaxChars} characters. You can put the rest in a proof file.",
+    "short": "{left, plural, one {# more character needed.} other {# more characters needed.}}",
+    "found": "Symbols the site does not accept: {symbols}",
+    "cleanedLabel": "Cleaned copy",
+    "cleanedNote": "Some symbols are removed or replaced. Read it once. Put usernames or links that need these symbols in your proof files.",
+    "copy": "Copy the text",
+    "copied": "Copied. Paste it on the website.",
+    "failed": "Copy did not work. The text is selected. Press and hold, then choose Copy."
+  },
+  "sites": {
+    "cybercrime": {
+      "card": "Report online crime to the police system",
+      "purpose": "The national portal for reporting cyber crime, including crimes against women and children online.",
+      "cannot": {
+        "urgent": "It is not an emergency line. For danger call {tel_emergency}.",
+        "remove": "Filing here does not by itself remove a post. Report it on the app too."
+      },
+      "ready": {
+        "when": "Date and time of the incident",
+        "what": "What happened, in at least {officialMinChars} characters, without special symbols",
+        "id": "A photo of a national ID, jpeg, jpg or png, up to {officialIdMb} MB",
+        "proof": "Proof files, up to {officialProofMb} MB each",
+        "phone": "Your name and an Indian mobile number that can receive a code"
+      },
+      "steps": {
+        "open": "Open the website and press Register a Complaint.",
+        "read": "Read the notice. It lists what is required.",
+        "register": "Register with your name and mobile number. Enter the code you receive. It works for {officialCyberOtpMinutes} minutes.",
+        "fill": "Fill in the details and add your files.",
+        "save": "Submit, then save the acknowledgement number.",
+        "track": "Later, use Track your Complaint. Enter the Acknowledgement No. and the picture text, then press Get OTP."
+      },
+      "problems": {
+        "anonymous": {
+          "q": "Can I report without my name?",
+          "a": "Expect to give your name, ID and phone number. The site’s questions page mentions Report Anonymously only for online rape or gang rape content. The new home page has no button for it."
+        },
+        "symbols": {
+          "q": "It rejects my text",
+          "a": "Remove symbols such as # $ @ ! and quote marks. Do not start with a symbol. Do not repeat words to fill space. Use the checker on this page."
+        },
+        "money": {
+          "q": "I lost money online",
+          "a": "Call {tel_cyber} at once and call your bank."
+        }
+      },
+      "fallbacks": {
+        "app": "Report inside the app or platform. It works without the portal.",
+        "police": "Take a written complaint and your proof to any police station or cyber police station.",
+        "women": "Call {tel_women} for help and for a One Stop Centre.",
+        "money": "Money lost online: call {tel_cyber} and your bank at once."
+      },
+      "links": {
+        "track": "Track your complaint",
+        "social": "Report abuse to social media",
+        "anonymous": "Report anonymously"
+      }
+    },
+    "stopncii": {
+      "card": "Help stop intimate pictures from spreading",
+      "purpose": "A free tool for adults. It makes a digital fingerprint of your intimate picture or video on your own device. Partner platforms use it to find copies and remove those that break their rules.",
+      "cannot": {
+        "all": "It covers partner platforms only, not the whole internet.",
+        "police": "It is not a police complaint.",
+        "edited": "An edited or cropped copy may not match. Add that copy too.",
+        "child": "It is not for pictures taken when you were under {safetyAdultAge}. Use Take It Down for those."
+      },
+      "ready": {
+        "who": "You are the person in the picture, and you were {safetyAdultAge} or older in it",
+        "file": "The picture or video on your device. Nude, semi nude or sexual, real or fake",
+        "note": "A safe place to write down a case number and PIN"
+      },
+      "steps": {
+        "open": "Open the website and press Create Your Case.",
+        "agree": "Read what is accepted, then press Agree.",
+        "choose": "Answer the questions and choose your files. The files stay on your device.",
+        "save": "Save the case number and PIN. They cannot be recovered.",
+        "check": "Later, use Check Case Status. You can also press Withdraw there."
+      },
+      "problems": {
+        "lost": {
+          "q": "I lost my case number or PIN",
+          "a": "The service cannot recover them. Keep them somewhere safe before you close the page."
+        },
+        "nofile": {
+          "q": "I do not have the picture",
+          "a": "This tool needs the file. Report on the app itself, and go to the police."
+        },
+        "hindi": {
+          "q": "Is it in Hindi?",
+          "a": "Yes. Use the language menu on the site."
+        }
+      },
+      "fallbacks": {
+        "app": "Report inside the app or platform.",
+        "police": "Take a written complaint and your proof to any police station or cyber police station.",
+        "women": "Call {tel_women} for help and for a One Stop Centre."
+      },
+      "links": {
+        "create": "Create your case"
+      }
+    },
+    "takeitdown": {
+      "card": "For pictures taken when you were a child",
+      "purpose": "A free service for nude or sexual pictures and videos taken when you were under {safetyAdultAge}. You can stay anonymous.",
+      "cannot": {
+        "all": "It works only with participating platforms.",
+        "private": "Platforms use it on public or unencrypted services.",
+        "police": "It is not a police complaint."
+      },
+      "ready": {
+        "file": "Only a picture or video that is already on your device",
+        "adult": "Ask a trusted adult to sit with you"
+      },
+      "steps": {
+        "open": "Open the website and press Get Started.",
+        "answer": "Answer the questions.",
+        "choose": "Choose the picture or video on your device. It is not uploaded.",
+        "after": "Do not share that picture or video anywhere afterwards."
+      },
+      "problems": {
+        "send": {
+          "q": "Should I send or download the picture to use it?",
+          "a": "No. Do not send, share or download any picture for this. Use only one already on your device."
+        },
+        "older": {
+          "q": "I was {safetyAdultAge} or older in it",
+          "a": "Use StopNCII instead."
+        }
+      },
+      "fallbacks": {
+        "child": "Call {tel_child} and tell a trusted adult.",
+        "police": "Go to any police station with a trusted adult. Do not copy or forward the picture."
+      }
+    },
+    "shebox": {
+      "card": "Complain about sexual harassment at work",
+      "purpose": "A government portal for complaints of sexual harassment at work. It sends the complaint to the committee responsible.",
+      "cannot": {
+        "urgent": "It is not an emergency line. For danger call {tel_emergency}.",
+        "only": "It is not the only way. You can write to the committee yourself."
+      },
+      "ready": {
+        "contact": "A mobile number and email",
+        "work": "Details of your workplace and of the person you are complaining about",
+        "what": "What happened, with date and place, up to {officialShWords} words",
+        "proof": "Files in PDF, JPEG or PNG, up to {officialShMb} MB each"
+      },
+      "steps": {
+        "banner": "Close the pop up banner and the cookie bar.",
+        "start": "Press Register Your Complaint, then Proceed.",
+        "fill": "Fill in each part and press Next.",
+        "otp": "Enter the code sent to your mobile. It works for {officialShOtpMinutes} minutes.",
+        "save": "Submit, then save the reference number."
+      },
+      "problems": {
+        "lc": {
+          "q": "My workplace has fewer than {officialLcWorkers} workers, or the complaint is about my employer",
+          "a": "You can go to the Local Committee for your district, through the district office."
+        },
+        "screens": {
+          "q": "My screens look different",
+          "a": "These steps follow the manual for central government staff. Other workplaces may see other fields."
+        }
+      },
+      "fallbacks": {
+        "ic": "Give a written complaint straight to the Internal Committee at work.",
+        "lc": "Or give it to the Local Committee through the district office."
+      }
+    },
+    "ncw": {
+      "card": "A long form to the Commission for Women",
+      "purpose": "The online complaint form of the National Commission for Women. It is one long page in Hindi and English.",
+      "cannot": {
+        "urgent": "It is not an emergency line. For danger call {tel_emergency}.",
+        "police": "This form goes to the Commission, not to the police."
+      },
+      "ready": {
+        "you": "Your name, address, PIN code, email and mobile number",
+        "victim": "For the person harmed: date of birth, religion, caste and whether differently abled",
+        "other": "Name and address of the person you are complaining about",
+        "court": "Whether a case is pending in court or a State Women’s Commission",
+        "what": "The full details of the incident"
+      },
+      "steps": {
+        "open": "Open the form. Fields marked with a star are required.",
+        "you": "Fill in your details, then the details of the person harmed. Some lists offer Not-Mentioned.",
+        "other": "Fill in the other person’s details and what happened.",
+        "picture": "Type the text shown in the picture box, then submit.",
+        "save": "Save the complaint number. The site has a Complaint Status page."
+      },
+      "problems": {
+        "private": {
+          "q": "It asks very personal things",
+          "a": "Yes. Read the list above before you start. You can choose not to file today."
+        },
+        "picture": {
+          "q": "The picture text is rejected",
+          "a": "Type it exactly as shown. If it still fails, refresh the page. You may need to fill the form again."
+        }
+      },
+      "fallbacks": {
+        "call": "Call {tel_ncw}. If it fails, use the other number under Call not connecting.",
+        "email": "Or email {officialNcwEmail}."
+      }
+    }
+  }
+}

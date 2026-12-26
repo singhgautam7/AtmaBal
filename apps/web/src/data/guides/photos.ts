@@ -1,0 +1,68 @@
+import type { Guide } from './types';
+
+export const photosGuides: Guide[] = [
+  {
+    slug: 'photos',
+    ns: 'photos',
+    key: 'hub',
+    minutes: 1,
+    sources: ['safety1098', 'safety112', 'safetyPocso', 'safetyOtp', 'safetyGigw'],
+    next: ['photos/shared', 'photos/threat', 'photos/fake'],
+    reviewer: 'lawyer',
+    review: 'official',
+    openTitle: false,
+    actions: {
+      now: [{ kind: 'page', to: 'photos/shared' }, { kind: 'page', to: 'photos/threat' }, { kind: 'page', to: 'photos/fake' }],
+      'section:kids': [{ kind: 'call', id: 'child' }, { kind: 'call', id: 'emergency' }, { kind: 'page', to: 'under18/online' }],
+      end: [{ kind: 'call', id: 'women' }],
+    },
+  },
+  {
+    slug: 'photos/shared',
+    ns: 'photos',
+    key: 'shared',
+    minutes: 1,
+    sources: ['safetyItRules', 'safetyStopncii', 'safetyBns', 'safetyCyberFaq', 'safety1098', 'safety112', 'safetyPocso', 'safetyItAct', 'safetyOtp', 'safetyGigw', 'safety181'],
+    next: ['photos/threat', 'incident-log', 'complaint-letter'],
+    reviewer: 'lawyer',
+    review: 'official',
+    openTitle: false,
+    actions: {
+      now: [{ kind: 'official', id: 'stopncii' }, { kind: 'official', id: 'cybercrime' }],
+      'section:kids': [{ kind: 'call', id: 'child' }, { kind: 'call', id: 'emergency' }, { kind: 'page', to: 'under18/online' }],
+      end: [{ kind: 'page', to: 'complaint-letter' }, { kind: 'page', to: 'incident-log' }, { kind: 'call', id: 'women' }],
+    },
+  },
+  {
+    slug: 'photos/threat',
+    ns: 'photos',
+    key: 'threat',
+    minutes: 1,
+    sources: ['safetySextortion', 'safetyIsea', 'safetyStopncii', 'safety1930', 'safetyBns', 'safetyCyberFaq', 'safety1098', 'safety112', 'safetyPocso', 'safetyItAct', 'safetyOtp', 'safetyGigw', 'safety181'],
+    next: ['photos/shared', 'incident-log', 'safety-plan'],
+    reviewer: 'lawyer',
+    review: 'official',
+    openTitle: false,
+    actions: {
+      'section:money': [{ kind: 'call', id: 'cyber' }],
+      'section:kids': [{ kind: 'call', id: 'child' }, { kind: 'call', id: 'emergency' }, { kind: 'page', to: 'under18/online' }],
+      end: [{ kind: 'official', id: 'cybercrime' }, { kind: 'official', id: 'stopncii' }, { kind: 'page', to: 'complaint-letter' }, { kind: 'page', to: 'incident-log' }, { kind: 'call', id: 'women' }],
+    },
+  },
+  {
+    slug: 'photos/fake',
+    ns: 'photos',
+    key: 'fake',
+    minutes: 1,
+    sources: ['safetyItRules', 'safetyStopncii', 'safetyCyberFaq', 'safety1098', 'safety112', 'safetyPocso', 'safetyItAct', 'safetyOtp', 'safetyGigw', 'safety181'],
+    next: ['photos/shared', 'incident-log', 'complaint-letter'],
+    reviewer: 'lawyer',
+    review: 'official',
+    openTitle: false,
+    actions: {
+      now: [{ kind: 'official', id: 'stopncii' }, { kind: 'official', id: 'cybercrime' }],
+      'section:kids': [{ kind: 'call', id: 'child' }, { kind: 'call', id: 'emergency' }, { kind: 'page', to: 'under18/online' }],
+      end: [{ kind: 'page', to: 'complaint-letter' }, { kind: 'page', to: 'incident-log' }, { kind: 'call', id: 'women' }],
+    },
+  },
+];

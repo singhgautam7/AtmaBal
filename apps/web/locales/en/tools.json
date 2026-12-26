@@ -1,0 +1,196 @@
+{
+  "_meta": {
+    "kind": "legal",
+    "complete": true,
+    "reviewed": false
+  },
+  "law": "The law behind this",
+  "first24": {
+    "title": "The first 24 hours",
+    "intro": "These are choices, not orders. Do as much or as little as feels right.",
+    "steps": {
+      "breathe": {
+        "title": "You do not have to decide everything now",
+        "body": "You can tell no one yet, and still do the few things below that are easier early. Waiting is fine."
+      },
+      "safe": {
+        "title": "If you are in danger now, call {tel_emergency}",
+        "body": "If you are not safe, get to a public place or a trusted person first. The rest can wait."
+      },
+      "evidence": {
+        "title": "Keep what is fresh, if you can",
+        "body": "Save messages, call logs and posts, with dates showing. Note names, numbers and places. After a physical or sexual assault, try not to wash or change before a medical examination. If you do change, keep the clothes in paper bags, not plastic."
+      },
+      "medical": {
+        "title": "Medical care",
+        "body": "After rape, an acid attack and some other offences, every hospital must treat you free and at once. The hospital must also tell the police. You can refuse any part of an examination. You do not need an FIR first. Going early helps keep evidence.",
+        "law": "Bharatiya Nagarik Suraksha Sanhita: section {legalBnssTreat} on treatment and section {legalBnssExam} on the rape examination."
+      },
+      "note": {
+        "title": "Write down what happened",
+        "body": "A short note with date, time, place and people is easier now than later. You can add to it."
+      },
+      "reach": {
+        "title": "Reach someone who can help",
+        "body": "A One Stop Centre gives medical, legal and police help and counselling in one place. An FIR is your choice. You can also call {tel_women}."
+      },
+      "filing": {
+        "title": "Filing can be now or later",
+        "body": "You can give information at any police station when you are ready. It does not have to be today, though earlier is easier for evidence.",
+        "law": "Section {safetyBnssFir} of the Bharatiya Nagarik Suraksha Sanhita."
+      }
+    }
+  },
+  "how": {
+    "title": "How it works",
+    "intro": "Knowing what to expect can make a step feel less hard. Each one is your choice.",
+    "fir": {
+      "title": "Filing an FIR",
+      "body": "An FIR is the police writing down your report of a serious offence, so an investigation can start.",
+      "steps": {
+        "tell": "You say what happened, by speaking or in writing. You can bring a written letter.",
+        "woman": "The officer writes it down. For rape, stalking, sexual harassment and some other offences, a woman officer does this.",
+        "read": "If you spoke, it is read back to you. Check it. Sign only when it matches what you said.",
+        "copy": "You get a free copy. Keep it and the FIR number to follow up.",
+        "area": "If they say it happened in another area, they must still record it. This is often called a Zero FIR."
+      },
+      "note": "You can take a trusted person. You can file when you are ready.",
+      "law": "Bharatiya Nagarik Suraksha Sanhita: section {safetyBnssFir} on recording and section {safetyBnssCopy} on the free copy. For rape, stalking and some other offences, a woman with a disability can have it recorded at home or a place she chooses."
+    },
+    "exam": {
+      "title": "A medical examination",
+      "body": "After a physical or sexual assault, a doctor checks and treats injuries and can collect evidence.",
+      "steps": {
+        "go": "Go to any hospital. You do not need an FIR first. For rape and some other offences, treatment is free, and the hospital must tell the police.",
+        "consent": "The examination needs your consent. You can ask for a woman doctor. If there is none, a man may examine you with a woman attendant there.",
+        "samples": "The doctor treats injuries. Only if you agree, the doctor records them and takes samples.",
+        "early": "Evidence fades with time and washing. If you can, do not bathe or change first.",
+        "support": "You can ask a trusted person or support worker to be with you."
+      },
+      "note": "You decide how much happens. You can take treatment and refuse evidence collection, or change your mind.",
+      "law": "Section {legalBnssTreat} of the Bharatiya Nagarik Suraksha Sanhita is the duty to treat, for all hospitals. Section {legalBnssExam} is the rape examination. The Health Ministry guidelines cover consent."
+    },
+    "osc": {
+      "title": "A One Stop Centre",
+      "body": "It brings medical, police, legal and counselling help together, so you do not run between offices.",
+      "steps": {
+        "walk": "You can go by yourself. You do not need an FIR to start.",
+        "listen": "A case worker listens and explains your choices. The centre records your case and may tell district officials and the police.",
+        "choose": "You can get medical help, help with a police complaint, legal aid and counselling.",
+        "shelter": "If you need somewhere to stay, the centre can give shelter for up to {legalShelterDays} days, if its head agrees.",
+        "cost": "Legal aid for women is free by law. Ask the centre if anything costs money."
+      },
+      "note": "You can simply ask questions and decide later.",
+      "law": "A government scheme of the Ministry of Women and Child Development, not a law section."
+    }
+  },
+  "complaint": {
+    "title": "Complaint letter",
+    "intro": "A letter to the police asking them to register an FIR. Fill in what you can. Blank lines can be filled by hand.",
+    "fields": {
+      "yourName": "Your name",
+      "yourAddress": "Your address",
+      "yourPhone": "Your phone (optional)",
+      "station": "Police station",
+      "city": "City or district",
+      "incidentDate": "Date it happened",
+      "incidentTime": "About what time",
+      "incidentPlace": "Place it happened",
+      "what": "What happened, in order",
+      "people": "Person or people involved",
+      "witnesses": "Anyone who saw it",
+      "siteDate": "The complaint website did not open on (date, optional)"
+    },
+    "letter": {
+      "to": "To,",
+      "sho": "The Station House Officer,",
+      "station": "{station} Police Station,",
+      "subject": "Subject: Request to register an FIR",
+      "salutation": "Respected Sir or Madam,",
+      "intro": "I am {yourName}, living at {yourAddress}. I want to report the incident below and ask that a First Information Report (FIR) be registered.",
+      "phone": "My phone number is {yourPhone}.",
+      "incident": "On {incidentDate} at about {incidentTime}, at {incidentPlace}, this happened:",
+      "people": "Person or people involved: {people}",
+      "witnesses": "Witnesses, if any: {witnesses}",
+      "website": "The complaint website did not open on {siteDate}.",
+      "request": "Please register an FIR on this complaint and investigate. I understand that information about a cognizable offence can be given at any police station, and that I can get a free copy of the FIR.",
+      "closing": "Yours faithfully,"
+    },
+    "letterLabel": "Your letter",
+    "print": "Print",
+    "copy": "Copy the letter",
+    "copied": "Copied",
+    "selected": "Copy did not work. The letter is selected, so you can copy it yourself."
+  },
+  "log": {
+    "title": "Incident log",
+    "intro": "Add a row each time something happens. Short notes are enough. Print it to fill by hand, or download it.",
+    "entry": "Entry {number}",
+    "cols": {
+      "when": "Date and time",
+      "what": "What happened",
+      "where": "Where",
+      "witnesses": "Witnesses",
+      "evidence": "Proof kept",
+      "ref": "Complaint or FIR number"
+    },
+    "siteDate": "The complaint website did not open on (date, optional)",
+    "add": "Add a row",
+    "print": "Print",
+    "download": "Download as a table file"
+  },
+  "safety": {
+    "title": "Safety plan",
+    "intro": "For when a place does not feel safe. Take what helps and leave the rest.",
+    "note": "Nothing you tick or write is saved or sent. It goes when you close this page. You can print a copy and keep it somewhere safe.",
+    "print": "Print this checklist",
+    "sections": {
+      "papers": {
+        "title": "Papers to keep safe",
+        "note": "Phone photos or paper copies are enough. Keep them where you can reach them.",
+        "items": {
+          "id": "Your ID (Aadhaar, voter card or passport)",
+          "bank": "Bank passbook or card details",
+          "marriage": "Marriage certificate, if any",
+          "children": "Children’s birth certificates and school papers",
+          "property": "Property or rent papers",
+          "medical": "Prescriptions and medical records",
+          "numbers": "Important phone numbers, also on paper"
+        }
+      },
+      "bag": {
+        "title": "A small bag",
+        "note": "Leave it with a trusted person or somewhere you can get to fast.",
+        "items": {
+          "money": "Some money",
+          "keys": "Spare keys",
+          "charger": "Phone charger or power bank",
+          "medicine": "A few days of medicines",
+          "clothes": "A change of clothes, for your children too",
+          "comfort": "Something that comforts your children"
+        }
+      },
+      "people": {
+        "title": "People and places",
+        "note": "Write these only if it is safe to.",
+        "fill": {
+          "person": "A person I can call at any time",
+          "place": "A safe place I could go",
+          "code": "A code word with a friend that means “I need help”"
+        }
+      },
+      "leaving": {
+        "title": "If and when you choose to leave",
+        "note": "Only when you want to. There is no rush.",
+        "items": {
+          "time": "Pick the time that feels safest",
+          "ready": "Keep money and the bag ready",
+          "exits": "Know which ways out you can use",
+          "tell": "Tell one trusted person your plan",
+          "save": "Save {tel_emergency} and {tel_women} in your phone",
+          "charge": "Keep your phone charged"
+        }
+      }
+    }
+  }
+}

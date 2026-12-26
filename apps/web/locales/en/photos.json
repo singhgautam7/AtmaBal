@@ -1,0 +1,194 @@
+{
+  "_meta": {
+    "kind": "safety",
+    "complete": true,
+    "reviewed": false
+  },
+  "guides": {
+    "hub": {
+      "title": "Private photos and blackmail",
+      "card": "Shared, threatened or faked",
+      "answer": "This is not your fault. There are steps you can take, at your own pace.",
+      "now": {
+        "title": "Pick what fits",
+        "items": {
+          "shared": "A private photo or video of you has been shared.",
+          "threat": "Someone says they will share it.",
+          "fake": "A morphed or AI-made image of you is going around."
+        }
+      },
+      "sections": {
+        "kids": {
+          "title": "If anyone in the image is under {safetyAdultAge}",
+          "items": {
+            "noCopy": "Do not copy, forward, screenshot or upload the image. Not even as proof.",
+            "tell": "Call {tel_child}, or go to the police. In danger now, call {tel_emergency}.",
+            "words": "You can still note the username, the link and the date in words."
+          }
+        },
+        "wait": {
+          "title": "Not deciding yet is fine",
+          "body": "You do not have to report to the police today. You can save proof, talk to someone, and decide later."
+        }
+      },
+      "more": {
+        "safe": {
+          "q": "How do I avoid fake helpers?",
+          "a": "Indian government websites end in .gov.in or .nic.in. Never share an OTP with a caller. Do not pay a stranger who offers to remove an image."
+        },
+        "exit": {
+          "q": "Does the official site close when I leave this one?",
+          "a": "No. It opens in its own tab. Close that tab yourself too."
+        }
+      }
+    },
+    "shared": {
+      "title": "My private photo or video was shared",
+      "card": "Save proof, report it, block copies",
+      "answer": "Save proof first, then report it inside the app. The app has {safetyTakedownHours} hours to act on this kind of complaint.",
+      "now": {
+        "title": "In this order",
+        "items": {
+          "proof": "If you are {safetyAdultAge} or over in it, save links, usernames, dates and screenshots.",
+          "app": "Report it inside the app or site. Say it shows you and you did not agree.",
+          "block": "Use StopNCII to help stop copies on the sites that have joined it.",
+          "police": "If you choose, report on the cyber crime portal or to the police."
+        }
+      },
+      "sections": {
+        "kids": {
+          "title": "If anyone in the image is under {safetyAdultAge}",
+          "items": {
+            "noCopy": "Do not copy, forward, screenshot or upload the image. Not even as proof.",
+            "tell": "Call {tel_child}, or go to the police. In danger now, call {tel_emergency}.",
+            "words": "You can still note the username, the link and the date in words."
+          }
+        },
+        "rule": {
+          "title": "What the app must do",
+          "body": "You, or someone for you, can complain about content that shows your private area, full or partial nudity, or a sexual act, or that pretends to be you. The app must take all reasonable and practicable steps to remove or block it within {safetyTakedownHours} hours of the complaint."
+        },
+        "stop": {
+          "title": "About StopNCII",
+          "items": {
+            "who": "It is for people {safetyAdultAge} or over, in images taken at {safetyAdultAge} or over.",
+            "how": "It makes a digital fingerprint on your phone. The image is not uploaded.",
+            "limit": "Only sites that have joined will look for it. It cannot clear the whole internet.",
+            "cost": "It is free. It is not an Indian government site."
+          }
+        }
+      },
+      "more": {
+        "law": {
+          "q": "What is the law behind this?",
+          "a": "Sections {safetyItPrivacy}, {safetyItObscene} and {safetyItExplicit} of the IT Act, and sections {safetyBnsVoyeurism} (voyeurism) and {safetyBnsStalking} (stalking) of the Bharatiya Nyaya Sanhita, can apply. Which ones depends on what happened."
+        },
+        "portal": {
+          "q": "What does the portal ask for?",
+          "a": "For most complaints, your name and mobile number. It sends an OTP that you type on the site itself. Never tell it to anyone who calls."
+        },
+        "safe": {
+          "q": "How do I avoid fake helpers?",
+          "a": "Indian government websites end in .gov.in or .nic.in. Never share an OTP with a caller. Do not pay a stranger who offers to remove an image."
+        },
+        "exit": {
+          "q": "Does the official site close when I leave this one?",
+          "a": "No. It opens in its own tab. Close that tab yourself too."
+        }
+      }
+    },
+    "threat": {
+      "title": "Someone is threatening to share it",
+      "card": "Do not pay. Keep the chats.",
+      "answer": "Do not pay and do not send anything more. Keep the chats. You are not the one doing wrong.",
+      "now": {
+        "title": "Do this now",
+        "items": {
+          "pay": "Do not pay. Paying rarely stops the threats.",
+          "send": "Do not send more photos or videos.",
+          "keep": "Do not delete the chats. Save usernames, numbers, links, dates and screenshots of the threats.",
+          "block": "Report the account in the app, then block it.",
+          "tell": "Tell one person you trust. You do not have to handle this alone."
+        }
+      },
+      "sections": {
+        "kids": {
+          "title": "If anyone in the image is under {safetyAdultAge}",
+          "items": {
+            "noCopy": "Do not copy, forward, screenshot or upload the image. Not even as proof.",
+            "tell": "Call {tel_child}, or go to the police. In danger now, call {tel_emergency}.",
+            "words": "You can still note the username, the link and the date in words."
+          }
+        },
+        "money": {
+          "title": "If money has gone",
+          "body": "Call {tel_cyber} at once. Tell your bank too."
+        },
+        "next": {
+          "title": "When you are ready",
+          "items": {
+            "stop": "If you are {safetyAdultAge} or over in the image, StopNCII can help block it on sites that have joined.",
+            "report": "You can report on the cyber crime portal or to the police.",
+            "wait": "Not deciding yet is fine. Keep the proof safe meanwhile."
+          }
+        }
+      },
+      "more": {
+        "law": {
+          "q": "What is the law behind this?",
+          "a": "Section {safetyBnsIntimidation} (criminal intimidation) and section {safetyBnsExtortion} (extortion) of the Bharatiya Nyaya Sanhita can apply to threats like these."
+        },
+        "safe": {
+          "q": "How do I avoid fake helpers?",
+          "a": "Indian government websites end in .gov.in or .nic.in. Never share an OTP with a caller. Do not pay a stranger who offers to remove an image."
+        },
+        "exit": {
+          "q": "Does the official site close when I leave this one?",
+          "a": "No. It opens in its own tab. Close that tab yourself too."
+        }
+      }
+    },
+    "fake": {
+      "title": "A fake or morphed image of me",
+      "card": "Morphed or AI-made images",
+      "answer": "A fake image is not your fault. You can ask the app to remove it, and it has {safetyTakedownHours} hours to act.",
+      "now": {
+        "title": "In this order",
+        "items": {
+          "proof": "If it shows someone {safetyAdultAge} or over, save links, usernames, dates and screenshots.",
+          "app": "Report it inside the app. Say it is fake and uses your face or body.",
+          "block": "If it is an intimate image and you are {safetyAdultAge} or over, use StopNCII.",
+          "police": "If you choose, report on the cyber crime portal or to the police."
+        }
+      },
+      "sections": {
+        "kids": {
+          "title": "If anyone in the image is under {safetyAdultAge}",
+          "items": {
+            "noCopy": "Do not copy, forward, screenshot or upload the image. Not even as proof.",
+            "tell": "Call {tel_child}, or go to the police. In danger now, call {tel_emergency}.",
+            "words": "You can still note the username, the link and the date in words."
+          }
+        },
+        "rule": {
+          "title": "What the app must do",
+          "body": "The rules cover content that pretends to be you, including morphed images. After your complaint, the app must take all reasonable and practicable steps to remove or block it within {safetyTakedownHours} hours."
+        }
+      },
+      "more": {
+        "law": {
+          "q": "What is the law behind this?",
+          "a": "Sections {safetyItObscene} and {safetyItExplicit} of the IT Act can apply to obscene or sexually explicit images. Other laws may apply, depending on what happened."
+        },
+        "safe": {
+          "q": "How do I avoid fake helpers?",
+          "a": "Indian government websites end in .gov.in or .nic.in. Never share an OTP with a caller. Do not pay a stranger who offers to remove an image."
+        },
+        "exit": {
+          "q": "Does the official site close when I leave this one?",
+          "a": "No. It opens in its own tab. Close that tab yourself too."
+        }
+      }
+    }
+  }
+}

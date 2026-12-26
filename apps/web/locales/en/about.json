@@ -1,0 +1,80 @@
+{
+  "_meta": { "kind": "legal", "complete": true, "reviewed": false },
+  "about": {
+    "title": "About",
+    "intro": "Atma Bal means inner strength. It is a calm place for women in India to find help, understand rights and learn about their bodies.",
+    "whatTitle": "What it does",
+    "what": "It explains your options in plain words, shows places and helplines, and shows reported crime for one city at a time. You decide what to do, and when.",
+    "notTitle": "What it does not do",
+    "not": "It does not track you or send your location anywhere. It does not rank cities or score areas. It is not a doctor or a lawyer.",
+    "whoTitle": "Who made this",
+    "who": "It is an independent project, not run for profit. There are no ads and no sponsors, and nothing is sold.",
+    "privacyTitle": "Your privacy",
+    "privacy": "There is no account and there are no tracking cookies or analytics. What you type or choose is not saved or sent.",
+    "wrongTitle": "Found something wrong?",
+    "wrong": "Numbers change and places move. If something looks wrong, please tell us.",
+    "sources": "See our data and sources",
+    "corrections": "Report a mistake"
+  },
+  "methodology": {
+    "title": "Data and sources",
+    "intro": "Where the facts on this site come from, what their limits are, and how they are checked.",
+    "crimeTitle": "Crime stats",
+    "crime": {
+      "source": "The numbers come from Crime in India, Volume I, published by the National Crime Records Bureau (NCRB).",
+      "reported": "They count cases that were reported and recorded. They do not count everything that happened, and they cannot show how safe a place is.",
+      "compare": "We show one city at a time. NCRB itself says cities should not be compared on crime figures alone.",
+      "years": "The split by offence type is shown for {from, number, ::group-off} to {to, number, ::group-off}. Earlier years show totals only, because we have loaded only those volumes.",
+      "lockdown": "{first, number, ::group-off} had a national COVID lockdown and {second, number, ::group-off} had local COVID restrictions. We show both years but compare from {from, number, ::group-off}.",
+      "law": "The newest year includes cases under both the older penal code and the Bharatiya Nyaya Sanhita. We show them under one set of names.",
+      "oneEach": "NCRB counts each case once, under the offence with the highest punishment. So the types shown plus Other offences add up to the city total.",
+      "missing": "A figure that was not published is marked as not published. It is never shown as zero.",
+      "rate": "Rates are cases for every lakh women, using the {census, number, ::group-off} Census. From {from, number, ::group-off} they are NCRB’s published rates. For earlier years we work them out from NCRB’s counts and rounded population.",
+      "groups": "By husband or family means cruelty by husband or relatives and dowry offences. These are types of offence. NCRB does not record where it happened.",
+      "justice": "Court and police figures are for a whole state, not one city."
+    },
+    "placesTitle": "Places near you",
+    "places": {
+      "verified": "Places marked verified were confirmed from an official source.",
+      "community": "Community places come from OpenStreetMap, which volunteers keep up to date. They may be missing, closed or wrong.",
+      "coverage": "A city with verified coverage has been checked against official lists. A city with basic coverage relies mostly on volunteer data.",
+      "date": "Place data was last updated on {date}.",
+      "odbl": "Map data © OpenStreetMap contributors, under the Open Database Licence (ODbL)"
+    },
+    "helplinesTitle": "Helplines",
+    "helplines": "We list a number only when an official page shows it. Each line has its source and the date we checked it. Please tell us if one does not work.",
+    "checkTitle": "How facts are checked",
+    "check": {
+      "record": "Every number, law and time limit is stored with the page it came from and the date that page was opened.",
+      "second": "A second, separate check opens the sources again before a page is marked as checked.",
+      "expert": "That check is not the same as advice or review by a doctor or lawyer."
+    },
+    "labelsTitle": "What the labels on guides mean",
+    "labels": {
+      "none": { "name": "Not yet reviewed", "meaning": "Written from the listed sources. No second check yet." },
+      "official": { "name": "Checked against official sources", "meaning": "A second check compared the page with its sources. No doctor or lawyer has read it." },
+      "expert": { "name": "Checked by a doctor or lawyer", "meaning": "A qualified person has read the page." }
+    },
+    "sourcesTitle": "All sources",
+    "sourcesHint": "Open a group to see its sources. Each has the date it was read.",
+    "groups": {
+      "crime": "Crime stats",
+      "periods": "Periods",
+      "body": "Body and health",
+      "safety": "Safety and law",
+      "work": "Work",
+      "helplines": "Helplines",
+      "other": "Other"
+    },
+    "read": "Read on {date}"
+  },
+  "corrections": {
+    "title": "Corrections",
+    "intro": "This site is put together from public sources. We try to keep it accurate, but data can be old or wrong. If something here is wrong, we are sorry and want to fix it.",
+    "how": "Send an email with the page and what looks wrong or out of date. Your email app opens, and you choose whether to send.",
+    "safety": "Please do not include private details about yourself or anyone else.",
+    "email": "Email a correction",
+    "address": "Or write to {email}",
+    "subject": "Atma Bal correction"
+  }
+}

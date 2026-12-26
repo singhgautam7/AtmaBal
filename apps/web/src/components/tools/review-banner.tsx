@@ -1,45 +1,46 @@
-/**
- * Shared "pending human review" banner + a small "the law behind this" line.
- * Every legal claim on the site must carry a source + last_reviewed date AND be
- * flagged as a first draft awaiting a qualified human's check before launch
- * (CLAUDE.md / specs/legal-content.md).
- */
+'use client';
 
-export function ReviewBanner({ className = '' }: { className?: string }) {
+import { IconQuestion } from '@/components/icons';
+import { ExternalLink } from '@/components/ui/external-link';
+import { Fold } from '@/components/ui/fold';
+import { SOURCES } from '@/data/facts';
+import { useLang, useT } from '@/i18n/client';
+import { formatDate } from '@/i18n/dates';
+
+/** Same label as on guide pages: no lawyer has read these pages yet. */
+export function ReviewLabel() {
+  const t = useT('common');
   return (
-    <p
-      className={`rounded-md px-3.5 py-2.5 text-[12px] leading-snug text-ink ${className}`}
-      style={{ border: '1px solid rgba(201,154,46,0.45)', background: 'rgba(201,154,46,0.12)' }}
-    >
-      <strong className="font-semibold">Draft, pending review.</strong> The legal points here are
-      an authored first draft with their sources noted, but they still need checking by a
-      qualified person (a lawyer, DLSA volunteer or One Stop Centre) before launch. Treat them as
-      a starting point, not final legal advice.
+    <p className="inline-flex items-center gap-[7px] self-start rounded-[6px] border-[1.5px] border-dashed border-ink-faint py-[5px] ps-2 pe-[11px] text-[15px] font-semibold leading-snug text-ink-soft">
+      <IconQuestion size={17} strokeWidth={1.8} className="flex-none" />
+      {t('guide.reviewLawyerNone')}
     </p>
   );
 }
 
-export interface LawBasis {
-  act: string;
-  section?: string;
-  text: string;
-  source: string;
-  lastReviewed: string;
-}
-
-/** Compact, sourced "the law behind this" block shown under a card/step. */
-export function LawBehind({ law }: { law: LawBasis }) {
+/** Closed fold with the law, its sources and the date they were read. */
+export function LawFold({ title, text, sources }: { title: string; text: string; sources: string[] }) {
+  const t = useT('common');
+  const lang = useLang();
+  const list = sources.flatMap((id) => (SOURCES[id] ? [SOURCES[id]] : []));
+  const checked = list.map((s) => s.checkedOn).sort().at(-1);
+  const date =
+    checked && formatDate(lang, checked);
   return (
-    <div className="mt-3 rounded-sm border border-line bg-paper px-3 py-2.5 text-[11.5px] leading-snug text-ink-soft">
-      <div className="mb-0.5 font-semibold uppercase tracking-[0.08em] text-ink-faint">The law behind this</div>
-      <div className="text-ink">
-        {law.act}
-        {law.section ? ` · ${law.section}` : ''}
-      </div>
-      <p className="mt-1">{law.text}</p>
-      <p className="mt-1.5 text-ink-faint">
-        Source: {law.source} · last reviewed {law.lastReviewed}
-      </p>
+    <div className="border-t border-line">
+      <Fold title={<span className="text-[16px] text-ink-soft">{title}</span>}>
+        <p className="text-[16px]">{text}</p>
+        <ul className="mt-2 list-disc ps-5 text-[16px]">
+          {list.map((s) => (
+            <li key={s.url}>
+              <ExternalLink href={s.url} className="inline-block py-2 text-ink-soft underline underline-offset-4">
+                {s.title}
+              </ExternalLink>
+            </li>
+          ))}
+        </ul>
+        {date && <p className="text-[16px] text-ink-faint">{t('guide.sourcesDate', { date })}</p>}
+      </Fold>
     </div>
   );
 }

@@ -1,0 +1,97 @@
+{
+  "_meta": {
+    "kind": "legal",
+    "complete": true,
+    "reviewed": false
+  },
+  "title": "Crime stats",
+  "city": "Choose a city",
+  "loadFailed": "These numbers did not load. Check your connection.",
+  "retry": "Try again",
+  "gate": {
+    "title": "Before you look",
+    "what": "The next page has numbers about crimes against women and girls, including sexual violence. It can be hard to read.",
+    "permission": "If you are feeling emotional or tired right now, it is okay to leave it for another day. You don’t need these numbers to get help.",
+    "calm": "Not now, take me to Calm",
+    "show": "Show the stats",
+    "happened": "Did something happen to you?",
+    "options": "See your options"
+  },
+  "lead": {
+    "only": "{count} crimes against women were reported in {city} in {year}.",
+    "up": "{count} crimes against women were reported in {city} in {year}, up from {before} in {last}.",
+    "down": "{count} crimes against women were reported in {city} in {year}, down from {before} in {last}.",
+    "same": "{count} crimes against women were reported in {city} in {year}, the same as in {last}."
+  },
+  "reported": {
+    "title": "Reported, not total",
+    "text": "This counts only what was reported to the police. A higher number can mean more women came forward, not that there was more crime."
+  },
+  "chart": {
+    "title": "Reported cases each year",
+    "hint": "Choose a year to see it",
+    "year": "Year",
+    "bar": "{year}, {count} reported cases",
+    "rate": "{rate} reported cases for every 1 lakh women in {year}.",
+    "census": "Uses the {year} census, so it may run high.",
+    "covid": "{first} had a national COVID lockdown and {second} had local COVID restrictions. We show both years but compare from {from}."
+  },
+  "types": {
+    "title": "Types of crime",
+    "closed": "See the number for each type, its share, and how two years compare. The types are named here, including sexual violence.",
+    "show": "Show the types",
+    "hide": "Hide the types",
+    "how": "How to see the types",
+    "numbers": "Numbers",
+    "share": "Share",
+    "compare": "Compare",
+    "once": "{city}, {year}. Each case is counted once, under its most serious crime.",
+    "last": "{year}: {count}",
+    "lastNone": "No separate number for {year}",
+    "noYear": "We don’t have the types for {year}. We only have them for {years}. Pick one of those years in the chart above.",
+    "pick": "{city}, {year}. Pick a type to see its share.",
+    "ring": "Share of each type of crime, {city}, {year}",
+    "ofAll": "of all cases",
+    "ofTotal": "{count} of {total} cases",
+    "underOne": "under 1%",
+    "pairs": "Years to compare",
+    "lighter": "{city}. The lighter bar is the earlier year.",
+    "law": "The law changed in {year} and some types were grouped in a new way. So a rise or fall from {before} to {year} may not be a real one.",
+    "gaps": "Not shown, because one of these years has no separate number: {names}."
+  },
+  "heads": {
+    "cruelty": "Cruelty by husband or his family",
+    "molestation": "Assault (outraging modesty)",
+    "kidnap_abduction": "Kidnapping and abduction",
+    "rape": "Rape",
+    "pocso_girls": "Crimes against girls under {safetyAdultAge} (POCSO)",
+    "trafficking": "Immoral traffic (ITPA)",
+    "sexual_harassment": "Sexual harassment",
+    "stalking": "Stalking",
+    "insult_modesty": "Insult to modesty",
+    "cyber": "Cyber crimes",
+    "dowry_deaths": "Dowry deaths",
+    "dowry_act": "Dowry Prohibition Act cases",
+    "acid_attack": "Acid attack",
+    "other": "All other types"
+  },
+  "justice": {
+    "title": "After a case is filed",
+    "scope": "Out of every 100, in {state}, {year}. First figures, may change.",
+    "investigation": "cases were still with the police at the end of the year",
+    "trial": "cases in court were still waiting for a trial to finish",
+    "conviction": "finished trials ended with the person found guilty",
+    "callout": "These numbers are about the system, not about you or your case. Keeping proof early and getting legal help can make a case stronger.",
+    "options": "See your options"
+  },
+  "heavy": {
+    "title": "Feeling heavy after this?",
+    "text": "That makes sense. Take a minute to breathe.",
+    "calm": "Go to Calm"
+  },
+  "source": {
+    "title": "Source",
+    "text": "National Crime Records Bureau (NCRB), Crime in India, {from} to {to}. Please don’t use this to compare cities: each one records crime differently.",
+    "link": "How we count"
+  }
+}

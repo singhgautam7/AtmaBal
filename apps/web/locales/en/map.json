@@ -1,0 +1,129 @@
+{
+  "_meta": {
+    "kind": "ui",
+    "complete": true,
+    "reviewed": false
+  },
+  "page": {
+    "title": "Near me: police, One Stop Centres, hospitals and washrooms",
+    "description": "Find police stations, One Stop Centres, hospitals, washrooms and pharmacies in your city. Your location stays on your phone."
+  },
+  "heading": "Near me",
+  "city": "Choose a city",
+  "filtersLabel": "Show on the map",
+  "filters": {
+    "all": "All",
+    "women": "Women’s police",
+    "police": "Police",
+    "osc": "One Stop Centre",
+    "hospital": "Hospital",
+    "washroom": "Washroom",
+    "pharmacy": "Pharmacy",
+    "pads": "Rs {periodsPadPrice} pads"
+  },
+  "types": {
+    "women": "Women’s police station",
+    "police": "Police station",
+    "osc": "One Stop Centre",
+    "hospital": "Hospital",
+    "washroom": "Washroom",
+    "pharmacy": "Pharmacy"
+  },
+  "unnamed": {
+    "women": "Police station, name not listed",
+    "police": "Police station, name not listed",
+    "osc": "One Stop Centre",
+    "hospital": "Hospital, name not listed",
+    "washroom": "Public toilet",
+    "pharmacy": "Pharmacy, name not listed"
+  },
+  "maps": {
+    "search": {
+      "women": "Search women’s police stations",
+      "police": "Search police stations",
+      "osc": "Search One Stop Centres",
+      "hospital": "Search hospitals",
+      "washroom": "Search washrooms",
+      "pharmacy": "Search pharmacies",
+      "pads": "Search Jan Aushadhi shops"
+    },
+    "searchAny": "Search in Google Maps",
+    "opens": "opens Google Maps",
+    "opensAny": "Opens the Google Maps app, or your browser"
+  },
+  "sheet": {
+    "resize": "Make the list taller or shorter",
+    "label": "Places"
+  },
+  "map": {
+    "label": "Map of places. The list has the same places.",
+    "failed": "The map could not load. The list still works.",
+    "you": "You are here",
+    "osm": "© OpenStreetMap contributors",
+    "tiles": "OpenFreeMap © OpenMapTiles"
+  },
+  "location": {
+    "button": "My location",
+    "privacy": "Your location stays on your phone. Not saved, not sent.",
+    "asking": "Asking for your location…",
+    "denied": "Location is turned off for this site. You can still use the list, or allow location in your browser settings.",
+    "notFound": "We could not find your location. The list still works.",
+    "offline": "You are offline. The map may not load. The list and calls may still work.",
+    "straight": "Distances are in a straight line. The road can be longer.",
+    "moved": "Showing {city}, the nearest city to you.",
+    "uncovered": "We do not cover this place yet. These Google Maps searches work anywhere."
+  },
+  "coverage": {
+    "verified": "{city}: official lists, plus OpenStreetMap.",
+    "basic": "{city}: basic coverage. Mostly OpenStreetMap, so places may be missing or out of date."
+  },
+  "notes": {
+    "community": "Volunteers add washrooms and pharmacies to OpenStreetMap. A place may be closed, locked, paid or gone.",
+    "hospital": "If it is urgent, call {tel_emergency}. Some of these are small and may not take emergencies. Call before you go if you can.",
+    "incomplete": "This list may be incomplete. Google Maps may show more.",
+    "osc": "Call {tel_women} first. One Stop Centre addresses change."
+  },
+  "empty": {
+    "none": "We don’t have any of these listed for this city yet. Google Maps can search near you.",
+    "pads": "We don’t have a list of these yet. Google Maps can show shops near you."
+  },
+  "loading": "Loading places…",
+  "loadFailed": "The list could not load. Check your connection, then try again.",
+  "retry": "Try again",
+  "showMore": "Show more",
+  "count": "{count, plural, one {# place} other {# places}}",
+  "groups": {
+    "verified": {
+      "title": "From official lists",
+      "body": "We matched these to an official page. We have not visited or phoned them."
+    },
+    "community": {
+      "title": "From OpenStreetMap",
+      "body": "Added by volunteers. We have not checked these."
+    }
+  },
+  "card": {
+    "official": "Official list",
+    "community": "Community data",
+    "km": "{value} km",
+    "m": "{value} m",
+    "noSpotPhone": "We know the phone number, not the exact spot.",
+    "noSpot": "We do not know the exact spot.",
+    "address": "Address not listed",
+    "phone": "Phone: Not listed",
+    "hoursNone": "Open hours: Not listed",
+    "hours": "Open hours: {hours}",
+    "checked": "Last checked {date}",
+    "source": "Source: {name}",
+    "emergency": "Emergency care listed",
+    "traffic": "Traffic police. For a complaint, go to an ordinary police station.",
+    "show": "Show {name} on the map",
+    "call": "Call",
+    "directions": "Directions",
+    "apple": "Directions in Apple Maps",
+    "copyNumber": "Copy number",
+    "copyAddress": "Copy address",
+    "share": "Share",
+    "shared": "Copied. You can paste it in a message."
+  }
+}

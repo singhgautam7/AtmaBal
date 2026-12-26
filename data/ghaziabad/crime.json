@@ -21,24 +21,25 @@
  "ratePerLakh": {
   "2020": 31.0,
   "2021": 53.7,
-  "2022": 96.6,
-  "2023": 82.2,
-  "2024": 115.0
+  "2022": 96.5,
+  "2023": 82.1,
+  "2024": 114.8
  },
  "chargesheetRate": {
   "2022": 82.0,
+  "2023": 81.9,
   "2024": 65.8
  },
- "populationBaseNote": "Rate = reported cases per 1,00,000 women on the Census-2011 female population - the same fixed base NCRB uses (our 2022 & 2024 rates match NCRB's published figures). Because the base does not move, later-year rates run slightly high vs today's population.",
- "source": "NCRB Crime in India: metro-city totals & rate (Table 3B.1, 2022 & 2024 volumes) and crime-head split (Table 3B.2, 2024), via OpenCity (data.opencity.in).",
+ "populationBaseNote": "Rate = reported cases per 1,00,000 women, on the Census-2011 female population. 2022 to 2024 rates are NCRB's published figures. 2020 and 2021 are worked out from NCRB's case counts and its rounded population figure. NCRB still uses the 2011 population, so a city that has grown since then would show a lower rate on today's.",
+ "source": "NCRB Crime in India, Volume I, Table 3B.1 (2022, 2023 and 2024): metro-city totals, rate and charge-sheeting rate. ncrb.gov.in",
  "lastUpdated": "NCRB Crime in India 2024",
- "lastReviewed": "2026-07-30",
+ "lastReviewed": "2026-12-26",
  "heads": {
   "unit": "cases",
-  "source": "NCRB Crime in India, Table 3B.2 (Crime against Women, crime head-wise, metropolitan cities): 2022 & 2023 volumes (IPC) and 2024 volume (BNS).",
-  "regimeNote": "2022-2023 use IPC section labels, 2024 uses the new BNS labels; both are mapped to one consistent set of head names. Heads we could not confidently isolate for a year fall into 'Other offences', never invented.",
-  "scopeNote": "'Public' vs 'Domestic' groups offences by TYPE, not by where each incident happened (NCRB does not record location).",
-  "principalOffenceNote": "NCRB counts each FIR under a single most-serious head, so heads never double-count and the listed heads plus 'Other offences' equal the city total.",
+  "source": "NCRB Crime in India, Volume I: Table 3B.2 (2022 to 2024) and Table 1B.4 (2022 and 2023), metropolitan cities.",
+  "regimeNote": "2022 and 2023 use IPC sections. 2024 also includes the new BNS sections (in force from 1 July 2024). We map both to one set of names. Offences not listed here are in 'Other offences'.",
+  "scopeNote": "These groups are by type of offence. NCRB does not record where it happened.",
+  "principalOffenceNote": "NCRB counts each FIR once, under the offence with the highest punishment. So the listed offences plus 'Other offences' equal the city total.",
   "availableYears": [
    2022,
    2023,
@@ -51,68 +52,96 @@
      {
       "id": "cruelty",
       "name": "Cruelty by husband or relatives",
-      "scope": "domestic",
+      "scope": "home",
       "isChild": false,
       "cases": 611
      },
      {
       "id": "molestation",
       "name": "Assault to outrage modesty",
-      "scope": "public",
+      "scope": "other",
       "isChild": false,
-      "cases": 130
+      "cases": 3
      },
      {
       "id": "kidnap_abduction",
       "name": "Kidnapping & abduction of women",
-      "scope": "public",
+      "scope": "other",
       "isChild": false,
       "cases": 51
      },
      {
       "id": "rape",
       "name": "Rape",
-      "scope": "public",
+      "scope": "other",
       "isChild": false,
       "cases": 68
      },
      {
       "id": "pocso_girls",
       "name": "POCSO (girls under 18)",
-      "scope": "public",
+      "scope": "other",
       "isChild": true,
       "cases": 129
      },
      {
       "id": "trafficking",
       "name": "Immoral traffic (ITPA)",
-      "scope": "public",
+      "scope": "other",
       "isChild": false,
-      "cases": 2
+      "cases": 5
+     },
+     {
+      "id": "sexual_harassment",
+      "name": "Sexual harassment",
+      "scope": "other",
+      "isChild": false,
+      "cases": 100
+     },
+     {
+      "id": "stalking",
+      "name": "Stalking",
+      "scope": "other",
+      "isChild": false,
+      "cases": 16
      },
      {
       "id": "insult_modesty",
       "name": "Insult to modesty of women",
-      "scope": "public",
+      "scope": "other",
       "isChild": false,
       "cases": 0
      },
      {
       "id": "cyber",
       "name": "Cyber crimes against women",
-      "scope": "public",
+      "scope": "other",
       "isChild": false,
       "cases": 15
      },
      {
       "id": "dowry_deaths",
       "name": "Dowry deaths",
-      "scope": "domestic",
+      "scope": "home",
       "isChild": false,
       "cases": 32
+     },
+     {
+      "id": "acid_attack",
+      "name": "Acid attack",
+      "scope": "other",
+      "isChild": false,
+      "cases": 2
+     },
+     {
+      "id": "dowry_act",
+      "name": "Dowry Prohibition Act",
+      "scope": "home",
+      "isChild": false,
+      "cases": 2
      }
     ],
-    "otherCases": 25
+    "otherCases": 29
    },
    "2023": {
     "total": 904,
@@ -120,68 +149,96 @@
      {
       "id": "cruelty",
       "name": "Cruelty by husband or relatives",
-      "scope": "domestic",
+      "scope": "home",
       "isChild": false,
       "cases": 413
      },
      {
       "id": "molestation",
       "name": "Assault to outrage modesty",
-      "scope": "public",
+      "scope": "other",
       "isChild": false,
-      "cases": 146
+      "cases": 1
      },
      {
       "id": "kidnap_abduction",
       "name": "Kidnapping & abduction of women",
-      "scope": "public",
+      "scope": "other",
       "isChild": false,
       "cases": 29
      },
      {
       "id": "rape",
       "name": "Rape",
-      "scope": "public",
+      "scope": "other",
       "isChild": false,
       "cases": 83
      },
      {
       "id": "pocso_girls",
       "name": "POCSO (girls under 18)",
-      "scope": "public",
+      "scope": "other",
       "isChild": true,
       "cases": 169
      },
      {
       "id": "trafficking",
       "name": "Immoral traffic (ITPA)",
-      "scope": "public",
+      "scope": "other",
       "isChild": false,
-      "cases": 5
+      "cases": 15
+     },
+     {
+      "id": "sexual_harassment",
+      "name": "Sexual harassment",
+      "scope": "other",
+      "isChild": false,
+      "cases": 101
+     },
+     {
+      "id": "stalking",
+      "name": "Stalking",
+      "scope": "other",
+      "isChild": false,
+      "cases": 33
      },
      {
       "id": "insult_modesty",
       "name": "Insult to modesty of women",
-      "scope": "public",
+      "scope": "other",
       "isChild": false,
       "cases": 0
      },
      {
       "id": "cyber",
       "name": "Cyber crimes against women",
-      "scope": "public",
+      "scope": "other",
       "isChild": false,
       "cases": 0
      },
      {
       "id": "dowry_deaths",
       "name": "Dowry deaths",
-      "scope": "domestic",
+      "scope": "home",
       "isChild": false,
       "cases": 26
+     },
+     {
+      "id": "acid_attack",
+      "name": "Acid attack",
+      "scope": "other",
+      "isChild": false,
+      "cases": 0
+     },
+     {
+      "id": "dowry_act",
+      "name": "Dowry Prohibition Act",
+      "scope": "home",
+      "isChild": false,
+      "cases": 5
      }
     ],
-    "otherCases": 33
+    "otherCases": 29
    },
    "2024": {
     "total": 1265,
@@ -189,89 +246,96 @@
      {
       "id": "cruelty",
       "name": "Cruelty by husband or relatives",
-      "scope": "domestic",
+      "scope": "home",
       "isChild": false,
       "cases": 300
      },
      {
       "id": "molestation",
       "name": "Assault to outrage modesty",
-      "scope": "public",
+      "scope": "other",
       "isChild": false,
       "cases": 57
      },
      {
       "id": "kidnap_abduction",
       "name": "Kidnapping & abduction of women",
-      "scope": "public",
+      "scope": "other",
       "isChild": false,
       "cases": 326
      },
      {
       "id": "rape",
       "name": "Rape",
-      "scope": "public",
+      "scope": "other",
       "isChild": false,
       "cases": 93
      },
      {
       "id": "pocso_girls",
       "name": "POCSO (girls under 18)",
-      "scope": "public",
+      "scope": "other",
       "isChild": true,
       "cases": 242
      },
      {
       "id": "trafficking",
       "name": "Immoral traffic (ITPA)",
-      "scope": "public",
+      "scope": "other",
       "isChild": false,
-      "cases": 8
+      "cases": 0
      },
      {
       "id": "sexual_harassment",
       "name": "Sexual harassment",
-      "scope": "public",
+      "scope": "other",
       "isChild": false,
       "cases": 26
      },
      {
       "id": "stalking",
       "name": "Stalking",
-      "scope": "public",
+      "scope": "other",
       "isChild": false,
       "cases": 21
      },
      {
       "id": "insult_modesty",
       "name": "Insult to modesty of women",
-      "scope": "public",
+      "scope": "other",
       "isChild": false,
       "cases": 2
      },
      {
       "id": "cyber",
       "name": "Cyber crimes against women",
-      "scope": "public",
+      "scope": "other",
       "isChild": false,
       "cases": 0
      },
      {
       "id": "dowry_deaths",
       "name": "Dowry deaths",
-      "scope": "domestic",
+      "scope": "home",
       "isChild": false,
       "cases": 18
      },
      {
       "id": "acid_attack",
       "name": "Acid attack",
-      "scope": "public",
+      "scope": "other",
       "isChild": false,
-      "cases": 1
+      "cases": 2
+     },
+     {
+      "id": "dowry_act",
+      "name": "Dowry Prohibition Act",
+      "scope": "home",
+      "isChild": false,
+      "cases": 8
      }
     ],
-    "otherCases": 171
+    "otherCases": 170
    }
   }
  }

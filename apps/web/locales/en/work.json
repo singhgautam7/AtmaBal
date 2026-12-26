@@ -1,0 +1,107 @@
+{
+  "_meta": {
+    "kind": "legal",
+    "complete": true,
+    "reviewed": false
+  },
+  "hub": {
+    "title": "Work and my rights",
+    "intro": "Your rights at work, in plain words. Read what you need. You can take your time."
+  },
+  "guides": {
+    "harassment": {
+      "title": "Harassment at work",
+      "card": "What counts, and who to tell",
+      "answer": "The law protects you from sexual harassment at work. You can complain to a committee, to the police, or both. Not deciding yet is also fine.",
+      "sections": {
+        "counts": {
+          "title": "What counts",
+          "body": "Behaviour of a sexual kind that you did not want.",
+          "items": {
+            "touch": "Unwanted touch or advances",
+            "favours": "Asking or demanding sexual favours",
+            "remarks": "Sexual remarks or jokes about you",
+            "pictures": "Showing you porn",
+            "other": "Any other unwelcome sexual act, in words or without them"
+          }
+        },
+        "where": {
+          "title": "Who hears it",
+          "items": {
+            "internal": "A workplace with {workPoshIcMin} or more workers must have an Internal Committee.",
+            "local": "If there are fewer workers, or your complaint is against the employer, the district’s Local Committee hears it. The District Officer sets it up.",
+            "home": "Domestic workers in a home are covered too. They go to the Local Committee.",
+            "shebox": "You can also complain online on SHe-Box, a government portal. It sends your complaint to the right committee."
+          }
+        },
+        "how": {
+          "title": "How and by when",
+          "items": {
+            "write": "Complain in writing. If you cannot, the committee must help you write it.",
+            "time": "Do it within {workPoshFileMonths} months of the incident, or of the last one if it happened more than once.",
+            "extend": "The committee can allow up to {workPoshExtendMonths} more months if something stopped you.",
+            "inquiry": "The inquiry must finish within {workPoshInquiryDays} days.",
+            "settle": "A settlement is tried only if you ask for it. Money cannot be its basis."
+          }
+        },
+        "protect": {
+          "title": "While it is looked into",
+          "items": {
+            "leave": "You can ask in writing for leave of up to {workPoshLeaveMonths} months, on top of your usual leave.",
+            "move": "You can ask for you or the other person to be moved.",
+            "private": "Your complaint, your name and the inquiry must not be made public."
+          }
+        },
+        "police": {
+          "title": "Police is a separate route",
+          "body": "Some acts are also crimes. You can go to the police as well as the committee, at the same time or later. Legal advice is free for women."
+        }
+      },
+      "more": {
+        "proof": {
+          "q": "What should I keep?",
+          "a": "Messages, emails, dates, places and who saw it. Keep a copy somewhere only you can open."
+        },
+        "false": {
+          "q": "What if I cannot prove it?",
+          "a": "Not being able to prove it is not, by itself, a reason for action against you. A complaint found to be knowingly false is treated differently."
+        }
+      }
+    },
+    "periodLeave": {
+      "title": "Period leave",
+      "card": "Paid period leave in Karnataka",
+      "answer": "In Karnataka, many women workers get {workPeriodDays} paid day of period leave each month. We found no national law that gives it.",
+      "sections": {
+        "karnataka": {
+          "title": "Karnataka",
+          "items": {
+            "who": "Women aged {workPeriodMinAge} to {workPeriodMaxAge}, permanent, contract or outsourced.",
+            "where": "Workplaces under the laws for factories, shops and commercial establishments, plantations, beedi and cigar work, and motor transport.",
+            "much": "{workPeriodDays} day a month, up to {workPeriodYearDays} a year. Unused leave does not move to the next month.",
+            "certificate": "You do not need a medical certificate.",
+            "govt": "A separate order covers women in state government jobs."
+          }
+        },
+        "status": {
+          "title": "Where it stands",
+          "body": "Checked on {workPeriodChecked}. On {workPeriodHcDate} the High Court told the state to carry out its policy strictly until a law is passed. A bill has been placed before the legislature. We found no record that it has become law. Rules can change, so check again."
+        },
+        "ask": {
+          "title": "If you are refused",
+          "items": {
+            "hr": "Ask HR in writing and keep a copy.",
+            "labour": "You can contact the Karnataka Labour Department.",
+            "aid": "Free legal aid is available to women."
+          }
+        }
+      },
+      "more": {
+        "other": {
+          "q": "I work outside Karnataka",
+          "a": "Some states have their own rules for some workers. Ask HR or your department what applies to you."
+        }
+      }
+    }
+  }
+}

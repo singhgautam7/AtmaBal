@@ -1,0 +1,41 @@
+{
+  "_meta": { "kind": "ui", "complete": true, "reviewed": false },
+  "brand": "Atma Bal",
+  "neutral": {
+    "title": "Local Info & Resources",
+    "description": "Local information, guides and resources."
+  },
+  "share": {
+    "title": "Atma Bal: help and rights for women in India",
+    "description": "Find help near you, understand your options, and get period and body help. Free and private."
+  },
+  "pages": {
+    "home": { "title": "Home", "card": "Start here", "description": "Help for women in India, in plain words. Free and private." },
+    "unsafe": { "title": "I feel unsafe right now", "card": "Call, share where you are, or find a safe place", "description": "Call for help, share where you are, or find a safe place." },
+    "map": { "title": "Near me", "card": "Police, hospitals, washrooms and more", "description": "Find women’s police stations, One Stop Centres, hospitals, washrooms and pharmacies near you. Your location stays on your phone." },
+    "guides": { "title": "Guides", "card": "All help in one list", "description": "Short guides on safety, rights, work, body and periods." },
+    "periods": { "title": "Period help", "card": "Pain, no pad, or “is this normal?”", "description": "Period pain, missing pads, late periods and pad sizes, in plain words. See when your next period may come. Nothing is saved." },
+    "periods/check": { "title": "Is this normal?", "card": "A short check on flow, pain and gaps", "description": "A short check on period flow, pain, gaps and bleeding between periods. It never names a condition, and nothing is saved." },
+    "periods/diary": { "title": "Pain and period diary", "card": "Fill in by hand", "description": "A one-page diary for pain and periods, to print and fill in by hand." },
+    "periods/doctor-note": { "title": "Note for the doctor", "card": "Fill in here, then print", "description": "A one-page note about your periods and pain, to print and take to a doctor. Nothing you type is saved." },
+    "calm": { "title": "Calm", "card": "Breathe with a slow guide", "description": "Slow breathing exercises with a picture, sound and count. Works offline. Free, with no account." },
+    "options": { "title": "Something happened to me", "card": "Your options, at your own pace", "description": "See your options and rights after something happened, at your own pace." },
+    "rights": { "title": "Your rights", "card": "What the police must do, and what is free", "description": "Your rights at the police station and after." },
+    "first-24-hours": { "title": "The first 24 hours", "card": "What can help soon after, and what can wait", "description": "What can help in the first day, and what can wait." },
+    "how-it-works": { "title": "How it works", "card": "Police station, medical exam, One Stop Centre", "description": "What happens at a police station, a medical exam and a One Stop Centre." },
+    "complaint-letter": { "title": "Complaint letter", "card": "Write it here, then print or copy", "description": "Write a complaint letter, then print or copy it." },
+    "incident-log": { "title": "Incident log", "card": "Dates, places and proof in one table", "description": "Write down what happened and when, then print it." },
+    "safety-plan": { "title": "Safety plan", "card": "A checklist for leaving or staying safely", "description": "A checklist for leaving or staying safely." },
+    "photos": { "title": "Private photos and blackmail", "card": "Shared, threatened, or faked", "description": "What to do if private photos are shared, faked or used to threaten you." },
+    "work": { "title": "Work and my rights", "card": "Harassment, period leave, and who to tell", "description": "Rights at work, and who to tell." },
+    "body": { "title": "My body", "card": "Vaccine, abortion law, seeing a doctor", "description": "Plain answers on the HPV vaccine, abortion law in India, low-cost pads and seeing a doctor." },
+    "under18": { "title": "For girls under 18", "card": "Simple steps, and who can help", "description": "Simple steps and people who can help, for girls under 18." },
+    "crime": { "title": "View crime stats", "card": "Reported crime in your city, explained", "description": "What reported crime numbers can and cannot tell you." },
+    "helplines": { "title": "Helplines", "card": "Numbers we have checked", "description": "Helpline numbers in India, with the date each was checked." },
+    "official": { "title": "Official websites", "card": "What to expect before you open them", "description": "What to expect on official complaint websites, and what to do if they do not open." },
+    "about": { "title": "About", "card": "Who made this, and why", "description": "Who made this site, and what it does not do." },
+    "methodology": { "title": "Data and sources", "card": "Where each fact comes from", "description": "Where the data and facts on this site come from." },
+    "corrections": { "title": "Corrections", "card": "Tell us about a mistake", "description": "Tell us about a mistake on this site." },
+    "search": { "title": "Search", "card": "Search all help", "description": "Search all help on this site." }
+  }
+}

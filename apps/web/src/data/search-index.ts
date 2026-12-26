@@ -1,57 +1,77 @@
 /**
- * Prebuilt static search index. Assembled at build time from the content data +
- * hand-added pages and key terms, so search is fully client-side and offline -
- * no server, no query logging.
+ * Builds the search index for one language, at build time: every page in
+ * meta.json, every guide and every helpline. A page's own text file is searched
+ * too when it is named after the page.
  */
-import { RIGHTS } from './rights';
-import { FIRST_24 } from './first24';
-import { HELPLINES, CATEGORY_LABELS } from './helplines';
-import { EXPLAINERS } from './explainers';
+import fs from 'node:fs';
+import path from 'node:path';
+import { pageI18n } from '@/i18n/server';
+import { makeT, type Messages } from '@/i18n/translate';
+import type { SearchEntry } from '@/lib/search';
+import { FACT_VALUES } from './facts/values';
+import { GUIDES } from './guides';
+import { HELPLINES } from './helplines';
 
-export interface SearchEntry {
-  title: string;
-  snippet: string;
-  href: string;
-  /** Space-joined extra terms to match on (lowercased at search time). */
-  keywords: string;
+const hasText = (ns: string) => fs.existsSync(path.join(process.cwd(), 'locales', 'en', `${ns}.json`));
+
+/** Fills facts into raw text. Other placeholders are dropped. */
+const fill = (s: string) => s.replace(/\{(\w+)\}/g, (_, id: string) => FACT_VALUES[id] ?? '');
+
+function strings(node: string | Messages | undefined): string[] {
+  if (node === undefined) return [];
+  return typeof node === 'string' ? [fill(node)] : Object.values(node).flatMap(strings);
 }
 
-const PAGES: SearchEntry[] = [
-  { title: 'Crime in your city', snippet: 'Honest NCRB crime data by offence type, for 19 metros.', href: '/crime', keywords: 'ncrb statistics rate charge-sheet head' },
-  { title: 'Know your options', snippet: 'Your rights and next steps, in plain language.', href: '/options', keywords: 'form scenario rights next steps' },
-  { title: 'Get help now', snippet: 'Verified helplines and your nearest police / women’s station.', href: '/map?city=bengaluru', keywords: 'map station police women osc directions near me' },
-  { title: 'Helpline directory', snippet: 'Filterable national helplines with tap-to-call.', href: '/helplines', keywords: 'call number phone 112 181 1098 1930 14416' },
-  { title: 'In-the-moment tools', snippet: 'Guides, rights cards and templates in one place.', href: '/tools', keywords: 'templates guide first 24 hours' },
-  { title: 'First 24 hours', snippet: 'Calm, time-sensitive steps after an incident.', href: '/first-24-hours', keywords: 'evidence medical exam note contact' },
-  { title: 'Know your rights', snippet: 'Save-able cards - Zero FIR, free FIR copy, e-FIR, more.', href: '/rights', keywords: 'card police station right' },
-  { title: 'Written-complaint template', snippet: 'A fill-in-the-blank FIR-request letter to the police.', href: '/complaint-letter', keywords: 'letter sho application print download' },
-  { title: 'Incident log', snippet: 'A dated record you can keep over time.', href: '/incident-log', keywords: 'diary record log evidence' },
-  { title: 'Safety planning', snippet: 'A calm checklist for an ongoing unsafe situation.', href: '/safety-plan', keywords: 'leave documents essentials plan domestic' },
-  { title: 'How it works', snippet: 'What actually happens when you file an FIR, get a medical exam, or visit a One Stop Centre.', href: '/how-it-works', keywords: 'process explainer expect' },
-  { title: 'A minute to breathe', snippet: 'A quiet space to steady yourself.', href: '/grounding', keywords: 'overwhelmed calm breathing grounding' },
-  { title: 'Methodology & sources', snippet: 'Where every number comes from, and its limits.', href: '/methodology', keywords: 'source ncrb 2011 principal offence' },
-  { title: 'About', snippet: 'What Atma Bal is - independent, non-commercial.', href: '/about', keywords: 'about independent' },
-  { title: 'Corrections', snippet: 'Report something wrong or out of date.', href: '/corrections', keywords: 'wrong fix email report' },
-];
+export function buildSearchIndex(locale: string): SearchEntry[] {
+  // Routes come from English; the text is then read in one language only.
+  const english = pageI18n('en').messages(['meta']).meta!;
+  const routes = Object.keys(english.pages as Messages).filter((r) => r !== 'home' && r !== 'search');
+  const own = routes.filter(hasText);
+  const spaces = [...new Set(['search', 'helplines', ...own, ...GUIDES.map((g) => g.ns)])];
+  const i18n = pageI18n(locale, spaces);
+  const text = i18n.messages([...spaces, 'meta']);
+  const at = (ns: string, key: string) => {
+    const node = key.split('.').reduce<string | Messages | undefined>(
+      (n, part) => (typeof n === 'object' ? n[part] : undefined),
+      text[ns],
+    );
+    return strings(node).join(' ');
+  };
+  const words = (route: string) => at('search', `synonyms.${route}`);
 
-const KEY_TERMS: SearchEntry[] = [
-  { title: 'Zero FIR', snippet: 'File an FIR at ANY police station, wherever it happened.', href: '/rights#zero-fir', keywords: 'jurisdiction any station refuse' },
-  { title: 'Free copy of your FIR', snippet: 'You are entitled to a copy of your FIR at no cost.', href: '/rights#free-copy', keywords: 'fir number' },
-  { title: 'e-FIR', snippet: 'Report electronically, without going to the station first.', href: '/rights#e-fir', keywords: 'online electronic' },
-  { title: 'One Stop Centre (Sakhi)', snippet: 'Walk in for medical, legal, police and counselling help - no FIR needed.', href: '/how-it-works#one-stop-centre', keywords: 'sakhi shelter counselling' },
-  { title: 'Medical examination', snippet: 'Free, time-sensitive, and your right.', href: '/how-it-works#medical-exam', keywords: 'hospital evidence rape sexual assault' },
-];
+  const pages = routes
+    .filter((route) => !GUIDES.some((g) => g.slug === route))
+    .map((route) => ({
+      route,
+      title: at('meta', `pages.${route}.title`),
+      text: at('meta', `pages.${route}.card`),
+      words: words(route),
+      body: [at('meta', `pages.${route}.description`), ...(own.includes(route) ? strings(text[route]) : [])].join(' '),
+    }));
 
-export const SEARCH_INDEX: SearchEntry[] = [
-  ...PAGES,
-  ...KEY_TERMS,
-  ...RIGHTS.map((r) => ({ title: r.title, snippet: r.body, href: `/rights#${r.id}`, keywords: `right ${r.tag} ${r.law.section ?? ''}` })),
-  ...EXPLAINERS.map((e) => ({ title: e.title, snippet: e.intro, href: `/how-it-works#${e.id}`, keywords: 'process explainer' })),
-  ...FIRST_24.map((s) => ({ title: s.title, snippet: s.body.slice(0, 120), href: `/first-24-hours#${s.id}`, keywords: 'first 24 hours' })),
-  ...HELPLINES.map((h) => ({
-    title: `${h.name} · ${h.number}`,
-    snippet: h.whatFor,
-    href: '/helplines',
-    keywords: `helpline call ${h.number} ${h.categories.map((c) => CATEGORY_LABELS[c]).join(' ')}`,
-  })),
-];
+  const guides = GUIDES.map((g) => {
+    const root = `guides.${g.key}`;
+    const t = makeT('en', (key) => at(g.ns, key), text[g.ns]!);
+    return {
+      route: g.slug,
+      title: at(g.ns, `${root}.title`),
+      text: at(g.ns, `${root}.card`),
+      words: words(g.slug),
+      body: [
+        at(g.ns, `${root}.answer`),
+        ...t.keys(`${root}.sections`).map((k) => at(g.ns, `${root}.sections.${k}.title`)),
+        ...t.keys(`${root}.more`).map((k) => at(g.ns, `${root}.more.${k}.q`)),
+      ].join(' '),
+    };
+  });
+
+  const lines = Object.values(HELPLINES).map((h) => ({
+    route: 'helplines',
+    title: `${at('helplines', `lines.${h.id}.name`)} · ${h.number}`,
+    text: at('helplines', `lines.${h.id}.what`),
+    words: '',
+    body: h.categories.map((c) => at('helplines', `categories.${c}`)).join(' '),
+  }));
+
+  return [...pages, ...guides, ...lines];
+}

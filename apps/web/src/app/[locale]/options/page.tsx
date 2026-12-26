@@ -1,24 +1,25 @@
-import { setRequestLocale, getTranslations } from 'next-intl/server';
-import { Logo } from '@/components/layout/logo';
+import type { Metadata } from 'next';
+import { PageShell } from '@/components/layout/page-shell';
 import { OptionsForm } from '@/components/options/options-form';
+import { pageLink } from '@/components/ui/link-list';
+import { namespacesFor } from '@/data/guides';
+import { ROUTES } from '@/data/options';
+import { pageI18n, pageMetadata } from '@/i18n/server';
 
-export default async function OptionsPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+type Props = { params: Promise<{ locale: string }> };
+const NS = ['options', ...namespacesFor(ROUTES)];
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  setRequestLocale(locale);
-  const t = await getTranslations('options');
+  return pageMetadata(pageI18n(locale, NS), NS, 'options');
+}
+
+export default async function OptionsPage({ params }: Props) {
+  const i18n = pageI18n((await params).locale, NS);
+  const links = Object.fromEntries(ROUTES.map((r) => [r, pageLink(i18n, r)]));
   return (
-    <main id="main" className="mx-auto max-w-[960px] px-5 py-6 sm:px-8">
-      <div className="mb-2 flex items-center justify-between">
-        <Logo size="sm" />
-        <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-ink-faint">
-          {t('eyebrow')}
-        </span>
-      </div>
-      <OptionsForm />
-    </main>
+    <PageShell i18n={i18n} page="options" client={['options']}>
+      <OptionsForm locale={i18n.locale} links={links} />
+    </PageShell>
   );
 }

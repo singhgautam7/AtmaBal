@@ -1,33 +1,27 @@
-import { Suspense } from 'react';
-import { setRequestLocale } from 'next-intl/server';
-import { SiteHeader } from '@/components/layout/site-header';
-import { TrustFooter } from '@/components/layout/trust-footer';
-import { CrimeDashboard } from '@/components/dashboard/crime-dashboard';
-import { getAllCrime, getCities, getJustice } from '@/data/loaders';
-import type { JusticeData } from '@/data/types';
+import type { Metadata } from 'next';
+import { CrimeGate } from '@/components/dashboard/crime-gate';
+import { PageShell } from '@/components/layout/page-shell';
+import { DEFAULT_CITY, getAllCrime, getCities, getJustice } from '@/data/loaders';
+import { pageI18n, pageMetadata } from '@/i18n/server';
 
-export default async function CrimePage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+const NS = ['crime'];
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const i18n = pageI18n((await params).locale, NS);
+  const meta = i18n.t('meta');
+  return pageMetadata(i18n, NS, 'crime', { title: meta('pages.crime.title'), description: meta('pages.crime.description') });
+}
+
+export default async function CrimePage({ params }: Props) {
   const { locale } = await params;
-  setRequestLocale(locale);
-
-  const allCrime = getAllCrime();
-  const cities = getCities();
-  // Disposal is state-level; only Bengaluru/Karnataka is populated for now.
-  const justiceByCity: Record<string, JusticeData | null> = { bengaluru: getJustice('bengaluru') };
-
+  const all = getAllCrime();
+  const cities = getCities()
+    .filter((c) => all[c.id])
+    .map(({ id, name }) => ({ id, name }));
   return (
-    <div className="flex min-h-screen flex-col">
-      <SiteHeader showCity />
-      <main id="main" className="mx-auto w-full max-w-[1100px] flex-1 px-5 py-8 sm:px-8">
-        <Suspense fallback={<div className="py-20 text-center text-ink-faint">Loading…</div>}>
-          <CrimeDashboard allCrime={allCrime} cities={cities} justiceByCity={justiceByCity} />
-        </Suspense>
-      </main>
-      <TrustFooter />
-    </div>
+    <PageShell i18n={pageI18n(locale, NS)} page="crime" client={NS}>
+      <CrimeGate locale={locale} cities={cities} initial={{ crime: all[DEFAULT_CITY]!, justice: getJustice() }} />
+    </PageShell>
   );
 }

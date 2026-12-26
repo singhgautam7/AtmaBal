@@ -1,30 +1,21 @@
+import languages from '../../locales/languages.json';
+
 /**
- * i18n routing configuration.
- *
- * Locale-prefixed routes (`/en`, `/hi`, `/kn`) exist from day one so adding a
- * language later is drop-in, not a refactor. **English is the only populated
- * locale at launch** - see specs/i18n.md. Hindi and Kannada resolve to English
- * with a visible "not yet available" note; we never mix languages on a page.
+ * Languages come from locales/languages.json. To add one: add its folder of
+ * text files and one line there. A language with `ready: false` still has
+ * routes, but every page shows whole in English with a notice.
  */
-export const locales = ['en', 'hi', 'kn'] as const;
-export type Locale = (typeof locales)[number];
-
-export const defaultLocale: Locale = 'en';
-
-/** Locales whose UI strings are actually translated and ready to serve. */
-export const readyLocales: readonly Locale[] = ['en'];
-
-/** Human-readable, in-language names for the (future) language switcher. */
-export const localeNames: Record<Locale, string> = {
-  en: 'English',
-  hi: 'हिन्दी',
-  kn: 'ಕನ್ನಡ',
-};
-
-export function isLocale(value: string): value is Locale {
-  return (locales as readonly string[]).includes(value);
+export interface Language {
+  code: string;
+  nativeName: string;
+  direction: 'ltr' | 'rtl';
+  ready: boolean;
 }
 
-export function isLocaleReady(locale: Locale): boolean {
-  return readyLocales.includes(locale);
+export const LANGUAGES = languages as Language[];
+export const locales: string[] = LANGUAGES.map((l) => l.code);
+export const defaultLocale = 'en';
+
+export function getLanguage(code: string): Language | undefined {
+  return LANGUAGES.find((l) => l.code === code);
 }

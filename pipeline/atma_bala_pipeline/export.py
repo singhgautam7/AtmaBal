@@ -1,99 +1,23 @@
-"""Export the SQLite source of truth to committed per-city JSON in ../data/.
-The static web app reads these files; there is no runtime DB."""
+"""Export the SQLite source of truth to committed per-city crime.json in ../data/.
+The static web app reads these files; there is no runtime DB. Places files are
+built by places.py and are never written here."""
 
 from __future__ import annotations
 
 import json
-import math
 import sqlite3
 from datetime import date
 from pathlib import Path
 
 from .db import PIPELINE_DIR
-from .models import Place, PlacesData
 
 DATA_DIR = PIPELINE_DIR.parent / "data"
-CENTER = (12.9796, 77.5906)  # Vidhana Soudha — stable default ordering only
-
-_TYPE_FROM_KIND = {"mahila": "women", "osc": "osc", "police": "police"}
-
-
-def _km(a: tuple[float, float], b: tuple[float, float]) -> float:
-    R = 6371
-    dlat = math.radians(b[0] - a[0])
-    dlng = math.radians(b[1] - a[1])
-    x = (math.sin(dlat / 2) ** 2
-         + math.cos(math.radians(a[0])) * math.cos(math.radians(b[0])) * math.sin(dlng / 2) ** 2)
-    return 2 * R * math.asin(min(1, math.sqrt(x)))
-
-
-def export_places(conn: sqlite3.Connection, city_id: str = "bengaluru") -> dict:
-    stations = conn.execute(
-        "SELECT * FROM station WHERE city_id=? AND active=1", (city_id,)
-    ).fetchall()
-    helplines = conn.execute(
-        "SELECT * FROM helpline WHERE active=1 ORDER BY display_order", ()
-    ).fetchall()
-
-    women = [s for s in stations if s["kind"] == "mahila"]
-    osc = [s for s in stations if s["kind"] == "osc"]
-    police = sorted((s for s in stations if s["kind"] == "police"),
-                    key=lambda s: _km(CENTER, (s["lat"], s["lng"])))
-
-    places: list[dict] = []
-
-    def add_station(s, ptype: str) -> None:
-        places.append(Place(
-            id=f"{ptype}-{len(places)}", type=ptype, name=s["name"], addr=s["address"] or "",
-            phone=s["phone"] or "", lat=s["lat"], lng=s["lng"], distanceLabel="",
-            handVerified=bool(s["hand_verified"]), lastVerified=s["last_verified"],
-            source=f"source#{s['source_id']}",
-        ).model_dump())
-
-    for s in women:
-        add_station(s, "women")
-    for s in osc:
-        add_station(s, "osc")
-    for s in police:
-        add_station(s, "police")
-    for h in helplines:
-        places.append(Place(
-            id=f"helpline-{len(places)}", type="helpline", name=h["name"],
-            addr=h["description"] or "", phone=h["number"], distanceLabel="Call from anywhere",
-            handVerified=True, lastVerified=h["last_verified"], source=f"source#{h['source_id']}",
-        ).model_dump())
-
-    payload = PlacesData(
-        city=city_id,
-        source="OpenStreetMap (Overpass) + Nominatim; women stations & OSC hand-checked",
-        lastUpdated=max((s["last_verified"] for s in stations), default=""),
-        places=[Place(**p) for p in places],
-    )
-
-    out_dir = DATA_DIR / city_id
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "places.json").write_text(
-        json.dumps(payload.model_dump(), ensure_ascii=False, indent=1)
-    )
-
-    features = [
-        {"type": "Feature",
-         "geometry": {"type": "Point", "coordinates": [p["lng"], p["lat"]]},
-         "properties": {"id": p["id"], "name": p["name"], "type": p["type"]}}
-        for p in places if p["lat"] is not None
-    ]
-    (out_dir / "stations.geojson").write_text(
-        json.dumps({"type": "FeatureCollection", "features": features}, ensure_ascii=False, indent=1)
-    )
-    return {"places": len(places), "geojson_features": len(features)}
-
-
 def export_crime(conn: sqlite3.Connection) -> dict:
     """Write per-city crime.json (real NCRB totals + rate + per-head split) + cities.json.
 
     Data-integrity rules baked in here:
-      * rate/lakh is computed per year as cases / 2011-female-population (NCRB's own
-        base); a single, verifiable source. No stored/smeared rate.
+      * rate/lakh is NCRB's published figure where a volume prints it (2022-2024),
+        else cases / 2011 female population. Base stays 2011.
       * charge-sheet is emitted ONLY for the years NCRB actually publishes it; missing
         years are simply absent (the UI shows "not available", never a copied value).
       * the per-head split (crime_stat) is emitted per year it exists; "Other offences"
@@ -102,20 +26,25 @@ def export_crime(conn: sqlite3.Connection) -> dict:
         `items` here only if truly absent; the UI marks such heads "not available".
     """
     POP_NOTE = (
-        "Rate = reported cases per 1,00,000 women on the Census-2011 female population - the "
-        "same fixed base NCRB uses (our 2022 & 2024 rates match NCRB's published figures). "
-        "Because the base does not move, later-year rates run slightly high vs today's population."
+        "Rate = reported cases per 1,00,000 women, on the Census-2011 female population. "
+        "2022 to 2024 rates are NCRB's published figures. 2020 and 2021 are worked out from "
+        "NCRB's case counts and its rounded population figure. NCRB still uses the 2011 "
+        "population, so a city that has grown since then would show a lower rate on today's."
     )
-    SOURCE = ("NCRB Crime in India: metro-city totals & rate (Table 3B.1, 2022 & 2024 volumes) "
-              "and crime-head split (Table 3B.2, 2024), via OpenCity (data.opencity.in).")
-    HEAD_SOURCE = ("NCRB Crime in India 2024, Table 3B.2 (Crime against Women, crime head-wise, "
-                   "metropolitan cities).")
-    PRINCIPAL = ("NCRB counts each FIR under a single most-serious head, so heads never "
-                 "double-count and the listed heads plus 'Other offences' equal the city total.")
+    SOURCE = ("NCRB Crime in India, Volume I, Table 3B.1 (2022, 2023 and 2024): metro-city "
+              "totals, rate and charge-sheeting rate. ncrb.gov.in")
+    HEAD_SOURCE = ("NCRB Crime in India, Volume I: Table 3B.2 (2022 to 2024) and Table 1B.4 "
+                   "(2022 and 2023), metropolitan cities.")
+    REGIME = ("2022 and 2023 use IPC sections. 2024 also includes the new BNS sections (in "
+              "force from 1 July 2024). We map both to one set of names. Offences not listed "
+              "here are in 'Other offences'.")
+    SCOPE_NOTE = ("These groups are by type of offence. NCRB does not record where it "
+                  "happened.")
+    PRINCIPAL = ("NCRB counts each FIR once, under the offence with the highest punishment. "
+                 "So the listed offences plus 'Other offences' equal the city total.")
     last_reviewed = date.today().isoformat()
 
-    head_meta = {r["id"]: (r["display_name"], r["display_order"])
-                 for r in conn.execute("SELECT id, display_name, display_order FROM crime_head")}
+    head_meta = {r["id"]: r for r in conn.execute("SELECT * FROM crime_head")}
 
     cities = conn.execute(
         "SELECT DISTINCT c.id, c.name, c.is_live,"
@@ -134,7 +63,7 @@ def export_crime(conn: sqlite3.Connection) -> dict:
             continue
         pop = next((r["population_lakh"] for r in rows if r["population_lakh"]), None)
         totals = {str(r["year"]): r["cases"] for r in rows}
-        rate = {str(r["year"]): round(r["cases"] / pop, 1) for r in rows if pop}
+        rate = {str(r["year"]): r["rate_per_lakh"] for r in rows}
         cs = {str(r["year"]): r["chargesheet_rate"] for r in rows if r["chargesheet_rate"] is not None}
 
         # Per-head split per year, from crime_stat (measure='cases').
@@ -146,8 +75,12 @@ def export_crime(conn: sqlite3.Connection) -> dict:
             by_year.setdefault(str(r["year"]), {})[r["head_id"]] = int(r["value"])
         heads_by_year = {}
         for y, hmap in by_year.items():
-            items = [{"id": hid, "name": head_meta.get(hid, (hid, 99))[0], "cases": v}
-                     for hid, v in sorted(hmap.items(), key=lambda kv: head_meta.get(kv[0], ("", 99))[1])]
+            items = [{"id": hid, "name": head_meta[hid]["display_name"],
+                      # offence TYPE, never a place
+                      "scope": "home" if head_meta[hid]["scope"] == "domestic" else "other",
+                      "isChild": bool(head_meta[hid]["is_child"]), "cases": v}
+                     for hid, v in sorted(hmap.items(),
+                                          key=lambda kv: head_meta[kv[0]]["display_order"])]
             total_y = totals.get(y)
             other = (total_y - sum(hmap.values())) if total_y is not None else None
             heads_by_year[y] = {"total": total_y, "items": items, "otherCases": other}
@@ -164,7 +97,8 @@ def export_crime(conn: sqlite3.Connection) -> dict:
             "lastUpdated": "NCRB Crime in India 2024",
             "lastReviewed": last_reviewed,
             "heads": {
-                "unit": "cases", "source": HEAD_SOURCE, "principalOffenceNote": PRINCIPAL,
+                "unit": "cases", "source": HEAD_SOURCE, "regimeNote": REGIME,
+                "scopeNote": SCOPE_NOTE, "principalOffenceNote": PRINCIPAL,
                 "availableYears": sorted(int(y) for y in heads_by_year),
                 "byYear": heads_by_year,
             },

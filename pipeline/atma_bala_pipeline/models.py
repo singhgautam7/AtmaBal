@@ -9,78 +9,65 @@ from __future__ import annotations
 
 from typing import Literal, Optional
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, model_validator
 
-Scope = Literal["public", "domestic"]
-Measure = Literal["cases", "victims", "rate"]
-PlaceType = Literal["women", "police", "osc", "helpline"]
+Scope = Literal["home", "other"]  # offence type, never a place
 
 
-class CrimeHeadRow(BaseModel):
+class CrimeHeadItem(BaseModel):
     id: str
     name: str
     scope: Scope
-    victimFactor: float = Field(gt=0)
-    cases: list[float]
+    isChild: bool
+    cases: Optional[int] = Field(ge=0)  # None = not published; never a zero
 
-    @field_validator("cases")
-    @classmethod
-    def non_negative(cls, v: list[float]) -> list[float]:
-        if any(x < 0 for x in v):
-            raise ValueError("crime counts must be non-negative")
-        return v
+
+class CrimeHeadYear(BaseModel):
+    total: int = Field(ge=0)
+    items: list[CrimeHeadItem]
+    otherCases: int = Field(ge=0)
+
+    @model_validator(mode="after")
+    def sums(self) -> "CrimeHeadYear":
+        if sum(i.cases or 0 for i in self.items) + self.otherCases != self.total:
+            raise ValueError("heads + other must equal the total")
+        return self
+
+
+class CrimeHeads(BaseModel):
+    unit: str
+    source: str
+    regimeNote: str
+    scopeNote: str
+    principalOffenceNote: str
+    availableYears: list[int]
+    byYear: dict[str, CrimeHeadYear]
 
 
 class CrimeData(BaseModel):
     city: str
     cityName: str
+    state: str
     years: list[int]
+    totals: dict[str, int]
     populationLakh: float = Field(gt=0)
+    populationBaseYear: int
+    ratePerLakh: dict[str, float]
+    chargesheetRate: dict[str, float]
     populationBaseNote: str
-    lastUpdated: str
-    provisional: bool
-    heads: list[CrimeHeadRow]
-
-    @field_validator("heads")
-    @classmethod
-    def aligned_series(cls, heads: list[CrimeHeadRow], info) -> list[CrimeHeadRow]:
-        years = info.data.get("years") or []
-        for h in heads:
-            if len(h.cases) != len(years):
-                raise ValueError(f"head {h.id}: {len(h.cases)} points but {len(years)} years")
-        return heads
-
-
-class Place(BaseModel):
-    id: str
-    type: PlaceType
-    name: str
-    addr: str = ""
-    phone: str = ""
-    lat: Optional[float] = None
-    lng: Optional[float] = None
-    distanceLabel: str = ""
-    handVerified: bool
-    lastVerified: str
-    source: Optional[str] = None
-
-    @field_validator("lat")
-    @classmethod
-    def lat_range(cls, v: Optional[float]) -> Optional[float]:
-        if v is not None and not (-90 <= v <= 90):
-            raise ValueError("lat out of range")
-        return v
-
-    @field_validator("lng")
-    @classmethod
-    def lng_range(cls, v: Optional[float]) -> Optional[float]:
-        if v is not None and not (-180 <= v <= 180):
-            raise ValueError("lng out of range")
-        return v
-
-
-class PlacesData(BaseModel):
-    city: str
     source: str
     lastUpdated: str
-    places: list[Place]
+    lastReviewed: str
+    heads: CrimeHeads
+
+    @model_validator(mode="after")
+    def aligned(self) -> "CrimeData":
+        years = {str(y) for y in self.years}
+        if set(self.totals) != years or set(self.ratePerLakh) != years:
+            raise ValueError("totals and ratePerLakh must cover every year")
+        for y, h in self.heads.byYear.items():
+            if h.total != self.totals[y]:
+                raise ValueError(f"{y}: head total differs from city total")
+        if sorted(map(int, self.heads.byYear)) != self.heads.availableYears:
+            raise ValueError("availableYears must match byYear")
+        return self

@@ -13,7 +13,9 @@
     "lint": "bun --filter @atmabal/web lint",
     "test": "bun --filter @atmabal/web test",
     "e2e": "bun --filter @atmabal/web e2e",
-    "typecheck": "bun --filter @atmabal/web typecheck"
+    "typecheck": "bun --filter @atmabal/web typecheck",
+    "i18n:check": "bun --filter @atmabal/web i18n:check",
+    "check:links": "bun --filter @atmabal/web check:links"
   },
   "engines": {
     "bun": ">=1.1.0"

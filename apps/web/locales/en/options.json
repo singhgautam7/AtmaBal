@@ -1,0 +1,230 @@
+{
+  "_meta": {
+    "kind": "legal",
+    "complete": true,
+    "reviewed": false
+  },
+  "title": "Something happened to me",
+  "intro": "A few short questions. Then your options. You choose what to do, and when.",
+  "back": "Back",
+  "stepOf": "Question {current} of {total}",
+  "continue": "Continue",
+  "seeOptions": "See my options",
+  "startOver": "Start over",
+  "print": "Print this",
+  "step1": {
+    "title": "What happened?",
+    "help": "There is no wrong answer. You can change it at any time."
+  },
+  "step2": {
+    "title": "About when did this happen?",
+    "help": "New criminal laws started on {legalNewLawsDate}. The date changes which section numbers apply. You can say you are not sure."
+  },
+  "step3": {
+    "title": "Are you safe right now?",
+    "help": "You do not have to answer. It only decides whether we show emergency help first."
+  },
+  "step4": {
+    "title": "What do you want today?",
+    "help": "Both are fine. This only changes what we show first. All options stay on the page."
+  },
+  "what": {
+    "rape": "Sexual assault or rape",
+    "home": "Something is happening at home",
+    "dowry": "Dowry demands or harassment",
+    "work": "Harassment at work",
+    "stalking": "Someone is following or watching me",
+    "image_abuse": "Private photos or videos shared or threatened",
+    "street": "Harassment in a public place",
+    "acid": "An acid attack or threat",
+    "kidnapping": "Kidnapping or abduction",
+    "trafficking": "Being forced, moved or sold",
+    "pocso": "A child has been sexually abused",
+    "unsure": "I’m not sure. I just want to understand"
+  },
+  "when": {
+    "after": "On or after {legalNewLawsDate}",
+    "before": "Before {legalNewLawsDate}",
+    "unsure": "I’m not sure of the date"
+  },
+  "safe": {
+    "yes": "Yes, I’m safe right now",
+    "no": "No, I don’t feel safe",
+    "skip": "I’d rather not say"
+  },
+  "posture": {
+    "act": "I want to take a step today",
+    "understand": "I’m not deciding yet. I just want to understand"
+  },
+  "danger": {
+    "title": "If you are in danger now, call first",
+    "body": "The rest can wait.",
+    "calm": "Take a minute to breathe"
+  },
+  "regime": {
+    "after": "The section numbers here are from the new laws, in force since {legalNewLawsDate}.",
+    "before": "This happened before {legalNewLawsDate}. The older laws have different section numbers. The numbers here are from the new laws, so ask a lawyer for the old ones.",
+    "unsure": "The section numbers here are from the new laws. If this happened before {legalNewLawsDate}, the numbers are different. Ask a lawyer."
+  },
+  "outcome": {
+    "title": "Your options",
+    "lede": "Take what feels right today. Nothing here commits you to anything.",
+    "law": "The law behind this",
+    "guides": "Read next for this",
+    "more": "Also useful",
+    "oldNumbers": "For something before {legalNewLawsDate}, these numbers are different."
+  },
+  "context": {
+    "rape": "This is serious. None of it is your fault.",
+    "home": "This is happening at home. You have choices with and without the police.",
+    "dowry": "Demanding dowry is against the law.",
+    "work": "This is about your work. You have a route at work and a separate police route.",
+    "stalking": "You are being followed or watched. Here is what can help.",
+    "image_abuse": "Private images are involved. You can report them and ask for them to be taken down.",
+    "street": "This happened in a public place. You can report it.",
+    "acid": "This is very serious. You have strong rights.",
+    "kidnapping": "If someone is in danger right now, call {tel_emergency}.",
+    "trafficking": "Trafficking is a crime. Your consent does not change that.",
+    "pocso": "The child’s safety comes first.",
+    "unsure": "It is fine to only want to understand today."
+  },
+  "cards": {
+    "notDeciding": {
+      "tag": "Also a choice",
+      "title": "I’m not deciding yet",
+      "body": "That is fine. You can talk it through first. You can write down what happened and decide later."
+    },
+    "zeroFir": {
+      "tag": "File a report",
+      "title": "File an FIR at any police station",
+      "body": "You can tell any police station about a serious offence, wherever it happened. For some offences the police may first check the facts.",
+      "law": "Section {safetyBnssFir} of the Bharatiya Nagarik Suraksha Sanhita lets you give the information at any police station. Section {safetyBnssCopy} gives you a free copy. For offences punishable with {safetyEnquiryMin} years or more but less than {safetyEnquiryMax}, section {safetyBnssEnquiry} allows a first check of up to {safetyEnquiryDays} days, with a senior officer’s permission. If they refuse to record it, section {safetyBnssRefusal} lets you write by post to the Superintendent of Police, and after that apply to a Magistrate."
+    },
+    "medical": {
+      "tag": "Medical care",
+      "title": "Free first aid and treatment",
+      "body": "After rape, an acid attack and some other offences, every hospital must treat you free and at once. Know this first: the hospital must also tell the police. You can refuse any part of an examination.",
+      "law": "Section {legalBnssTreat} of the Bharatiya Nagarik Suraksha Sanhita covers all public and private hospitals, for the offences it lists. It does not cover every sexual offence. Section {legalBnssExam} is the examination for rape or attempted rape. It needs your consent, and the police must send you within {legalExamHours} hours of being told of the offence. The Health Ministry guidelines say you may refuse to file a police case and still be treated."
+    },
+    "childMedical": {
+      "tag": "Medical care",
+      "title": "A medical examination for the child",
+      "body": "It can be done before any FIR. A girl is examined by a woman doctor, with a parent or a trusted person there. For some offences the hospital must treat free and must tell the police.",
+      "law": "Section {safetyPocsoMedical} of the Protection of Children from Sexual Offences Act covers the examination. Section {legalBnssTreat} of the Bharatiya Nagarik Suraksha Sanhita covers free treatment for the offences it lists."
+    },
+    "rape": {
+      "tag": "The law",
+      "title": "Rape is a serious crime",
+      "body": "You can report it, get medical care and get legal help when you are ready. A woman officer records what you say.",
+      "law": "Rape is defined in section {legalBnsRapeDef} of the Bharatiya Nyaya Sanhita and punished under section {legalBnsRape}. Gang rape is in section {legalBnsGangRape}. Under sections {safetyBnssFir} and {legalBnssStatement} of the Bharatiya Nagarik Suraksha Sanhita, a woman officer records your information and statement. Under section {legalBnssRapeStatement}, the police take your statement at your home or a place you choose, as far as possible by a woman officer, with a parent, guardian, near relative or local social worker there."
+    },
+    "osc": {
+      "tag": "Help in one place",
+      "title": "One Stop Centre (Sakhi)",
+      "body": "Medical, legal and police help, counselling and short shelter in one place. You can go by yourself. An FIR is your choice. The centre records your visit and may tell district officials and the police.",
+      "law": "This is a government scheme, not a law section. Shelter is for up to {legalShelterDays} days, if the centre’s head agrees."
+    },
+    "legalAid": {
+      "tag": "Legal help",
+      "title": "Free legal aid",
+      "body": "Every woman can get free legal help, whatever her income. Ask the District Legal Services Authority, or call.",
+      "law": "Section {legalLsaSection} of the Legal Services Authorities Act gives every woman who has a case to file or defend the right to legal services, whatever her income."
+    },
+    "evidence": {
+      "tag": "Keep proof",
+      "title": "Keep what you have",
+      "body": "Do not delete anything. Save messages, links, usernames and dates. Keep the original files and the phone.",
+      "law": "Electronic records can be used as evidence if the conditions in section {legalBsaElectronic} of the Bharatiya Sakshya Adhiniyam are met, including a certificate."
+    },
+    "cyber": {
+      "tag": "Report it",
+      "title": "Report to cyber crime police",
+      "body": "You can report online at the national cyber crime website, or at a cyber police station.",
+      "law": "Taking or sharing private images and obscene material can be offences under sections {safetyItPrivacy}, {safetyItObscene} and {safetyItExplicit} of the Information Technology Act. Online stalking is in section {safetyBnsStalking} of the Bharatiya Nyaya Sanhita."
+    },
+    "takedown": {
+      "tag": "Take it down",
+      "title": "Ask the website or app to remove it",
+      "body": "You can complain to the website or app. For nudity, private body parts or morphed images, it must act within {safetyTakedownHours} hours.",
+      "law": "This comes from the IT Rules. Capturing or publishing private images is in section {safetyItPrivacy} of the Information Technology Act, and sexually explicit material in section {safetyItExplicit}."
+    },
+    "dvOrders": {
+      "tag": "Court orders",
+      "title": "Orders to protect you",
+      "body": "You can ask a Magistrate to stop the abuse, let you stay in your home and order money support. No criminal case is needed.",
+      "law": "Protection of Women from Domestic Violence Act: you apply under section {legalPwdvaApply}. A Protection Officer can help. Protection orders are in section {legalPwdvaProtection}, residence in section {legalPwdvaResidence} and money in section {legalPwdvaMoney}."
+    },
+    "dvDowry": {
+      "tag": "Court orders",
+      "title": "Dowry harassment is domestic violence",
+      "body": "At home, you can ask for protection, a place to live and money support, without a criminal case.",
+      "law": "Harassment to get dowry is part of domestic violence in section {legalPwdvaDef} of the Protection of Women from Domestic Violence Act. Orders are under sections {legalPwdvaProtection} to {legalPwdvaMoney}."
+    },
+    "cruelty": {
+      "tag": "If you choose",
+      "title": "A police case for cruelty",
+      "body": "Cruelty by a husband or his relatives is a crime. You can report it when you are ready.",
+      "law": "Sections {legalBnsCruelty} and {legalBnsCrueltyDef} of the Bharatiya Nyaya Sanhita."
+    },
+    "dowry": {
+      "tag": "Report it",
+      "title": "Dowry demands are illegal",
+      "body": "Giving, taking or demanding dowry is an offence. You can complain to the police or a Dowry Prohibition Officer.",
+      "law": "Dowry Prohibition Act: section {legalDowryGive} on giving or taking, section {legalDowryDemand} on demanding, and section {legalDowryOfficer} on Dowry Prohibition Officers."
+    },
+    "posh": {
+      "tag": "At work",
+      "title": "Complain to the committee",
+      "body": "With {legalPoshStaff} or more workers, your workplace must have an Internal Committee. With fewer, or if your complaint is against the employer, the district’s Local Committee hears it. A police complaint is a separate route.",
+      "law": "Sexual Harassment of Women at Workplace Act, sections {legalPoshCommittee}, {legalPoshLocal} and {legalPoshComplaint}. Complain within {legalPoshMonths} months of the incident, or of the last one. The committee may allow up to {legalPoshMonths} more months if something stopped you complaining in time."
+    },
+    "stalking": {
+      "tag": "Report it",
+      "title": "Stalking is a crime",
+      "body": "It is stalking when a man follows a woman and keeps contacting or trying to contact her, although she clearly showed she is not interested. Watching her internet, email or other messages also counts.",
+      "law": "Section {safetyBnsStalking} of the Bharatiya Nyaya Sanhita."
+    },
+    "street": {
+      "tag": "Report it",
+      "title": "Harassment in public is a crime",
+      "body": "Unwanted sexual contact, sexual remarks, demands for sexual favours, and words or gestures meant to insult your modesty are offences. Following with repeated contact is stalking.",
+      "law": "Bharatiya Nyaya Sanhita: section {legalBnsModesty} on force against a woman’s modesty, section {legalBnsHarassment} on sexual harassment, section {safetyBnsStalking} on stalking and section {legalBnsInsult} on insulting modesty."
+    },
+    "acid": {
+      "tag": "Your right",
+      "title": "Free treatment and compensation",
+      "body": "After an acid attack, public and private hospitals must treat you free and at once. You can also claim money from the victim compensation scheme.",
+      "law": "Acid attack and attempt are in section {legalBnsAcid} of the Bharatiya Nyaya Sanhita. Free treatment is in section {legalBnssTreat} of the Bharatiya Nagarik Suraksha Sanhita, for section {legalBnsAcidHurt}. Compensation schemes are in section {legalBnssCompensation}."
+    },
+    "kidnapping": {
+      "tag": "Urgent",
+      "title": "Call now, then report",
+      "body": "If someone is being taken or held, call {tel_emergency} now. An FIR can be given at any police station.",
+      "law": "Kidnapping is in section {legalBnsKidnap} of the Bharatiya Nyaya Sanhita. Taking a woman to force marriage or sex is in section {legalBnsAbductMarry}. Any police station: section {safetyBnssFir} of the Bharatiya Nagarik Suraksha Sanhita."
+    },
+    "trafficking": {
+      "tag": "Get to safety",
+      "title": "Call for help",
+      "body": "Call for help to get out. One Stop Centres can help with shelter and next steps. You can get free legal help.",
+      "law": "Trafficking is in section {legalBnsTrafficking} of the Bharatiya Nyaya Sanhita, and consent does not matter to it. The Immoral Traffic (Prevention) Act also applies to sexual exploitation. Its section {legalItpaSoliciting} makes soliciting an offence, so talk to a lawyer early. The Legal Services Authorities Act, section {legalLsaSection}, gives trafficking victims who have a case to file or defend the right to free legal help."
+    },
+    "childReport": {
+      "tag": "Report now",
+      "title": "Tell the police",
+      "body": "Anyone who knows or fears that a child is being sexually abused must tell the police. Childline can help, but tell the police too. A child is not punished for not reporting.",
+      "law": "Protection of Children from Sexual Offences Act: section {safetyPocsoReport} says to report to the Special Juvenile Police Unit or local police. Section {safetyPocsoPenalty} covers failing to report. Section {safetyPocsoIdentity} stops the media naming the child."
+    },
+    "counsellor": {
+      "tag": "No pressure",
+      "title": "Talk to a counsellor",
+      "body": "You can ask questions and decide later. A One Stop Centre records your visit and may tell district officials and the police.",
+      "law": "This is a government support service, not a law section."
+    },
+    "learn": {
+      "tag": "Learn",
+      "title": "Understand your rights first",
+      "body": "Read plain guides. You can also ask for free legal advice just to understand your options.",
+      "law": "Section {legalLsaSection} of the Legal Services Authorities Act gives every woman who has a case to file or defend the right to legal services, whatever her income."
+    }
+  }
+}

@@ -1,31 +1,19 @@
-"""REAL NCRB per-crime-head ingestion for the 19 metropolitan cities.
+"""NCRB "Crime in India" per-offence ingestion for the 19 metropolitan cities.
 
-Source: NCRB "Crime in India", **Table 3B.2** ("Crimes against Women - Crime
-Head-wise & City-wise"), read from the master PDF (Volume 1) on OpenCity. NCRB
-does NOT publish this split as a clean CSV/XLSX (the metro XLSX, Table 3B.1, is
-totals only), and its standalone head-wise city PDF covers the *non-metro* tier -
-so the metros' split must be read from the master. NCRB publishes it per report
-year, so we ingest the 2022, 2023 and 2024 volumes (2020-2021 have no such volume
--> those years stay "not available", never interpolated).
+Source: the official Volume I PDFs on ncrb.mha.gov.in (2022, 2023, 2024).
 
-IPC -> BNS MAPPING (important, do not "simplify"): the 2022 and 2023 volumes label
-heads by the OLD IPC sections; the 2024 volume uses the new BNS sections (BNS took
-effect 1 Jul 2024). We map both regimes onto ONE consistent set of head ids
-(`rape`, `cruelty`, ...) so a head is comparable across years, while keeping the
-per-regime column layout below and storing the regime on each row. A head we can't
-confidently isolate for a given year is simply omitted (it stays inside the honest
-"Other offences" remainder computed in export) - never invented.
+  * Table 3B.2 (crimes against women, offence-wise, metros). 2022 and 2023 use
+    the IPC layout, 2024 uses the BNS layout.
+  * Table 1B.4 (IPC crimes, offence-wise, metros), 2022 and 2023 only. 3B.2
+    prints a single IPC 354 figure that includes sexual harassment (354A) and
+    stalking (354D). 2024 (BNS) prints them separately. 1B.4 gives the same
+    split for 2022/2023, so the three years mean the same thing per head.
 
-VALIDATION: the table is wide and straddles pages, so for every head we assert our
-19-city sum equals NCRB's printed "TOTAL CITIES" for that column. A mismatch raises
-- we would rather ingest nothing than ship a wrong number.
+Columns are addressed by NCRB's own printed column number ([105] etc.), never by
+position, and every column is checked against NCRB's "TOTAL CITIES" row.
+Anything not listed here stays in "Other offences" (export computes it).
 
-PRINCIPAL-OFFENCE RULE: NCRB counts each FIR under a single most-serious head, so
-heads never double-count; the sum of all heads equals the city's CAW total
-(verified: 3B.2's per-city grand total == 3B.1's total). export.export_crime shows
-the charted heads plus an honest "Other offences" remainder.
-
-Run: `uv run atmabal ingest-ncrb-headwise` (writes crime_head + crime_stat).
+Run: `uv run atmabal ingest-ncrb-metros` then `ingest-ncrb-headwise`.
 """
 
 from __future__ import annotations
@@ -34,101 +22,125 @@ import io
 import re
 import sqlite3
 from datetime import date
+from functools import lru_cache
+from pathlib import Path
 
 import httpx
 
-UA = "AtmaBal/0.1 (github.com/singhgautam7/AtmaBal)"
-RES = "https://data.opencity.in/dataset/{ds}/resource/{rid}/download/{fn}"
+BASE = "https://www.ncrb.mha.gov.in/uploads/"
+VOLUMES = {
+    2022: BASE + "nationalcrimerecordsbureau/custom/1701607577CrimeinIndia2022Book1.pdf",
+    2023: BASE + "files/1CrimeinIndia2023PartI.pdf",
+    2024: BASE + "files/11CrimeinIndia2024-VolumeI.pdf",
+}
 
-# Rows 1..19 of Table 3B.2 are the 19 metros, in this fixed order.
+# Rows 1..19 of every metro table, in NCRB's fixed order.
 METRO_SLUGS = ["ahmedabad", "bengaluru", "chennai", "coimbatore", "delhi", "ghaziabad",
                "hyderabad", "indore", "jaipur", "kanpur", "kochi", "kolkata", "kozhikode",
                "lucknow", "mumbai", "nagpur", "patna", "pune", "surat"]
 
-# Canonical head taxonomy: id -> (display, category, scope, is_child).
+# id -> (display, category, db scope, is_child). Order = display order.
 HEAD_META = {
     "cruelty": ("Cruelty by husband or relatives", "cruelty_domestic", "domestic", 0),
-    "molestation": ("Assault to outrage modesty", "assault_modesty", "public", 0),
+    "molestation": ("Assault to outrage modesty", "assault_modesty", "public_space", 0),
     "kidnap_abduction": ("Kidnapping & abduction of women", "kidnap_abduction", "either", 0),
     "rape": ("Rape", "sexual_assault", "either", 0),
     "pocso_girls": ("POCSO (girls under 18)", "sexual_assault", "either", 1),
     "trafficking": ("Immoral traffic (ITPA)", "trafficking", "either", 0),
-    "sexual_harassment": ("Sexual harassment", "harassment", "public", 0),
-    "stalking": ("Stalking", "harassment", "public", 0),
-    "insult_modesty": ("Insult to modesty of women", "assault_modesty", "public", 0),
+    "sexual_harassment": ("Sexual harassment", "harassment", "public_space", 0),
+    "stalking": ("Stalking", "harassment", "public_space", 0),
+    "insult_modesty": ("Insult to modesty of women", "assault_modesty", "public_space", 0),
     "cyber": ("Cyber crimes against women", "cyber", "either", 0),
     "dowry_deaths": ("Dowry deaths", "dowry", "domestic", 0),
-    "acid_attack": ("Acid attack", "acid_attack", "public", 0),
+    "acid_attack": ("Acid attack", "acid_attack", "public_space", 0),
+    "dowry_act": ("Dowry Prohibition Act", "dowry", "domestic", 0),
 }
 
-# Per-year 3B.2 geometry. `pdf` = (dataset id, resource id, filename). `cols` maps
-# head_id -> (pdf_page_0based, col_index_in_datarow). `label` = NCRB's original
-# section label for that regime (stored on the row for traceability).
-#
-# 2022 & 2023 (IPC): each head is a [I,V,R] triplet; col = index of I. Same layout.
-# 2024 (BNS): IPC/BNS/Total/V/R blocks; block1 Total=idx2, block2 Total=idx7.
-_IPC_COLS = {"rape": (323, 3), "molestation": (325, 0), "insult_modesty": (326, 0),
-             "cruelty": (318, 9), "dowry_deaths": (317, 3), "kidnap_abduction": (319, 0),
-             "trafficking": (327, 0), "cyber": (329, 0), "pocso_girls": (330, 0)}
-_IPC_LABELS = {"rape": "Rape (Sec.376 IPC)", "molestation": "Assault on Women with Intent to Outrage her Modesty (Sec.354 IPC)",
-               "insult_modesty": "Insult to the Modesty of Women (Sec.509 IPC)", "cruelty": "Cruelty by Husband or his Relatives (Sec.498A IPC)",
-               "dowry_deaths": "Dowry Deaths (Sec.304B IPC)", "kidnap_abduction": "Kidnapping & Abduction of Women",
-               "trafficking": "Immoral Traffic (Prevention) Act 1956", "cyber": "Cyber Crimes/IT Act (Women Centric)",
-               "pocso_girls": "POCSO Act (Girl Child Victims)"}
-_BNS_COLS = {"cruelty": (410, 7), "molestation": (401, 2), "kidnap_abduction": (416, 2), "rape": (397, 2),
-             "stalking": (407, 2), "insult_modesty": (409, 2), "sexual_harassment": (403, 2), "dowry_deaths": (410, 2),
-             "acid_attack": (415, 7), "trafficking": (419, 0), "cyber": (421, 3), "pocso_girls": (422, 0)}
-
-YEARS = {
-    2022: {"regime": "ipc", "cols": _IPC_COLS, "labels": _IPC_LABELS,
-           "pdf": ("b2d3ff5c-b109-42ad-afe0-b244c26505cd", "b70cf1ea-442a-4b23-9216-399f07e6379b", "2f0461a6-7f09-47f1-ae1e-43b68d888599.pdf")},
-    2023: {"regime": "ipc", "cols": _IPC_COLS, "labels": _IPC_LABELS,
-           "pdf": ("40449a25-7fb3-4e38-91b9-f834af6078e2", "b7c71212-9463-4407-ab63-f349403a75b6", "4f02eaf8-5d55-43d9-9a23-09cd724b5566.pdf")},
-    2024: {"regime": "bns", "cols": _BNS_COLS,
-           "labels": {k: "BNS 2024 (Table 3B.2)" for k in _BNS_COLS},
-           "pdf": ("7d883875-921a-4820-b298-713c6219bd90", "46f760f4-dcf4-4f95-85c9-2225e2f7bbe8", "vol1-crimeinindia2024.pdf")},
-}
+# 0-based PDF page ranges and NCRB column numbers (the "cases" column).
+_IPC = {"pages": range(317, 333), "total": 162, "cols": {
+    "cruelty": 21, "kidnap_abduction": 24, "rape": 63, "pocso_girls": 135, "trafficking": 105,
+    "insult_modesty": 90, "cyber": 126, "dowry_deaths": 6, "acid_attack": 15,
+    "dowry_act": 102}}
+_IPC_354_TOTAL = 81
+_1B4 = {"pages": range(131, 135), "cols": {"molestation": 102, "sexual_harassment": 105,
+                                          "stalking": 126}, "rest": (120, 123)}
+_BNS = {"pages": range(399, 427), "total": 282, "cols": {
+    "cruelty": 140, "molestation": 45, "kidnap_abduction": 195, "rape": 5, "pocso_girls": 258,
+    "trafficking": 231, "sexual_harassment": 60, "stalking": 105, "insult_modesty": 125,
+    "cyber": 252, "dowry_deaths": 135, "acid_attack": 185, "dowry_act": 228}}
 
 
-def _page_matrix(page):
-    rows, total = {}, []
-    for line in (page.extract_text() or "").splitlines():
-        s = line.strip()
-        if s.startswith("TOTAL CITIE"):
-            total = [float(x) for x in re.findall(r"\d+\.\d+|\d+", s)]
-            continue
-        m = re.match(r"^(\d{1,2})\s+(.*)", s)
-        if not m:
-            continue
-        sl = int(m.group(1))
-        if not 1 <= sl <= 19 or sl in rows:
-            continue
-        vals = [float(x) for x in re.findall(r"\d+\.\d+|\d+", m.group(2))]
-        if vals:
-            rows[sl] = vals
-    return [rows[i] for i in range(1, 20)], total
-
-
-def fetch_year(year: int) -> dict[str, dict[str, int]]:
+@lru_cache(maxsize=3)
+def open_volume(year: int, pdf_dir: Path | None = None):
+    """Open a volume from `pdf_dir/<year>.pdf` if given, else download it."""
     import pdfplumber
-    cfg = YEARS[year]
-    data = httpx.get(RES.format(ds=cfg["pdf"][0], rid=cfg["pdf"][1], fn=cfg["pdf"][2]),
-                     headers={"User-Agent": UA}, timeout=240).content
-    pdf = pdfplumber.open(io.BytesIO(data))
-    cache = {p: _page_matrix(pdf.pages[p]) for p in {pg for pg, _ in cfg["cols"].values()}}
-    out: dict[str, dict[str, int]] = {s: {} for s in METRO_SLUGS}
-    for hid, (pg, col) in cfg["cols"].items():
-        mat, total = cache[pg]
-        colvals = [int(r[col]) for r in mat]
-        got, exp = sum(colvals), int(total[col])
-        if got != exp:
-            raise ValueError(f"{year} 3B.2 validation failed for {hid} (p{pg} c{col}): {got} != {exp}")
-        for slug, v in zip(METRO_SLUGS, colvals):
-            out[slug][hid] = v
+
+    if pdf_dir:
+        return pdfplumber.open(pdf_dir / f"{year}.pdf")
+    r = httpx.get(VOLUMES[year], timeout=600, follow_redirects=True)
+    r.raise_for_status()
+    return pdfplumber.open(io.BytesIO(r.content))
+
+
+def table_rows(text: str) -> tuple[dict[int, list[float]], list[float]]:
+    """City rows 1..19 and the TOTAL CITIES row of one metro-table page."""
+    rows: dict[int, list[float]] = {}
+    total: list[float] = []
+    for line in text.splitlines():
+        m = re.match(r"^(\d{1,2}) (?:Delhi City )?((?:\d+(?:\.\d+)? ?)+)$", line.strip())
+        if m and 1 <= int(m[1]) <= 19:
+            rows[int(m[1])] = [float(x) for x in m[2].split()]
+        elif line.startswith("TOTAL CITIES"):
+            total = [float(x) for x in line.split()[2:]]
+    if len(rows) != 19 or not total:
+        raise ValueError(f"metro table: found {len(rows)} city rows, total={bool(total)}")
+    return rows, total
+
+
+def _columns(pdf, pages, wanted: set[int]) -> dict[int, list[int]]:
+    out: dict[int, list[int]] = {}
+    for p in pages:
+        text = pdf.pages[p].extract_text() or ""
+        header = next((ln for ln in text.splitlines() if ln.startswith("[1] [2]")), None)
+        if header is None:
+            continue
+        nums = [int(n.strip("[]")) for n in header.split()[2:]]
+        hits = wanted.intersection(nums) - out.keys()
+        if not hits:
+            continue
+        rows, total = table_rows(text)
+        for n in hits:
+            i = nums.index(n)  # first occurrence (2024 repeats 252-254)
+            vals = [int(rows[s][i]) for s in range(1, 20)]
+            if sum(vals) != int(total[i]):
+                raise ValueError(f"page {p} col {n}: {sum(vals)} != TOTAL CITIES {total[i]}")
+            out[n] = vals
+    if wanted - out.keys():
+        raise ValueError(f"columns not found: {sorted(wanted - out.keys())}")
     return out
 
 
-def ingest(conn: sqlite3.Connection) -> dict:
+def fetch_year(year: int, pdf_dir: Path | None = None) -> dict[str, dict[str, int]]:
+    pdf = open_volume(year, pdf_dir)
+    cfg = _BNS if year == 2024 else _IPC
+    wanted = set(cfg["cols"].values()) | {cfg["total"]}
+    if year != 2024:
+        wanted.add(_IPC_354_TOTAL)
+    t = _columns(pdf, cfg["pages"], wanted)
+    heads = {h: t[n] for h, n in cfg["cols"].items()}
+    if year != 2024:
+        sub = _columns(pdf, _1B4["pages"], set(_1B4["cols"].values()) | set(_1B4["rest"]))
+        parts = [sub[n] for n in (*_1B4["cols"].values(), *_1B4["rest"])]
+        if [sum(c) for c in zip(*parts)] != t[_IPC_354_TOTAL]:
+            raise ValueError(f"{year}: 1B.4 sec. 354 parts do not add up to 3B.2 col 81")
+        heads |= {h: sub[n] for h, n in _1B4["cols"].items()}
+    for i, slug in enumerate(METRO_SLUGS):
+        if sum(v[i] for v in heads.values()) > t[cfg["total"]][i]:
+            raise ValueError(f"{year} {slug}: listed heads exceed the city total")
+    return {slug: {h: v[i] for h, v in heads.items()} for i, slug in enumerate(METRO_SLUGS)}
+
+
+def ingest(conn: sqlite3.Connection, pdf_dir: Path | None = None) -> dict:
     from ..db import upsert_source
     today = date.today().isoformat()
     total_rows = 0
@@ -136,20 +148,21 @@ def ingest(conn: sqlite3.Connection) -> dict:
         conn.execute(
             "INSERT OR REPLACE INTO crime_head(id,display_name,category,scope,is_child,display_order)"
             " VALUES (?,?,?,?,?,?)", (hid, disp, cat, scope, child, order))
-    for year, cfg in YEARS.items():
+    for year, url in VOLUMES.items():
         src = upsert_source(conn, kind="ncrb",
-                            title=f"NCRB Crime in India {year}, Table 3B.2 ({cfg['regime'].upper()}, metros head-wise)",
-                            url="https://data.opencity.in", retrieved_on=today)
-        by_city = fetch_year(year)
+                            title=f"NCRB Crime in India {year}, Volume I, Tables 3B.2 and 1B.4",
+                            url=url, retrieved_on=today)
+        by_city = fetch_year(year, pdf_dir)
         for slug, heads in by_city.items():
             for hid, cases in heads.items():
                 conn.execute(
                     "INSERT OR REPLACE INTO crime_stat"
                     "(city_id,year,head_id,measure,value,original_head_label,is_computed,source_id)"
                     " VALUES (?,?,?,?,?,?,0,?)",
-                    (slug, year, hid, "cases", float(cases), cfg["labels"].get(hid, ""), src))
+                    (slug, year, hid, "cases", float(cases), "BNS" if year == 2024 else "IPC", src))
                 total_rows += 1
         conn.execute("INSERT INTO ingest_log(dataset,year,source_id,status,rows_ingested,fetched_at)"
-                     " VALUES ('ncrb_headwise',?,?,?,?,?)", (year, src, "success", len(by_city) * len(cfg["cols"]), today))
+                     " VALUES ('ncrb_headwise',?,?,?,?,?)",
+                     (year, src, "success", sum(map(len, by_city.values())), today))
     conn.commit()
-    return {"status": "success", "years": list(YEARS), "rows": total_rows}
+    return {"status": "success", "years": list(VOLUMES), "rows": total_rows}

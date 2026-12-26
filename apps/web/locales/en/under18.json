@@ -1,0 +1,125 @@
+{
+  "_meta": {
+    "kind": "safety",
+    "complete": true,
+    "reviewed": false
+  },
+  "guides": {
+    "hub": {
+      "title": "For girls under {safetyAdultAge}",
+      "card": "You can tell. It is not your fault.",
+      "answer": "If someone has hurt or scared you, it is not your fault. You can tell someone.",
+      "now": {
+        "title": "You can do this",
+        "items": {
+          "safe": "If you are in danger, call {tel_emergency}.",
+          "talk": "Call {tel_child}. It is a helpline for children.",
+          "adult": "Tell a grown-up you trust. If they do not listen, tell another one."
+        }
+      },
+      "sections": {
+        "private": {
+          "title": "This site",
+          "body": "This site sends nothing about you to anyone. No one is told what you read here. Your phone may still keep a history of pages."
+        }
+      },
+      "more": {
+        "ready": {
+          "q": "What if I am not ready?",
+          "a": "That is okay. You can read first and decide later. If you are in danger, call {tel_emergency} now."
+        }
+      }
+    },
+    "someone-hurt-me": {
+      "title": "Someone hurt me",
+      "card": "Get safe, then tell",
+      "answer": "It is not your fault. Get to a safe place and tell a grown-up you trust.",
+      "now": {
+        "title": "Do this now",
+        "items": {
+          "safe": "Go somewhere safe, near people you trust.",
+          "call": "In danger, call {tel_emergency}.",
+          "tell": "Tell a grown-up you trust, or call {tel_child}.",
+          "police": "You, or a grown-up with you, can go to the police."
+        }
+      },
+      "sections": {
+        "report": {
+          "title": "Know this before you tell",
+          "body": "By law, any person who knows about a sexual offence against a child must tell the police. So a doctor, teacher or helpline worker you tell has to report it. They can be punished if they do not. A child is not punished for not reporting."
+        },
+        "police": {
+          "title": "When police take your statement",
+          "items": {
+            "where": "It is taken at your home, where you usually stay, or a place you choose.",
+            "officer": "A woman police officer takes it, as far as practicable. The officer is not in uniform.",
+            "trusted": "A parent or another person you trust is with you.",
+            "accused": "You must not be made to come into contact with the person accused.",
+            "name": "The police must keep your identity from the media. A special court can allow otherwise, for your good."
+          }
+        },
+        "doctor": {
+          "title": "The medical check",
+          "items": {
+            "woman": "For a girl, a woman doctor does it.",
+            "trusted": "A parent or a person you trust is there. If they cannot be, a woman chosen by the head of the hospital is there.",
+            "fir": "It can happen even if no police case is filed yet."
+          }
+        }
+      },
+      "more": {
+        "law": {
+          "q": "Where is this written?",
+          "a": "The Protection of Children from Sexual Offences Act: sections {safetyPocsoReport} and {safetyPocsoPenalty} (reporting), {safetyPocsoIdentity} (media), {safetyPocsoStatement} and {safetyPocsoPresent} (statement), and {safetyPocsoMedical} (medical check)."
+        },
+        "blame": {
+          "q": "Was it my fault?",
+          "a": "No. It does not matter what you wore, where you went or whether you stayed quiet. The person who did it is to blame."
+        }
+      }
+    },
+    "online": {
+      "title": "Online: photos, threats, strangers",
+      "card": "Blackmail and unknown adults",
+      "answer": "You are not in trouble for asking for help. The person pressuring you is to blame.",
+      "now": {
+        "title": "Do this now",
+        "items": {
+          "send": "Do not send more. Do not pay.",
+          "meet": "Do not agree to meet them.",
+          "save": "Keep the messages. Do not copy, forward, screenshot or upload the pictures.",
+          "tell": "Tell a grown-up you trust, or call {tel_child}.",
+          "danger": "In danger now, call {tel_emergency}."
+        }
+      },
+      "sections": {
+        "down": {
+          "title": "Take It Down",
+          "items": {
+            "who": "For nude or sexual pictures of you taken when you were under {safetyAdultAge}.",
+            "how": "Your picture stays on your phone. Only a digital fingerprint is sent.",
+            "where": "It works on sites that have joined it. It is free and you can stay unnamed."
+          }
+        },
+        "stranger": {
+          "title": "An adult you do not know",
+          "body": "If an adult online asks for pictures, secrets or a meeting, stop replying. Block and report the account. Tell a grown-up."
+        }
+      },
+      "more": {
+        "report": {
+          "q": "Will the person I tell report it?",
+          "a": "By law, anyone who knows about a sexual offence against a child must tell the police. So a grown-up or helpline worker you tell may have to report it."
+        },
+        "law": {
+          "q": "Is it against the law?",
+          "a": "Yes. Using a child in sexual pictures, or keeping them to share, is an offence under sections {safetyPocsoUse} and {safetyPocsoStorage} of the POCSO Act. Publishing or sending them is an offence under section {safetyItChild} of the IT Act."
+        },
+        "exit": {
+          "q": "Does the official site close when I leave this one?",
+          "a": "No. It opens in its own tab. Close that tab yourself too."
+        }
+      }
+    }
+  }
+}

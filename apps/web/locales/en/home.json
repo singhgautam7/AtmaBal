@@ -1,0 +1,39 @@
+{
+  "_meta": {
+    "kind": "ui",
+    "complete": true,
+    "reviewed": false
+  },
+  "title": "What do you need right now?",
+  "unsafe": {
+    "title": "I feel unsafe right now",
+    "text": "Call, share where you are, or find a safe place"
+  },
+  "cards": {
+    "options": {
+      "title": "Something happened to me",
+      "text": "Your options, at your own pace"
+    },
+    "periods": {
+      "title": "Period or body help",
+      "text": "Pain, no pad, or “is this normal?”"
+    },
+    "calm": {
+      "title": "I need to calm down",
+      "text": "Breathe with a slow guide"
+    }
+  },
+  "links": {
+    "map": "Find a place near me"
+  },
+  "hub": {
+    "safety": "Safety and rights",
+    "photos": "Private photos",
+    "work": "Work",
+    "periods": "Periods",
+    "body": "Body",
+    "calm": "Calm",
+    "under18": "Under 18",
+    "tools": "Tools"
+  }
+}

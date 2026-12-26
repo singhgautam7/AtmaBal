@@ -1,0 +1,51 @@
+import type { Guide } from './types';
+
+export const calmGuides: Guide[] = [
+  {
+    slug: 'calm/sleep',
+    ns: 'calm',
+    key: 'sleep',
+    minutes: 1,
+    sources: ['calmSrcInsomnia', 'calmSrcStressWho', 'calmSrcTelemanas'],
+    next: ['calm', 'calm/overwhelmed'],
+    reviewer: 'doctor',
+    review: 'official',
+    openTitle: true,
+    actions: { now: [{ kind: 'page', to: 'calm' }], doctor: [{ kind: 'call', id: 'mental' }] },
+    order: ['now', 'sections', 'doctor'],
+  },
+  {
+    slug: 'calm/after-fright',
+    ns: 'calm',
+    key: 'after-fright',
+    minutes: 1,
+    sources: ['calmSrcPtsdWho', 'calmSrcPtsdNhs', 'calmSrcStressWho', 'calmSrcTelemanas'],
+    next: ['calm', 'options', 'calm/sleep'],
+    reviewer: 'doctor',
+    review: 'official',
+    openTitle: true,
+    actions: {
+      now: [{ kind: 'call', id: 'emergency' }, { kind: 'page', to: 'calm' }],
+      'section:helps': [{ kind: 'page', to: 'options' }],
+      doctor: [{ kind: 'call', id: 'mental' }],
+    },
+    order: ['now', 'sections', 'doctor'],
+  },
+  {
+    slug: 'calm/overwhelmed',
+    ns: 'calm',
+    key: 'overwhelmed',
+    minutes: 1,
+    sources: ['calmSrcStressWho', 'calmSrcStressNhs', 'calmSrcTelemanas'],
+    next: ['calm', 'calm/sleep', 'safety-plan'],
+    reviewer: 'doctor',
+    review: 'official',
+    openTitle: true,
+    actions: {
+      now: [{ kind: 'page', to: 'calm' }],
+      'section:home': [{ kind: 'page', to: 'options' }, { kind: 'call', id: 'women' }],
+      doctor: [{ kind: 'call', id: 'mental' }],
+    },
+    order: ['now', 'sections', 'doctor'],
+  },
+];

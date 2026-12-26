@@ -1,26 +1,15 @@
-# `data/` — committed, generated per-city JSON
+# `data/`: committed, generated per-city JSON
 
-This directory is the **build output** of the pipeline (`pipeline/`, added in a
-later step): the SQLite source of truth is exported here as small per-city JSON,
-and the static web app reads these files at build time. See
-`specs/data-pipeline.md`.
-
-Committing the JSON is deliberate: a bad NCRB parse shows up as a **reviewable
-git diff**, and offline caching works because everything is a static file.
-
-> **Provenance note for v1:** the figures currently in these files are the
-> **illustrative seed values from the design concept**, not yet NCRB-parsed
-> data. They exist so the app builds and renders against realistic shapes. The
-> Python pipeline replaces them with sourced, validated rows. Nothing here should
-> be cited as real crime data until that lands — the UI already says "illustrative
-> for concept".
-
-## Files (per city, e.g. `bengaluru/`)
+Output of `pipeline/`. The web app reads these files at build time. Committing them means a bad
+parse shows up as a reviewable git diff.
 
 | file | contents |
 |------|----------|
-| `crime.json` | reported crime: years, heads (id, name, scope, victim factor, cases per year), denominator |
-| `justice.json` | disposal / "what happens after" — state-level, provisional |
-| `places.json` | helplines + police/mahila stations, each with `last_verified` |
+| `<city>/crime.json` | NCRB "Crime in India": totals 2020 to 2024, rate, charge-sheet rate, and the split by offence for 2022 to 2024. `scope` is `home` (by husband or relatives, dowry) or `other`; it is not a place |
+| `<city>/places.json` | police, women's police, One Stop Centres, hospitals, washrooms, pharmacies. `status: verified` was matched to an official page; `community` comes from OpenStreetMap (ODbL) and is unchecked |
+| `bengaluru/justice.json` | what happens after, Karnataka, NCRB 2023 |
+| `shared/cities.json` | city list and map centres |
+| `shared/places-meta.json` | coverage of each city (`verified` or `basic`) and counts |
 
-Shared, city-invariant data lives in `shared/`.
+Official facts typed by hand, each with its source and date: `pipeline/official/*.json`.
+Research and corrections: `specs/v2-data-review.md`.

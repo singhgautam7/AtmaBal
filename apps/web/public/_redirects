@@ -1,0 +1,5 @@
+# Cloudflare Pages redirects.
+/:locale/grounding /:locale/calm/ 301
+/:locale/grounding/ /:locale/calm/ 301
+/:locale/tools /:locale/guides/ 301
+/:locale/tools/ /:locale/guides/ 301

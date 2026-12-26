@@ -79,11 +79,10 @@ def ingest_ncrb(pdf: Path, year: int) -> None:
 
 @app.command()
 def export() -> None:
-    """Write ../data/<city>/{places.json,crime.json} + shared/cities.json from SQLite."""
+    """Write ../data/<city>/crime.json + shared/cities.json from SQLite."""
     conn = dbmod.connect()
-    places = exportmod.export_places(conn)
     crime = exportmod.export_crime(conn)
-    typer.echo(f"exported places: {places}; crime: {crime}")
+    typer.echo(f"exported crime: {crime}")
 
 
 @app.command()

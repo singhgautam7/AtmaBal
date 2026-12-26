@@ -1,0 +1,41 @@
+import type { Fact, Source } from '../types-facts';
+
+export const facts: Record<string, Fact> = {
+  periodsPadPrice: { value: '1', sourceTitle: 'PIB, Jan Aushadhi sanitary pads', sourceUrl: 'https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/mar/doc202635811001.pdf', checkedOn: '2026-12-26' },
+  periodsPmosYear: { value: '2026', sourceTitle: 'The Lancet, 2026, the new name for polycystic ovary syndrome (record on Europe PMC)', sourceUrl: 'https://europepmc.org/article/MED/42119588', checkedOn: '2026-12-26' },
+  periodsPmosOneIn: { value: '8', sourceTitle: 'The Lancet, 2026, the new name for polycystic ovary syndrome (record on Europe PMC)', sourceUrl: 'https://europepmc.org/article/MED/42119588', checkedOn: '2026-12-26' },
+  periodsNoPeriodDays: { value: '90', sourceTitle: 'Office on Women’s Health (US), Your menstrual cycle', sourceUrl: 'https://womenshealth.gov/menstrual-cycle/your-menstrual-cycle', checkedOn: '2026-12-26' },
+};
+
+export const sources: Record<string, Source> = {
+  periodsStarting: { title: 'NHS (UK), Starting your periods', url: 'https://www.nhs.uk/conditions/periods/starting-periods/', checkedOn: '2026-12-26' },
+  periodsPeriods: { title: 'NHS (UK), Periods', url: 'https://www.nhs.uk/conditions/periods/', checkedOn: '2026-12-26' },
+  periodsHeavy: { title: 'NHS (UK), Heavy periods', url: 'https://www.nhs.uk/conditions/heavy-periods/', checkedOn: '2026-12-26' },
+  periodsPain: { title: 'NHS (UK), Period pain', url: 'https://www.nhs.uk/symptoms/period-pain/', checkedOn: '2026-12-26' },
+  periodsMissed: { title: 'NHS (UK), Missed or late periods', url: 'https://www.nhs.uk/symptoms/missed-or-late-periods/', checkedOn: '2026-12-26' },
+  periodsIrregular: { title: 'NHS (UK), Irregular periods', url: 'https://www.nhs.uk/symptoms/irregular-periods/', checkedOn: '2026-12-26' },
+  periodsPms: { title: 'NHS (UK), Premenstrual syndrome', url: 'https://www.nhs.uk/conditions/pre-menstrual-syndrome/', checkedOn: '2026-12-26' },
+  periodsPmdd: { title: 'NHS (UK), PMDD', url: 'https://www.nhs.uk/conditions/pmdd-premenstrual-dysphoric-disorder/', checkedOn: '2026-12-26' },
+  periodsTss: { title: 'NHS (UK), Toxic shock syndrome', url: 'https://www.nhs.uk/conditions/toxic-shock-syndrome/', checkedOn: '2026-12-26' },
+  periodsUti: { title: 'NHS (UK), Urinary tract infections', url: 'https://www.nhs.uk/conditions/urinary-tract-infections-utis/', checkedOn: '2026-12-26' },
+  periodsEctopic: { title: 'NHS (UK), Ectopic pregnancy', url: 'https://www.nhs.uk/conditions/ectopic-pregnancy/', checkedOn: '2026-12-26' },
+  periodsPelvic: { title: 'NHS (UK), Pelvic pain', url: 'https://www.nhs.uk/symptoms/pelvic-pain/', checkedOn: '2026-12-26' },
+  periodsDischarge: { title: 'NHS (UK), Vaginal discharge', url: 'https://www.nhs.uk/symptoms/vaginal-discharge/', checkedOn: '2026-12-26' },
+  periodsIbuprofen: { title: 'NHS (UK), Ibuprofen for adults', url: 'https://www.nhs.uk/medicines/ibuprofen-for-adults/', checkedOn: '2026-12-26' },
+  periodsParacetamol: { title: 'NHS (UK), Paracetamol for adults', url: 'https://www.nhs.uk/medicines/paracetamol-for-adults/', checkedOn: '2026-12-26' },
+  periodsPmos: { title: 'NHS (UK), Polyendocrine metabolic ovarian syndrome', url: 'https://www.nhs.uk/conditions/polyendocrine-metabolic-ovarian-syndrome-pmos/', checkedOn: '2026-12-26' },
+  periodsLancet: { title: 'The Lancet, 2026, the new name for polycystic ovary syndrome (record on Europe PMC)', url: 'https://europepmc.org/article/MED/42119588', checkedOn: '2026-12-26' },
+  periodsAap: { title: 'American Academy of Pediatrics, Tampons, menstrual cups and period products', url: 'https://www.healthychildren.org/English/ages-stages/teen/Pages/Tampon-Safety-and-Toxic-Shock-Syndrome.aspx', checkedOn: '2026-12-26' },
+  periodsAcogFirst: { title: 'ACOG (US), Your first period', url: 'https://www.acog.org/womens-health/faqs/your-first-period', checkedOn: '2026-12-26' },
+  periodsAcogPain: { title: 'ACOG (US), Painful periods', url: 'https://www.acog.org/womens-health/faqs/dysmenorrhea-painful-periods', checkedOn: '2026-12-26' },
+  periodsAcogHeavy: { title: 'ACOG (US), Heavy menstrual bleeding', url: 'https://www.acog.org/womens-health/faqs/heavy-menstrual-bleeding', checkedOn: '2026-12-26' },
+  periodsOwh: { title: 'Office on Women’s Health (US), Physical activity and your menstrual cycle', url: 'https://womenshealth.gov/getting-active/physical-activity-menstrual-cycle', checkedOn: '2026-12-26' },
+  periodsOwhCycle: { title: 'Office on Women’s Health (US), Your menstrual cycle', url: 'https://womenshealth.gov/menstrual-cycle/your-menstrual-cycle', checkedOn: '2026-12-26' },
+  periodsMsd: { title: 'MSD Manual, Menstrual cycle', url: 'https://www.msdmanuals.com/home/women-s-health-issues/biology-of-the-female-reproductive-system/menstrual-cycle', checkedOn: '2026-12-26' },
+  periodsBrook: { title: 'Brook (UK), Periods', url: 'https://www.brook.org.uk/your-life/periods/', checkedOn: '2026-12-26' },
+  periodsKids: { title: 'Nemours KidsHealth, A period at school', url: 'https://www.nemours.org/kidshealth/parents/articles/period-school.html', checkedOn: '2026-12-26' },
+  periodsAssam: { title: 'Government of Assam, Child Friendly Spaces guide: menstrual hygiene', url: 'https://darrang.assam.gov.in/sites/default/files/public_utility/16-pdf_0.pdf', checkedOn: '2026-12-26' },
+  periodsUnicef: { title: 'UNICEF Australia, Eight myths about periods', url: 'https://www.unicef.org.au/stories/busted-eight-myths-about-periods', checkedOn: '2026-12-26' },
+  periodsPib: { title: 'PIB, Jan Aushadhi sanitary pads', url: 'https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/mar/doc202635811001.pdf', checkedOn: '2026-12-26' },
+  periodsCharter: { title: 'Ministry of Health, Charter of patients’ rights', url: 'https://clinicalestablishments.mohfw.gov.in/sites/default/files/2023-06/3181.pdf', checkedOn: '2026-12-26' },
+};

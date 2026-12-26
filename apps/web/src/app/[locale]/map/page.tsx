@@ -1,27 +1,30 @@
-import { Suspense } from 'react';
-import { setRequestLocale } from 'next-intl/server';
-import { HelpNearYou } from '@/components/help/help-near-you';
-import { getAllPlaces, getCities } from '@/data/loaders';
+import { NearMe } from '@/components/help/near-me';
+import { PageShell } from '@/components/layout/page-shell';
+import { getCities, getPlaces } from '@/data/loaders';
+import { pageI18n, pageMetadata } from '@/i18n/server';
+import { medianPoint, spot, type NearCity } from '@/lib/places';
 
-/**
- * Get-help map - a full-bleed real map (MapLibre + free tiles). Real stations for
- * all metros (OpenStreetMap; Bengaluru's women's stations + OSC hand-verified),
- * national helplines. City is chosen via the map's dropdown (?city=).
- */
-export default async function MapPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await params;
-  setRequestLocale(locale);
-  const allPlaces = getAllPlaces();
-  const cities = getCities();
+type Params = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Params) {
+  const i18n = pageI18n((await params).locale, ['map']);
+  const t = i18n.t('map');
+  return pageMetadata(i18n, ['map'], 'map', { title: t('page.title'), description: t('page.description') });
+}
+
+/** Near me. The places themselves are fetched as static files, per filter. */
+export default async function MapPage({ params }: Params) {
+  const i18n = pageI18n((await params).locale, ['map']);
+  const cities: NearCity[] = getCities()
+    .filter((c) => c.hasHelp)
+    .map(({ id, name }) => {
+      const { coverage, places } = getPlaces(id);
+      const police = places.filter((p) => p.type === 'police').flatMap((p) => spot(p) ?? []);
+      return { id, name, coverage, center: medianPoint(police) };
+    });
   return (
-    <main id="main">
-      <Suspense fallback={<div className="grid h-[100dvh] place-items-center text-ink-faint">Loading map…</div>}>
-        <HelpNearYou allPlaces={allPlaces} cities={cities} />
-      </Suspense>
-    </main>
+    <PageShell i18n={i18n} page="map" client={['map']} bare>
+      <NearMe cities={cities} />
+    </PageShell>
   );
 }

@@ -1,0 +1,129 @@
+{
+  "_meta": {
+    "kind": "ui",
+    "complete": true,
+    "reviewed": false
+  },
+  "brand": "Atma Bal",
+  "skip": "Skip to content",
+  "loading": "Opening the page",
+  "header": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "homeLabel": "Atma Bal, home",
+    "main": "Main",
+    "more": "More help",
+    "search": "Search",
+    "searchAll": "Search all help"
+  },
+  "nav": {
+    "home": "Home",
+    "map": "Near me",
+    "guides": "Guides",
+    "calm": "Calm",
+    "options": "Something happened to me",
+    "helping": "I’m worried about someone",
+    "travel": "I’m going somewhere",
+    "work": "Work and my rights",
+    "under18": "For girls under 18",
+    "crime": "View crime stats",
+    "helplines": "Helplines",
+    "about": "About",
+    "methodology": "Data and sources",
+    "corrections": "Corrections"
+  },
+  "language": {
+    "label": "Language: {name}",
+    "title": "Choose a language",
+    "soon": "{name} is not ready yet",
+    "notice": "This page is not available in {name} yet, so all of it is in English.",
+    "machine": "Translated by a computer. No person has checked it yet.",
+    "english": "Read it in English"
+  },
+  "theme": {
+    "label": "Theme",
+    "button": "Theme: {name}",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "help": {
+    "now": "Get help now"
+  },
+  "call": {
+    "action": "Call {number}",
+    "opens": "Opens your dialer",
+    "anyPhone": "Call this from any phone",
+    "copy": "Copy",
+    "copyNumber": "Copy number",
+    "copyAria": "Copy {number}",
+    "copied": "Copied",
+    "copyFailed": "Copy did not work. Select the text and copy it yourself.",
+    "trouble": "Call not connecting?",
+    "troubleSim": "A tablet, or a phone without a SIM, may not be able to call. Use any other phone near you.",
+    "troubleShort": "Short numbers can fail on some networks, on landlines or when roaming.",
+    "troubleFallback": "Try this full number: {number}",
+    "troubleInApp": "If nothing happens when you tap, copy the number and open your phone app."
+  },
+  "guide": {
+    "now": "Do this now",
+    "care": "Get care today",
+    "doctor": "See a doctor",
+    "more": "More about this",
+    "minutes": "{minutes, plural, one {# min read} other {# min read}}",
+    "reviewDoctorNone": "Not yet reviewed by a doctor",
+    "reviewLawyerNone": "Not yet reviewed by a lawyer",
+    "reviewDoctorOfficial": "Checked against official sources. Not yet reviewed by a doctor",
+    "reviewLawyerOfficial": "Checked against official sources. Not yet reviewed by a lawyer",
+    "reviewDoctorExpert": "Checked by a doctor",
+    "reviewLawyerExpert": "Checked by a lawyer",
+    "sources": "Sources",
+    "sourcesDate": "Sources read on {date}",
+    "report": "Report a mistake",
+    "next": "Read next",
+    "share": "Share",
+    "print": "Print",
+    "saveImage": "Save image",
+    "linkCopied": "Link copied",
+    "hospital": "Find a hospital near me",
+    "emergencyAnyPhone": "Emergency: call {tel_emergency} from any phone",
+    "talkLabel": "Talk to someone",
+    "talk": "Tele-MANAS. Talk, free, 24 hours",
+    "newTab": "opens in a new tab",
+    "opensMaps": "opens Google Maps",
+    "back": "Back",
+    "near": {
+      "women": "Find a women’s police station near me",
+      "police": "Find a police station near me",
+      "osc": "Find a One Stop Centre near me",
+      "hospital": "Find a hospital near me",
+      "washroom": "Find a washroom near me",
+      "pharmacy": "Find a pharmacy near me"
+    },
+    "official": {
+      "cybercrime": "Using the cyber crime website",
+      "stopncii": "Using StopNCII",
+      "takeitdown": "Using Take It Down",
+      "shebox": "Using SHe-Box",
+      "ncw": "Complaining to the Commission for Women"
+    }
+  },
+  "privacy": {
+    "short": "Free and private. No account, no tracking. Nothing you type is saved or sent.",
+    "typing": "Nothing you type here is saved or sent.",
+    "history": "This site stays in your browser history. If someone checks your phone, use a private tab or clear your history."
+  },
+  "offline": {
+    "title": "You are offline",
+    "body": "This page is not saved on your phone. These pages may still open. Calls still work if you have signal."
+  },
+  "notFound": {
+    "title": "This page isn’t here",
+    "body": "The link may be old or mistyped. Nothing is wrong on your side."
+  },
+  "date": {
+    "choose": "Choose a date",
+    "previous": "Month before",
+    "next": "Month after"
+  }
+}

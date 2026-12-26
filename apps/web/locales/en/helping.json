@@ -1,0 +1,69 @@
+{
+  "_meta": {
+    "kind": "legal",
+    "complete": true,
+    "reviewed": false
+  },
+  "guides": {
+    "main": {
+      "title": "I’m worried about someone",
+      "card": "How to listen and help, safely",
+      "answer": "Listen, believe her, and let her choose. You do not have to fix it. Being there matters.",
+      "now": {
+        "title": "If she is in danger now",
+        "items": {
+          "call": "Call {tel_emergency}.",
+          "self": "Do not step between them. Get help instead."
+        }
+      },
+      "sections": {
+        "listen": {
+          "title": "How to listen",
+          "items": {
+            "private": "Find a private moment, away from the person who worries you.",
+            "patient": "Let her talk at her own pace. Silence is fine.",
+            "believe": "Believe her. Ask what she needs, not why.",
+            "words": "You can say: “It is not your fault.” “You are not alone.”",
+            "secret": "Keep what she tells you to yourself. Say so if you may have to report it."
+          }
+        },
+        "avoid": {
+          "title": "What not to do",
+          "items": {
+            "confront": "Do not confront the person who is hurting her.",
+            "push": "Do not push her to leave or to report.",
+            "post": "Do not post or share anything about it.",
+            "takeover": "Do not take over or decide for her."
+          }
+        },
+        "safe": {
+          "title": "Stay in touch safely",
+          "items": {
+            "ask": "Ask her how and when it is safe to contact her.",
+            "phone": "Her phone may be checked. Do not send anything that could put her at risk.",
+            "word": "Agree a simple word that means “come” or “call for help”.",
+            "options": "Tell her about {tel_women}, the women’s helpline, when she wants it."
+          }
+        },
+        "minor": {
+          "title": "If she is under eighteen",
+          "body": "If you know a child has faced sexual abuse, or think it is likely to happen, the law says you must tell the police. Tell her gently that you need to. Childline {tel_child} can help."
+        },
+        "you": {
+          "title": "Help for you too",
+          "body": "This can be heavy. Talk to someone you trust, or call Tele-MANAS on {tel_mental}. Do not share her details."
+        }
+      },
+      "more": {
+        "alone": {
+          "q": "Do women ask for help?",
+          "a": "In a national survey, only about {helpingSoughtHelp} in a hundred women who faced physical or sexual violence from a partner sought any help. Those who did mostly turned to family. You may be the one she tells."
+        },
+        "no": {
+          "q": "What if she does not want to do anything?",
+          "a": "That is her choice. Not deciding yet is okay. Stay in touch and tell her you will help when she is ready."
+        }
+      }
+    }
+  }
+}

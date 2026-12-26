@@ -1,101 +1,92 @@
 'use client';
 
-import { useState } from 'react';
-import { IconDownload, IconDoc } from '@/components/icons';
+import { useCallback, useState } from 'react';
+import { IconDownload, IconPrint } from '@/components/icons';
+import { Button } from '@/components/ui/button';
+import { useT } from '@/i18n/client';
+import { toCsv } from '@/lib/csv';
+import { useUnsavedWarning } from './use-unsaved-warning';
 
-/**
- * A blank incident log a woman can keep over time. Client-side only - rows live
- * in this tab's memory, nothing is saved or sent. Add as many rows as you like;
- * Print it (blank rows print too, to fill by hand) or Download as a CSV/text file.
- */
-const COLS = [
-  { key: 'when', label: 'Date & time' },
-  { key: 'what', label: 'What happened' },
-  { key: 'where', label: 'Where' },
-  { key: 'witnesses', label: 'Witnesses' },
-  { key: 'evidence', label: 'Evidence kept' },
-  { key: 'ref', label: 'Complaint / FIR ref.' },
-] as const;
+const COLS = ['when', 'what', 'where', 'witnesses', 'evidence', 'ref'] as const;
+type Row = Partial<Record<(typeof COLS)[number], string>>;
 
-type Row = Record<string, string>;
-const emptyRow = (): Row => Object.fromEntries(COLS.map((c) => [c.key, '']));
-
+/** A log kept in this tab's memory. Blank rows print, to fill by hand. */
 export function IncidentLogTool() {
-  const [rows, setRows] = useState<Row[]>(() => [emptyRow(), emptyRow(), emptyRow()]);
+  const t = useT('tools');
+  const [rows, setRows] = useState<Row[]>([{}, {}, {}]);
+  const [siteDate, setSiteDate] = useState('');
+  const [dirty, setDirty] = useState(false);
+  const saved = useCallback(() => setDirty(false), []);
+  useUnsavedWarning(dirty, saved);
 
-  const setCell = (i: number, key: string, val: string) =>
-    setRows((rs) => rs.map((r, idx) => (idx === i ? { ...r, [key]: val } : r)));
+  const cell = (i: number, key: (typeof COLS)[number], className: string, label?: string) => (
+    <textarea
+      rows={2}
+      autoComplete="off"
+      aria-label={label}
+      value={rows[i]?.[key] ?? ''}
+      onChange={(e) => {
+        setRows((all) => all.map((r, n) => (n === i ? { ...r, [key]: e.target.value } : r)));
+        setDirty(true);
+      }}
+      className={className}
+    />
+  );
 
   const download = () => {
-    const esc = (s: string) => `"${(s ?? '').replace(/"/g, '""')}"`;
-    const csv = [
-      COLS.map((c) => esc(c.label)).join(','),
-      ...rows.map((r) => COLS.map((c) => esc(r[c.key] ?? '')).join(',')),
-    ].join('\r\n');
-    const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
+    const table = [COLS.map((c) => t(`log.cols.${c}`)), ...rows.map((r) => COLS.map((c) => r[c] ?? ''))];
+    if (siteDate.trim()) table.push([t('log.siteDate'), siteDate]);
+    const url = URL.createObjectURL(new Blob([toCsv(table)], { type: 'text/csv;charset=utf-8' }));
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'incident-log.csv';
+    a.download = 'table.csv'; // neutral file name on a shared phone
     a.click();
     URL.revokeObjectURL(url);
+    saved();
   };
 
   return (
-    <div className="mt-6">
-      <div data-noprint className="mb-4 rounded-md bg-accent-soft px-3.5 py-3 text-[12.5px] leading-snug text-ink">
-        <strong className="font-semibold">How to use.</strong> Add a row each time something happens.
-        Keeping a dated record - however short - helps you remember clearly and can support a complaint
-        later. Print it (blank rows print too), or download it as a file.
-        <span className="mt-1 block text-ink-soft">
-          Nothing here is saved or sent - it lives in this tab only and disappears when you close it.
-        </span>
-      </div>
-
-      <div className="tool-print rounded-md border border-line bg-white">
-        {/* Mobile (<=sm): each entry stacked as a labelled card - never squished. */}
-        <div className="flex flex-col divide-y divide-line sm:hidden">
-          {rows.map((r, i) => (
-            <div key={i} className="p-3.5">
-              <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-faint">Entry {i + 1}</div>
-              <div className="flex flex-col gap-2">
-                {COLS.map((c) => (
-                  <label key={c.key} className="text-[11.5px] font-semibold text-ink-soft">
-                    {c.label}
-                    <textarea
-                      rows={2}
-                      value={r[c.key] ?? ''}
-                      onChange={(e) => setCell(i, c.key, e.target.value)}
-                      className="mt-1 w-full resize-y rounded-md border border-line bg-paper px-3 py-2 text-[13.5px] font-normal leading-snug text-ink focus:outline-none"
-                    />
-                  </label>
-                ))}
-              </div>
-            </div>
+    <div className="flex flex-col gap-3">
+      <div className="tool-print flex flex-col gap-3">
+        <div className="flex flex-col gap-3 sm:hidden">
+          {rows.map((_, i) => (
+            <fieldset key={i} className="flex flex-col gap-2 rounded-lg border border-line bg-surface p-4">
+              <legend className="sr-only">{t('log.entry', { number: i + 1 })}</legend>
+              <p aria-hidden className="font-bold">
+                {t('log.entry', { number: i + 1 })}
+              </p>
+              {COLS.map((c) => (
+                <label key={c} className="flex flex-col gap-1 text-[16px] font-semibold text-ink-soft">
+                  {t(`log.cols.${c}`)}
+                  {cell(i, c, 'w-full rounded-md border border-line-control bg-surface px-3 py-2 text-[16px] font-normal text-ink')}
+                </label>
+              ))}
+            </fieldset>
           ))}
         </div>
 
-        {/* Desktop table. */}
-        <div className="hidden overflow-x-auto sm:block">
-          <table className="w-full min-w-[720px] border-collapse text-left text-[12.5px]">
+        <div className="hidden overflow-x-auto rounded-lg border border-line-strong bg-surface sm:block">
+          <table className="w-full border-collapse text-[16px] [&_th]:text-start">
             <thead>
-              <tr className="border-b border-line-strong bg-surface text-[11px] uppercase tracking-[0.05em] text-ink-faint">
+              <tr className="border-b border-line-strong">
                 {COLS.map((c) => (
-                  <th key={c.key} className="px-2.5 py-2 font-semibold">{c.label}</th>
+                  <th key={c} scope="col" className="px-2 py-2 align-bottom font-semibold">
+                    {t(`log.cols.${c}`)}
+                  </th>
                 ))}
               </tr>
             </thead>
             <tbody>
-              {rows.map((r, i) => (
-                <tr key={i} className="border-b border-line align-top">
+              {rows.map((_, i) => (
+                <tr key={i} className="border-b border-line align-top last:border-b-0">
                   {COLS.map((c) => (
-                    <td key={c.key} className="p-0">
-                      <textarea
-                        rows={2}
-                        value={r[c.key] ?? ''}
-                        onChange={(e) => setCell(i, c.key, e.target.value)}
-                        className="h-full w-full resize-y border-0 bg-transparent px-2.5 py-2 text-[12.5px] leading-snug text-ink focus:bg-accent-soft focus:outline-none"
-                      />
+                    <td key={c} className="border-e border-line p-0 last:border-e-0">
+                      {cell(
+                        i,
+                        c,
+                        'block min-h-[72px] w-full bg-transparent px-2 py-2 text-[16px] text-ink',
+                        `${t('log.entry', { number: i + 1 })}, ${t(`log.cols.${c}`)}`,
+                      )}
                     </td>
                   ))}
                 </tr>
@@ -103,32 +94,33 @@ export function IncidentLogTool() {
             </tbody>
           </table>
         </div>
+
+        <label className="flex flex-col gap-1 text-[16px] font-semibold text-ink-soft">
+          {t('log.siteDate')}
+          <input
+            autoComplete="off"
+            value={siteDate}
+            onChange={(e) => {
+              setSiteDate(e.target.value);
+              setDirty(true);
+            }}
+            className="min-h-12 w-full max-w-[360px] rounded-md border border-line-control bg-surface px-3 font-normal text-ink"
+          />
+        </label>
       </div>
 
-      <div data-noprint className="mt-3 flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={() => setRows((rs) => [...rs, emptyRow()])}
-          className="inline-flex min-h-[44px] items-center rounded-sm border border-line-strong bg-surface px-4 py-2 text-[13px] font-semibold text-ink"
-        >
-          + Add a row
-        </button>
-        <button
-          type="button"
-          onClick={() => window.print()}
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-sm bg-accent px-4 py-2 text-[13px] font-semibold text-white hover:bg-accent-deep"
-        >
-          <IconDoc size={15} />
-          Print
-        </button>
-        <button
-          type="button"
-          onClick={download}
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-sm border border-line-strong bg-surface px-4 py-2 text-[13px] font-semibold text-ink"
-        >
-          <IconDownload size={15} />
-          Download (.csv)
-        </button>
+      <div data-noprint className="flex flex-wrap gap-2">
+        <Button variant="outline" onClick={() => setRows((all) => [...all, {}])}>
+          {t('log.add')}
+        </Button>
+        <Button onClick={() => window.print()}>
+          <IconPrint size={19} />
+          {t('log.print')}
+        </Button>
+        <Button variant="outline" onClick={download}>
+          <IconDownload size={19} />
+          {t('log.download')}
+        </Button>
       </div>
     </div>
   );

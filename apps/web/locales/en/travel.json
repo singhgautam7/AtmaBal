@@ -1,0 +1,67 @@
+{
+  "_meta": {
+    "kind": "safety",
+    "complete": true,
+    "reviewed": false
+  },
+  "guides": {
+    "main": {
+      "title": "I’m going somewhere",
+      "card": "Small steps before and during a trip",
+      "answer": "A few small steps can make a trip easier. You have every right to travel.",
+      "now": {
+        "title": "If you feel unsafe on the way",
+        "items": {
+          "call": "Call {tel_emergency}.",
+          "people": "Move toward people, an open shop or a staffed counter.",
+          "rail": "On a train or at a station, you can also call {travelRailHelpline} for security help."
+        }
+      },
+      "sections": {
+        "before": {
+          "title": "Before you go",
+          "items": {
+            "tell": "Tell someone you trust where you are going and when you expect to arrive.",
+            "battery": "Charge your phone. Carry a power bank if you have one.",
+            "paper": "Write key numbers and the address on paper, in case your phone dies.",
+            "offline": "Save the map for offline use if your map app allows it."
+          }
+        },
+        "ride": {
+          "title": "Cab or auto",
+          "items": {
+            "check": "Check that the number plate and driver match your booking.",
+            "share": "Share your live location yourself, from WhatsApp or Google Maps. Stop it when you arrive.",
+            "button": "Public vehicles like taxis and buses registered from {travelButtonDate} must have an emergency button. Autos are not covered by this rule.",
+            "route": "You can follow the route on your own map and ask to stop at a busy place."
+          }
+        },
+        "transit": {
+          "title": "Bus or train",
+          "items": {
+            "seat": "Choose a seat where you feel at ease. You can move.",
+            "ask": "Tell the conductor, guard or station staff if someone bothers you.",
+            "belongings": "Keep your phone and money close."
+          }
+        },
+        "stay": {
+          "title": "Staying somewhere",
+          "items": {
+            "lock": "Check that the door and windows lock.",
+            "desk": "Ask the desk not to give out your room number.",
+            "exit": "Look for the way out when you arrive."
+          }
+        },
+        "followed": {
+          "title": "If someone follows you",
+          "items": {
+            "busy": "Go to a busy, lit place. You do not have to go home first.",
+            "tell": "Call someone or tell a shopkeeper or guard.",
+            "note": "If it is safe, note what you saw: time, place, clothes, vehicle number.",
+            "report": "Following you and trying to contact you again and again after you say no can be the crime of stalking. You can report it, or decide later."
+          }
+        }
+      }
+    }
+  }
+}

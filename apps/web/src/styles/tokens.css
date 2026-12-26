@@ -1,65 +1,160 @@
 /*
- * Design tokens — the single source of truth for colour, type, and radius.
+ * Atma Bal v2 tokens. Replaces apps/web/src/styles/tokens.css.
  *
- * Derived verbatim from the owner's design concept (design-assets/, gitignored).
- * Every component references these variables (directly or via the Tailwind theme
- * in globals.css). Never hardcode a hex or a raw px radius in a component — change
- * it here so a later reconciliation with the design references stays a one-file job.
- *
- * Values invented beyond the concept's :root are marked "invented" and recorded
- * in design-assets/NOTE.md for the owner to reconcile.
+ * Every existing name is kept, so current components keep working.
+ * CHANGED = same name, new value. NEW = added in v2.
+ * Dark values follow the phone's setting; data-theme="dark" or "light" on
+ * <html> overrides it.
  */
 :root {
+  color-scheme: light;
+
   /* Surfaces */
-  --canvas: #e7e0d4; /* gallery backdrop in the concept; app itself uses --paper */
-  --paper: #fbf8f2; /* app page background + inner cards */
-  --surface: #ffffff; /* raised cards, inputs */
+  --canvas: #e7e0d4;
+  --paper: #fbf8f2;
+  --surface: #ffffff;
 
-  /* Ink (text) */
-  --ink: #2a2420;
+  /* Ink */
+  --ink: #2a2420;          /* text, and the emergency fill */
   --ink-soft: #5e554c;
-  --ink-faint: #928779;
+  --ink-faint: #71675b;    /* CHANGED from #928779. 5.2 on paper, was 3.3 */
 
-  /* Hairlines / borders */
+  /* Lines */
   --line: #e8dfd1;
   --line-strong: #d8cdbb;
+  --line-control: #8c8172; /* NEW. Outlines of buttons and fields. 3.6 on paper */
 
-  /* Accent — one grounded terracotta. No alarm red anywhere. */
-  --accent: #be5a38;
+  /* Accent */
+  --accent: #be5a38;       /* graphics only, never behind text */
+  --accent-fill: #ad4f2f;  /* NEW. Main buttons. 5.3 with --on-fill */
   --accent-deep: #9b4526;
   --accent-soft: #f5e6db;
   --accent-line: #e7c7b4;
+  --on-fill: #fefefe;      /* NEW. Text on --accent-fill and --teal */
 
-  /* Data — colour-blind-safe orange/teal pair. Meaning never by colour alone. */
-  --data-public: #be5a38;
-  --data-domestic: #2f6f7b;
+  /* Teal: verified, calm */
+  --teal: #2f6f7b;
+  --teal-soft: #e1ecec;    /* NEW */
 
-  /* Justice / disposal */
-  --conv: #2f6f7b;
-  --acq: #c9bea9;
+  /* Emergency: the inverse of the page. Not red. */
+  --emergency: var(--ink);      /* NEW */
+  --on-emergency: var(--paper); /* NEW */
 
-  /* Extra categorical hues used by the composition donut & map pins.
-     Taken from the concept's catColor()/map palette. */
-  --cat-3: #7a6591; /* violet */
-  --cat-4: #c99a2e; /* amber (also the "pending investigation" bar) */
-  --cat-5: #4e7a5b; /* green */
-  --cat-6: #a85a6e; /* rose */
-  --cat-7: #8c8378; /* warm grey */
-  --cat-8: #5b7da8; /* blue */
+  /* Data */
+  --cat-4: #c99a2e;        /* charts only, never text: 2.4 on paper */
 
-  /* Fonts. The --font-* variables are injected by next/font in layout.tsx. */
-  --font-display: var(--font-spectral), Georgia, 'Times New Roman', serif;
-  --font-sans: var(--font-plex), system-ui, -apple-system, sans-serif;
+  /* Map, drawn style (NEW) */
+  --map-land: #edefe7;
+  --map-park: #d9e4cf;
+  --map-water: #c9dde2;
+  --map-street: #fdfdfd;
+  --map-road: #f4e9d8;
+  --map-road-edge: #d6c9b4;
+  --map-label: #5f5a4e;
+
+  /* Fonts. --font-plex-deva and --font-noto-serif-deva come from next/font (NEW). */
+  --font-display: var(--font-spectral), var(--font-noto-serif-deva, Georgia), Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-plex), var(--font-plex-deva, system-ui), system-ui, -apple-system, sans-serif;
 
   /* Radii */
   --radius-lg: 18px;
   --radius-md: 12px;
   --radius-sm: 9px;
+  --radius-sheet: 24px;    /* NEW. Top corners of the map sheet */
+  --radius-pill: 999px;    /* NEW. Buttons, chips, search */
 
-  /* invented — focus ring, not defined in the concept :root */
-  --focus-ring: #9b4526;
+  --focus-ring: #9b4526;   /* 3px outline, 2px offset */
 
-  /* invented — soft elevation used on the concept's device frames */
+  /* Shadows */
   --shadow-card: 0 1px 2px rgba(42, 36, 32, 0.04);
   --shadow-pop: 0 8px 24px rgba(42, 36, 32, 0.12);
+  --shadow-nav: 0 1px 2px rgba(42, 36, 32, 0.08), 0 4px 14px rgba(42, 36, 32, 0.14); /* NEW */
+  --shadow-help: 0 4px 16px rgba(42, 36, 32, 0.24);  /* NEW */
+  --shadow-sheet: 0 -6px 24px rgba(42, 36, 32, 0.18); /* NEW */
+
+  /* Motion (NEW) */
+  --ease-press: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-press: 150ms;
+  --dur-sheet: 260ms;
+  --dur-reveal: 320ms;
+  /* Page, step and reveal motion: short rise and fade (owner's Kuber motion rules). */
+  --ease-rise: cubic-bezier(0.2, 0, 0, 1);
+  --dur-rise: 260ms;
+  --hover-brightness: 0.97;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --canvas: #15110e; /* not drawn, derived */
+    --paper: #1b1613;
+    --surface: #27201b;
+    --ink: #f1e7db;
+    --ink-soft: #cdc1b3;
+    --ink-faint: #a99d90;
+    --line: #3a312a;
+    --line-strong: #4f443a;
+    --line-control: #8b7e71;
+    --accent: #d9805c;
+    --accent-fill: #e39a79;
+    --accent-deep: #eeac8e;
+    --accent-soft: #3b281f;
+    --accent-line: #5a3b2c; /* not drawn, derived */
+    --on-fill: #2a1409;
+    --teal: #86c1cc;
+    --teal-soft: #1f3236;
+    --cat-4: #e0b653;
+    --map-land: #221f1a;
+    --map-park: #29331f;
+    --map-water: #1c343b;
+    --map-street: #383129;
+    --map-road: #51463b;
+    --map-road-edge: #15110e;
+    --map-label: #b9ad9e;
+    --focus-ring: #eeac8e;
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+    --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.12);
+    --shadow-nav: 0 1px 2px rgba(0, 0, 0, 0.08), 0 4px 14px rgba(0, 0, 0, 0.14);
+    --shadow-help: 0 4px 16px rgba(0, 0, 0, 0.24);
+    --shadow-sheet: 0 -6px 24px rgba(0, 0, 0, 0.18);
+    --hover-brightness: 1.08;
+  }
+}
+
+/* Same values, for a manual switch. Keep the two blocks in step. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #15110e; /* not drawn, derived */
+  --paper: #1b1613;
+  --surface: #27201b;
+  --ink: #f1e7db;
+  --ink-soft: #cdc1b3;
+  --ink-faint: #a99d90;
+  --line: #3a312a;
+  --line-strong: #4f443a;
+  --line-control: #8b7e71;
+  --accent: #d9805c;
+  --accent-fill: #e39a79;
+  --accent-deep: #eeac8e;
+  --accent-soft: #3b281f;
+  --accent-line: #5a3b2c; /* not drawn, derived */
+  --on-fill: #2a1409;
+  --teal: #86c1cc;
+  --teal-soft: #1f3236;
+  --cat-4: #e0b653;
+  --map-land: #221f1a;
+  --map-park: #29331f;
+  --map-water: #1c343b;
+  --map-street: #383129;
+  --map-road: #51463b;
+  --map-road-edge: #15110e;
+  --map-label: #b9ad9e;
+  --focus-ring: #eeac8e;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-nav: 0 1px 2px rgba(0, 0, 0, 0.08), 0 4px 14px rgba(0, 0, 0, 0.14);
+  --shadow-help: 0 4px 16px rgba(0, 0, 0, 0.24);
+  --shadow-sheet: 0 -6px 24px rgba(0, 0, 0, 0.18);
+  --hover-brightness: 1.08;
 }

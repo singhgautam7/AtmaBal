@@ -1,0 +1,18 @@
+{
+  "_note": "For translators. `keep` stays exactly as written in every language. `terms` must use one fixed translation throughout; fill it in per language.",
+  "keep": ["Atma Bal", "WhatsApp", "Google Maps", "Apple Maps", "OpenStreetMap", "Tele-MANAS", "SHe-Box", "StopNCII", "Take It Down", "NCW", "NALSA", "NCRB", "PMOS", "PCOS", "PMDD", "HPV", "POCSO", "BNS", "BNSS", "IPC", "CrPC", "FIR", "OTP", "PIN"],
+  "terms": {
+    "Zero FIR": {},
+    "One Stop Centre": {},
+    "women’s police station": {},
+    "Internal Committee": {},
+    "Local Committee": {},
+    "Quick exit": {},
+    "Get help now": {},
+    "Not deciding yet": {},
+    "period": {},
+    "pad": {},
+    "free legal aid": {},
+    "reported crime": {}
+  }
+}

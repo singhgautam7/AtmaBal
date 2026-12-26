@@ -3,9 +3,9 @@
   "scopeName": "Karnataka",
   "year": 2023,
   "provisional": true,
-  "source": "NCRB (disposal tables, state-level)",
-  "convictionRate": 27,
-  "pendingInvestigationRate": 31,
-  "pendingTrialRate": 86,
-  "pendingTrialCountLabel": "40,000+"
+  "source": "NCRB Crime in India 2023, Volume I, Table 3A.8 (court disposal: conviction rate 3.2, trial pendency 84.6, 75,590 cases pending) and Table 3A.6 (police disposal: investigation pendency 23.2), Karnataka, crimes against women. https://www.ncrb.mha.gov.in/uploads/files/1CrimeinIndia2023PartI.pdf",
+  "convictionRate": 3.2,
+  "pendingInvestigationRate": 23.2,
+  "pendingTrialRate": 84.6,
+  "pendingTrialCountLabel": "75,000+"
 }

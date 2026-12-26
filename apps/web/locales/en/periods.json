@@ -1,0 +1,833 @@
+{
+  "_meta": {
+    "kind": "medical",
+    "complete": true,
+    "reviewed": false
+  },
+  "hub": {
+    "title": "Period help",
+    "pain": {
+      "title": "I’m in pain right now",
+      "sub": "Heat, movement, rest, and when to get care"
+    },
+    "noPad": {
+      "title": "I got my period and have no pad",
+      "sub": "What to use for now, and where to find one"
+    },
+    "check": {
+      "title": "Is this normal?",
+      "sub": "A short check on flow, pain, gaps, and bleeding between periods. It never names a condition.",
+      "start": "Start the check"
+    },
+    "goodToKnow": "Good to know",
+    "toPrint": "To print",
+    "diary": {
+      "title": "Pain and period diary",
+      "sub": "Fill in by hand"
+    },
+    "note": {
+      "title": "One-page note for the doctor",
+      "sub": "Fill in here, then print"
+    }
+  },
+  "cycle": {
+    "title": "Where am I in my cycle?",
+    "intro": "See your next date, the part you may be in, and how it can feel.",
+    "lastLabel": "First day of your last period",
+    "usualAria": "Usual cycle length",
+    "usualLabel": "Usual cycle",
+    "less": "One day less",
+    "more": "One day more",
+    "days": "{days, plural, one {# day} other {# days}}",
+    "next": "Next period",
+    "around": "Around {date}",
+    "estimate": "An estimate. Not for avoiding or planning pregnancy.",
+    "private": "Worked out on your phone. Not saved.",
+    "privateDesktop": "Worked out on your computer. Not saved.",
+    "ringAria": "Your cycle as a ring of days",
+    "day": "Day {day}",
+    "of": "of {total}",
+    "mayBeHere": "You may be here today",
+    "another": "Another part of your cycle",
+    "oestrogen": "Oestrogen",
+    "progesterone": "Progesterone",
+    "notToScale": "Not to scale",
+    "hormonesLabel": "Hormones",
+    "noticeLabel": "You may notice",
+    "helpLabel": "What can help",
+    "phases": {
+      "period": {
+        "name": "Your period",
+        "medical": "Menstrual phase",
+        "hormones": "Oestrogen and progesterone are both low.",
+        "notice": "Bleeding, and often cramps. Mood changes from the days before usually ease once your period starts.",
+        "help": "Warmth, rest and gentle movement."
+      },
+      "after": {
+        "name": "After your period",
+        "medical": "Follicular phase",
+        "hormones": "Oestrogen rises while an egg gets ready.",
+        "notice": "Many people notice nothing special in this part.",
+        "help": "Nothing special needed. Do what feels good."
+      },
+      "between": {
+        "name": "Between two periods",
+        "medical": "Ovulation",
+        "hormones": "Your body releases an egg around now, after a quick rise in a hormone called LH.",
+        "notice": "Some feel a dull ache low on one side, for minutes or hours. Many feel nothing.",
+        "help": "The ache passes by itself. See a doctor if it is strong or stays."
+      },
+      "before": {
+        "name": "Before your period",
+        "medical": "Luteal phase",
+        "hormones": "Progesterone rises. Then both hormones drop, just before your period.",
+        "notice": "Sore breasts, bloating, tiredness, spots, cravings, poor sleep, or feeling low, anxious or irritable.",
+        "help": "Sleep, regular meals and movement. Be patient with yourself."
+      }
+    },
+    "states": {
+      "guess": "This day is a guess. It can’t tell you when you can or can’t get pregnant.",
+      "late": "Your period may be about {days, plural, one {# day} other {# days}} late. That is common.",
+      "lateLong": "It has been {periodsNoPeriodDays} days or more since your last period started. Please see a doctor. If you have had sex, take a pregnancy test too.",
+      "lateLink": "Why periods come late",
+      "future": "This date is in the future. Please check it.",
+      "odd": "Your usual gap is outside 21 to 35 days, so we can’t guess the part you are in. The date above is only a rough one.",
+      "due": "Your period may be due today."
+    },
+    "noDate": "Add your last date"
+  },
+  "size": {
+    "title": "Find your size",
+    "flow": {
+      "q": "How heavy is today?",
+      "light": "Light",
+      "medium": "Medium",
+      "heavy": "Heavy"
+    },
+    "wear": {
+      "q": "When will you wear it?",
+      "day": "Day",
+      "night": "Night"
+    },
+    "startWith": "Start with",
+    "sizes": {
+      "regular": "Regular",
+      "large": "Large",
+      "xl": "Extra large",
+      "xxl": "XXL"
+    },
+    "guideNote": "Sizes differ between brands: compare the length printed on the pack.",
+    "note": "A starting point for comfort, not medical advice. If it leaks, go up a size or change sooner.",
+    "drawingNote": "A drawing only. Not to scale."
+  },
+  "phasesGuide": {
+    "ringAria": "Your cycle as a ring of days",
+    "tap": "Tap a part to see it",
+    "shownFor": "Shown for a 28-day cycle. Yours may be different."
+  },
+  "first": {
+    "whoAria": "Who is reading?",
+    "me": "For me",
+    "parent": "For a parent",
+    "parentGuide": {
+      "title": "How you can help",
+      "items": {
+        "talk": "Talk before it starts. Some girls begin at 8, so earlier is better.",
+        "pads": "Keep pads where she can take one without asking.",
+        "say": "Try saying: “This is normal. You can ask me anything, any time.”"
+      }
+    }
+  },
+  "check": {
+    "title": "Is this normal?",
+    "intro": "A short check on flow, pain, gaps, and bleeding. It never names a condition. Nothing is saved.",
+    "step": "Question {step} of {total}",
+    "back": "Back",
+    "again": "Start again",
+    "youTold": "You told us",
+    "limits": "This check cannot find a cause or rule anything out. In the first years, periods are often irregular. If you are worried, see a doctor, whatever this says.",
+    "questions": {
+      "now": {
+        "q": "Is any of this happening now?",
+        "a": {
+          "soaking": "I soak through a pad every hour, for hours",
+          "faint": "I feel faint, very dizzy, or look very pale",
+          "pain": "I have sudden, sharp or very bad tummy pain",
+          "none": "None of these"
+        },
+        "told": {
+          "soaking": "you are soaking through a pad every hour",
+          "faint": "you feel faint, very dizzy or very pale",
+          "pain": "you have sudden or very bad tummy pain"
+        }
+      },
+      "pregnant": {
+        "q": "Could you be pregnant?",
+        "a": {
+          "no": "No",
+          "symptoms": "Yes or maybe, with bleeding or pain",
+          "maybe": "Yes or maybe, with no bleeding or pain"
+        },
+        "told": {
+          "symptoms": "you are or could be pregnant, with bleeding or pain",
+          "maybe": "you are or could be pregnant"
+        }
+      },
+      "fever": {
+        "q": "Do you have a high temperature, with tummy pain or a tampon or cup in use?",
+        "a": {
+          "yes": "Yes",
+          "no": "No"
+        },
+        "told": {
+          "yes": "you have a high temperature"
+        }
+      },
+      "flow": {
+        "q": "What are your heaviest days like?",
+        "a": {
+          "usual": "I change every few hours",
+          "often": "I change every 1 to 2 hours, or need two products",
+          "clots": "I pass clots bigger than about 2.5 cm, or leak onto clothes or bedding"
+        },
+        "told": {
+          "often": "you change very often, or need two products",
+          "clots": "you pass large clots, or leak through"
+        }
+      },
+      "length": {
+        "q": "How long do you bleed?",
+        "a": {
+          "usual": "7 days or fewer",
+          "long": "More than 7 days"
+        },
+        "told": {
+          "long": "your bleeding lasts more than 7 days"
+        }
+      },
+      "pain": {
+        "q": "How is your period pain?",
+        "a": {
+          "mild": "None, or I can carry on",
+          "stops": "It stops my normal day",
+          "notHelped": "It is very bad and painkillers have not helped"
+        },
+        "told": {
+          "stops": "pain stops your normal day",
+          "notHelped": "pain is very bad and painkillers have not helped"
+        }
+      },
+      "gap": {
+        "q": "How far apart are your periods?",
+        "a": {
+          "usual": "Usually 21 to 35 days",
+          "outside": "Often under 21 days or over 35",
+          "missed": "I have missed 3 in a row",
+          "unsure": "I am not sure"
+        },
+        "told": {
+          "outside": "your gaps are often under 21 or over 35 days",
+          "missed": "you have missed 3 periods in a row"
+        }
+      },
+      "between": {
+        "q": "Do you bleed between periods, or after sex?",
+        "a": {
+          "no": "No",
+          "yes": "Yes"
+        },
+        "told": {
+          "yes": "you bleed between periods or after sex"
+        }
+      }
+    },
+    "results": {
+      "common": {
+        "title": "This sounds like what many people have",
+        "body": "Nothing you told us is on our list of reasons to see a doctor. If something changes or worries you, see one."
+      },
+      "doctor": {
+        "title": "Worth seeing a doctor, no rush",
+        "body": "Book a visit when you can. Take your period diary if you have one."
+      },
+      "care": {
+        "title": "Get care today",
+        "body": "Please see a doctor or go to a hospital today. If you feel faint, or the pain or bleeding is very bad, call {tel_emergency} now."
+      }
+    }
+  },
+  "diary": {
+    "title": "Pain and period diary",
+    "intro": "One line a day. Leave blank what you don’t want to write.",
+    "month": "Month",
+    "bleedingKey": "Bleeding: circle one. S spotting, L light, M medium, H heavy",
+    "painKey": "Pain: write a number. 0 is no pain, 10 is the worst pain",
+    "tableAria": "Daily diary, day 1 to 31",
+    "columns": {
+      "day": "Day",
+      "bleeding": "Bleeding",
+      "pain": "Pain",
+      "took": "What I took or tried",
+      "missed": "Missed work or class",
+      "mood": "Mood, sleep, other"
+    },
+    "codes": {
+      "spotting": "S",
+      "light": "L",
+      "medium": "M",
+      "heavy": "H"
+    },
+    "bring": "Bring this with you if you see a doctor.",
+    "brand": "Atma Bal",
+    "print": "Print"
+  },
+  "note": {
+    "title": "Note for the doctor",
+    "intro": "About my periods and pain. Leave blank what you don’t want to share.",
+    "name": "Name, if you want",
+    "age": "Age",
+    "date": "Date",
+    "help": "What I want help with most",
+    "periods": {
+      "title": "My periods",
+      "last": "Last one started",
+      "usual": "Usual cycle, days",
+      "lasts": "Bleeding lasts, days",
+      "pads": "Pads on worst day"
+    },
+    "pain": {
+      "title": "My pain",
+      "worst": "Worst, 0 to 10",
+      "where": "Where it hurts",
+      "helps": "What helps",
+      "whenAria": "When it hurts",
+      "when": "It hurts",
+      "before": "before",
+      "during": "during",
+      "after": "after",
+      "between": "between periods"
+    },
+    "happens": {
+      "title": "This happens to me",
+      "between": "Bleeding between periods",
+      "skip": "Periods that skip or stop",
+      "clots": "Clots, or soaking through pads",
+      "faint": "Feeling faint or very tired",
+      "pee": "Pain when I pee or pass stool",
+      "missing": "Missing work or class",
+      "medicines": "Medicines I take",
+      "allergies": "Allergies"
+    },
+    "questions": {
+      "title": "Questions I want to ask",
+      "one": "Question 1",
+      "two": "Question 2",
+      "three": "Question 3"
+    },
+    "doctor": {
+      "title": "What the doctor said",
+      "hint": "Write by hand at the visit"
+    },
+    "private": "Nothing typed here is saved or sent.",
+    "print": "Print",
+    "brand": "Atma Bal"
+  },
+  "guides": {
+    "first": {
+      "title": "My first period",
+      "card": "And a version for parents",
+      "answer": "It is normal, it is not an illness, and nothing is wrong with you.",
+      "now": {
+        "title": "Do this now",
+        "items": {
+          "pad": "Put a pad in your underwear. The sticky side goes down.",
+          "tell": "Tell someone you trust. At school, ask a teacher or the nurse for a pad.",
+          "date": "Write down the date. That is day 1."
+        }
+      },
+      "doctor": {
+        "title": "See a doctor",
+        "items": {
+          "byFifteen": "No period by age 15",
+          "byThirteen": "No period and no body changes by age 13",
+          "long": "Bleeding longer than 7 days, or very heavy"
+        }
+      },
+      "more": {
+        "when": {
+          "q": "When will it start?",
+          "a": "Most girls start at around 12. It can be as early as 8, or later than your friends. It often comes about two years after your body starts to change."
+        },
+        "howLong": {
+          "q": "How long will it last?",
+          "a": "Usually 2 to 7 days. The first ones can be short. It can take some months to settle."
+        },
+        "amount": {
+          "q": "Is this much blood normal?",
+          "a": "It can look like a lot, but it is usually only a few spoonfuls. It can be red, pink or brown."
+        }
+      }
+    },
+    "phases": {
+      "title": "Your cycle, part by part",
+      "card": "Hormones and moods in each part",
+      "answer": "Your hormones rise and fall through the month, and your body and mood can follow.",
+      "doctor": {
+        "title": "When it is too much",
+        "items": {
+          "daily": "Your mood makes it hard to work, study or be with people",
+          "monthly": "It comes back every month before your period"
+        },
+        "talk": "Thinking of hurting yourself, or need to talk now? You are not alone."
+      },
+      "more": {
+        "mood": {
+          "q": "Why does my mood change?",
+          "a": "Hormones drop in the days before a period, and that may affect how you feel. Doctors do not fully understand why some people feel it more. It is real, and it is not a weakness."
+        },
+        "same": {
+          "q": "Is everyone’s cycle the same?",
+          "a": "No. A gap of 21 to 35 days is usual, and it can change from month to month. The part before the egg is released (ovulation) changes the most."
+        }
+      }
+    },
+    "products": {
+      "title": "Pads, tampons, cups, period pants",
+      "card": "What they are, and if they are safe",
+      "answer": "All four are safe for most people when used the way the pack says. Choose what feels right to you.",
+      "sections": {
+        "pad": {
+          "title": "Pad",
+          "items": {
+            "where": "Sits in your underwear",
+            "change": "Change every few hours",
+            "heavy": "More often if it is heavy"
+          }
+        },
+        "tampon": {
+          "title": "Tampon",
+          "items": {
+            "where": "Goes inside, soaks up blood",
+            "change": "Change every 4 to 8 hours",
+            "max": "Never more than 8. Use the lowest size you need"
+          }
+        },
+        "cup": {
+          "title": "Menstrual cup",
+          "items": {
+            "where": "Goes inside, collects blood",
+            "empty": "Empty at least every 12 hours",
+            "wash": "Wash it each time. Boil it after your period, as the maker says"
+          }
+        },
+        "pants": {
+          "title": "Period pants",
+          "items": {
+            "what": "Underwear that soaks up blood",
+            "change": "Change as the pack says",
+            "reuse": "Wash and use again"
+          }
+        }
+      },
+      "care": {
+        "title": "Get care now",
+        "items": {
+          "fever": "Sudden high fever, vomiting or diarrhoea",
+          "rash": "A rash like sunburn",
+          "faint": "Feeling confused or faint",
+          "remove": "If you have a tampon or cup in, take it out first"
+        }
+      },
+      "more": {
+        "beginner": {
+          "q": "Which is best for a beginner?",
+          "a": "Many people find pads easiest, because they sit outside the body. You can change your mind at any time."
+        },
+        "throw": {
+          "q": "How do I throw them away?",
+          "a": "Wrap it in paper and put it in a bin. Do not flush pads or tampons."
+        },
+        "tss": {
+          "q": "What is toxic shock syndrome?",
+          "a": "A rare but serious infection. It is linked to leaving a tampon in too long, and has also been reported with cups. Changing on time lowers the risk."
+        }
+      }
+    },
+    "size": {
+      "title": "Which pad size do I need?",
+      "card": "A quick size helper",
+      "answer": "Pick by how heavy the day is, how long you will wear it, and what feels comfortable.",
+      "doctor": {
+        "title": "See a doctor",
+        "items": {
+          "often": "You change a pad every 1 to 2 hours",
+          "two": "You need two products at once",
+          "clots": "You pass clots bigger than about 2.5 cm",
+          "tired": "You feel very tired or short of breath"
+        }
+      },
+      "more": {
+        "packs": {
+          "q": "Why do packs of the same size look different?",
+          "a": "Sizes differ between brands. Compare the length printed on the pack, not only the name."
+        },
+        "change": {
+          "q": "How often should I change it?",
+          "a": "Every few hours, even on a light day. Sooner if it is full."
+        },
+        "wings": {
+          "q": "Do I need wings?",
+          "a": "Wings fold under your underwear and help keep the pad in place. Some people like them for school, travel and sleep."
+        }
+      }
+    },
+    "clean": {
+      "title": "Staying clean and avoiding UTIs",
+      "card": "Simple habits during your period",
+      "answer": "Change often, wipe front to back, and wash the outside gently with water.",
+      "now": {
+        "title": "Do this now",
+        "items": {
+          "hands": "Wash your hands before and after you change.",
+          "change": "Change your pad every few hours.",
+          "wipe": "Wipe from front to back, every time.",
+          "wash": "Wash the outside gently with water."
+        }
+      },
+      "care": {
+        "title": "Get care today",
+        "items": {
+          "fever": "Fever or shivering",
+          "back": "Pain in your back, under the ribs",
+          "blood": "Blood in your pee, when it is not your period",
+          "who": "You are pregnant, or 15 or younger, and think you have a UTI"
+        }
+      },
+      "more": {
+        "avoid": {
+          "q": "What should I avoid?",
+          "a": "Scented soap, sprays and wipes. Do not wash inside the vagina. It cleans itself, and washing inside can irritate it."
+        },
+        "uti": {
+          "q": "What is a UTI?",
+          "a": "An infection in the parts that carry pee. It usually happens when germs from poo get in. It is common, and it does not mean you are dirty."
+        },
+        "know": {
+          "q": "How will I know?",
+          "a": "Burning when you pee, needing to go often or suddenly, cloudy pee, or pain low in your tummy."
+        },
+        "help": {
+          "q": "What else helps?",
+          "a": "Drink water, do not hold your pee, wear cotton underwear, and pee soon after sex."
+        }
+      }
+    },
+    "late": {
+      "title": "My period is late or didn’t come",
+      "card": "Common reasons, and when to get checked",
+      "answer": "Many people miss a period at some time. There are many everyday reasons.",
+      "sections": {
+        "reasons": {
+          "title": "Common reasons",
+          "items": {
+            "stress": "Stress",
+            "weight": "Losing or gaining weight quickly",
+            "exercise": "A lot of exercise",
+            "settling": "Your cycle just changing, common in the first years",
+            "birthControl": "Hormonal birth control",
+            "pmos": "PMOS (used to be called PCOS)",
+            "thyroid": "Thyroid problems or diabetes",
+            "pregnancy": "Pregnancy, if you have had sex"
+          }
+        }
+      },
+      "care": {
+        "title": "Get care now",
+        "items": {
+          "sharp": "Sudden, sharp tummy pain with a missed period",
+          "faint": "Feeling faint, very dizzy, or looking very pale",
+          "pregnant": "You could be pregnant and have tummy pain or bleeding"
+        }
+      },
+      "doctor": {
+        "title": "See a doctor",
+        "items": {
+          "three": "You have missed 3 periods in a row",
+          "notStarted": "You have not started by age 15",
+          "signs": "You also have weight changes, tiredness, acne or new facial hair"
+        }
+      },
+      "more": {
+        "sex": {
+          "q": "What if I have had sex?",
+          "a": "A home pregnancy test can give you an answer, and any result is easier to handle when you know. No one here will judge you."
+        },
+        "gynae": {
+          "q": "Is it okay to see a gynaecologist?",
+          "a": "Yes, completely. You can ask for a woman doctor, bring someone you trust, ask what each check is for, and say no to any of it. If a man examines you, a woman should be there too."
+        },
+        "doctor": {
+          "q": "What will the doctor do?",
+          "a": "Ask about your health and your cycle, and maybe do a blood test. Your period diary will help."
+        }
+      }
+    },
+    "irregular": {
+      "title": "Irregular periods and PMOS",
+      "card": "PMOS used to be called PCOS",
+      "answer": "Irregular means the gap is often shorter than 21 days or longer than 35.",
+      "now": {
+        "title": "Do this now",
+        "items": {
+          "write": "Write down the first day of each period.",
+          "gaps": "After 2 or 3 months, look at the gaps.",
+          "show": "If they are irregular, take the diary to a doctor."
+        }
+      },
+      "doctor": {
+        "title": "See a doctor",
+        "items": {
+          "irregular": "Your periods are irregular",
+          "long": "They last longer than 7 days",
+          "between": "You bleed between periods",
+          "baby": "You are trying for a baby and finding it hard"
+        }
+      },
+      "more": {
+        "name": {
+          "q": "Why did the name change?",
+          "a": "In {periodsPmosYear} doctors renamed PCOS to PMOS, polyendocrine metabolic ovarian syndrome. The old name made people think it was about cysts. It is the same condition."
+        },
+        "signs": {
+          "q": "What are the signs of PMOS?",
+          "a": "Irregular periods, more facial hair, acne or oily skin, and weight gain. You may have only some. These signs can have other causes, so only a doctor can tell."
+        },
+        "common": {
+          "q": "Is it common?",
+          "a": "Yes. About 1 in {periodsPmosOneIn} women have it, and care can help."
+        },
+        "else": {
+          "q": "What else can cause it?",
+          "a": "The first years of periods, stress, weight change, a lot of exercise, thyroid problems, some birth control, and the years before menopause."
+        }
+      }
+    },
+    "before": {
+      "title": "Before your period",
+      "card": "Mood changes, and when they are too much",
+      "answer": "Feeling low, angry or tired in the days before a period is common. It usually lifts once your period starts.",
+      "now": {
+        "title": "Do this now",
+        "items": {
+          "sleep": "Sleep and eat regularly. Small meals can help.",
+          "move": "Move a little, even a short walk.",
+          "note": "Note how you feel each day, for two cycles."
+        }
+      },
+      "doctor": {
+        "title": "See a doctor",
+        "items": {
+          "daily": "It affects your daily life",
+          "notHelped": "Sleep, food and movement have not helped"
+        },
+        "talk": "Thinking of hurting yourself, or need to talk now? You are not alone."
+      },
+      "more": {
+        "common": {
+          "q": "What is common?",
+          "a": "Mood swings, feeling anxious or irritable, tiredness, bloating, sore breasts, headaches, spots and cravings."
+        },
+        "pmdd": {
+          "q": "What is PMDD?",
+          "a": "A stronger form. The feelings are intense and make it hard to work, study or be with people. It is a health condition, and treatment can help."
+        },
+        "offer": {
+          "q": "What can a doctor offer?",
+          "a": "Talking therapy, or medicine. Your diary helps them see the pattern."
+        }
+      }
+    },
+    "active": {
+      "title": "Exercise and sport during periods",
+      "card": "What is okay, and when to rest",
+      "answer": "Yes, you can exercise on your period. It is safe, and it may ease cramps. Resting is fine too.",
+      "now": {
+        "title": "Do this now",
+        "items": {
+          "start": "Start gently: a walk, stretching, yoga or cycling.",
+          "change": "Change your pad before you start, and after.",
+          "water": "Drink water. Slow down or stop if you feel unwell."
+        }
+      },
+      "doctor": {
+        "title": "See a doctor",
+        "items": {
+          "pain": "Pain stops you doing normal things",
+          "faint": "You feel faint or very tired each time",
+          "three": "You have missed 3 periods in a row"
+        }
+      },
+      "more": {
+        "sport": {
+          "q": "Can I run, dance or play sport?",
+          "a": "Yes, if you feel like it. Your period does not make you weaker. Some people have less energy on these days, and some have more."
+        },
+        "swim": {
+          "q": "Can I swim?",
+          "a": "Yes. A tampon or a menstrual cup can be used in water. A pad does not work well in water."
+        },
+        "must": {
+          "q": "Do I have to exercise?",
+          "a": "No. Rest if you need to. It is your body and your choice."
+        },
+        "stopped": {
+          "q": "What if my periods stopped after a lot of training?",
+          "a": "Very hard exercise can stop periods. That is a reason to see a doctor."
+        }
+      }
+    },
+    "questions": {
+      "title": "More period questions",
+      "card": "Baths, food, colour, swimming and more",
+      "answer": "Short answers to things many people wonder about, and are often told wrongly.",
+      "doctor": {
+        "title": "See a doctor",
+        "items": {
+          "pain": "Pain stops your normal day",
+          "often": "You change a pad every 1 to 2 hours",
+          "long": "Bleeding lasts longer than 7 days",
+          "between": "You bleed between periods"
+        }
+      },
+      "more": {
+        "bathe": {
+          "q": "Can I bathe and wash my hair?",
+          "a": "Yes, as you always do. It keeps you clean, and warm water can ease pain."
+        },
+        "food": {
+          "q": "Do I need to avoid curd, pickle or other foods?",
+          "a": "No. Food like curd, tamarind or pickle does not change your flow. Eat what suits you."
+        },
+        "colour": {
+          "q": "My blood is brown. Is that okay?",
+          "a": "Yes. It is often red on heavy days, and pink or brown on light days."
+        },
+        "amount": {
+          "q": "How much blood is usual?",
+          "a": "About 1 to 5 tablespoons over the whole period, even if it looks like more."
+        },
+        "pain": {
+          "q": "Is some pain normal?",
+          "a": "Mild cramps for up to 3 days are common. Pain that stops your normal day is worth a doctor’s visit."
+        },
+        "discharge": {
+          "q": "What is the white or clear fluid?",
+          "a": "Discharge. It is normal, and keeps the vagina healthy. See a doctor if the smell changes, or it itches or hurts."
+        },
+        "pregnant": {
+          "q": "Can someone get pregnant during a period?",
+          "a": "Yes, it is possible, even if it is less likely."
+        },
+        "dirty": {
+          "q": "Is period blood dirty?",
+          "a": "No. It is blood and tissue from the womb. There is nothing to be ashamed of."
+        }
+      }
+    },
+    "pain": {
+      "title": "I’m in pain right now",
+      "card": "Heat, movement, rest, and when to get care",
+      "answer": "Period cramps are common. Warmth, gentle movement and rest can help.",
+      "now": {
+        "title": "Do this now",
+        "items": {
+          "heat": "Put a hot water bottle or heat pad, wrapped in a cloth, on your tummy.",
+          "bath": "Have a warm bath or shower.",
+          "rub": "Gently massage your tummy and back.",
+          "move": "Try gentle movement, like a short walk or yoga.",
+          "rest": "Rest, and breathe slowly."
+        }
+      },
+      "sections": {
+        "relief": {
+          "title": "Pain relief, if you are 18 or over",
+          "body": "A painkiller such as paracetamol or ibuprofen may help. Follow the label. Ask a doctor or pharmacist first if any of these fit you.",
+          "items": {
+            "stomach": "You have had a stomach ulcer or stomach bleeding",
+            "illness": "You have asthma, kidney, liver or heart trouble, or have had a stroke",
+            "pregnant": "You are pregnant, trying to get pregnant, or breastfeeding",
+            "blood": "You have a blood clotting problem or take blood thinners",
+            "allergy": "You have allergies, drink a lot of alcohol, or take other medicines"
+          }
+        },
+        "under18": {
+          "title": "Under 18?",
+          "body": "Ask a parent, doctor or pharmacist before you take any medicine."
+        }
+      },
+      "care": {
+        "title": "Get care now",
+        "items": {
+          "sudden": "Sudden or very bad pain",
+          "notHelped": "Severe or unusual pain that painkillers have not helped",
+          "faint": "Feeling faint or very dizzy",
+          "fever": "A high temperature with the pain",
+          "pregnant": "You are pregnant or could be"
+        }
+      },
+      "doctor": {
+        "title": "See a doctor",
+        "items": {
+          "daily": "Pain stops your usual day",
+          "changed": "Your periods get more painful, heavier or irregular",
+          "other": "It hurts during sex, or when you pee or poo",
+          "between": "You bleed between periods"
+        }
+      },
+      "more": {
+        "why": {
+          "q": "Why does it hurt?",
+          "a": "Your womb tightens to shed its lining, and that can cramp."
+        },
+        "howLong": {
+          "q": "How long does it last?",
+          "a": "Usually up to 3 days, around the start of your period."
+        }
+      }
+    },
+    "noPad": {
+      "title": "I got my period and have no pad",
+      "card": "What to use for now, and where to find one",
+      "answer": "This happens to many people. You can manage for now with what is around you.",
+      "now": {
+        "title": "Do this now",
+        "items": {
+          "use": "Fold a clean cloth or some toilet paper and put it in your underwear.",
+          "outside": "Keep it outside your body. Do not push it inside.",
+          "ask": "Ask a friend or teacher, someone at your office, or a pharmacy. A washroom may have pads too.",
+          "change": "Change it often, and as soon as it feels wet."
+        }
+      },
+      "sections": {
+        "buy": {
+          "title": "Low-cost pads",
+          "body": "Jan Aushadhi Kendras are shops that sell pads for about ₹{periodsPadPrice} each."
+        }
+      },
+      "more": {
+        "words": {
+          "q": "What can I say when I ask?",
+          "a": "Try: “My period started and I do not have a pad. Can you help?”"
+        },
+        "stain": {
+          "q": "What if my clothes are stained?",
+          "a": "Tie a jacket or sweater around your waist until you can change."
+        },
+        "reuse": {
+          "q": "Can I use the cloth again?",
+          "a": "Wash it with soap and water and dry it fully in the sun first."
+        }
+      }
+    }
+  }
+}

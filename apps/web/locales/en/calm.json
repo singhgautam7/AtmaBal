@@ -1,0 +1,242 @@
+{
+  "_meta": {
+    "kind": "safety",
+    "complete": true,
+    "reviewed": false
+  },
+  "hub": {
+    "title": "Calm",
+    "talkAria": "Talk to someone",
+    "talk": "Tele-MANAS {tel_mental}",
+    "talkNote": "Talk, free, 24 hours",
+    "talkNoteDesktop": "Talk to someone, free, 24 hours",
+    "talkName": "Tele-MANAS",
+    "panic": "Panic right now",
+    "guidesTitle": "Short guides",
+    "description": "A breathing guide, help for panic and short guides. Free, and nothing you choose is stored."
+  },
+  "setup": {
+    "aria": "Set up your breathing",
+    "title": "Breathe with a guide",
+    "exerciseTitle": "Exercise",
+    "lengthTitle": "How long",
+    "minutes": "{minutes} min",
+    "pictureTitle": "Picture",
+    "soundTitle": "Sound",
+    "soundNote": "Sound plays aloud. Use earphones if you need quiet.",
+    "volume": "Volume",
+    "vibrationOff": "Vibration off",
+    "vibrationOn": "Vibration on",
+    "start": "Start",
+    "startLabel": "{exercise}, {minutes} min",
+    "stopDizzy": "Stop if you feel dizzy.",
+    "skipHolds": "Skip the holds",
+    "addHolds": "Add the holds",
+    "evidenceSigh": "A small trial of healthy adults found better mood with {calmStudyMinutes} minutes a day of long sighs. It did not test them as a treatment."
+  },
+  "exercises": {
+    "sigh": {
+      "name": "Long sigh",
+      "desc": "Two breaths in, one long breath out",
+      "steps": {
+        "in": "Breathe in",
+        "more": "A little more",
+        "out": "Long breath out"
+      }
+    },
+    "slow": {
+      "name": "Slow breathing",
+      "desc": "In for 4, out for 6",
+      "steps": {
+        "in": "Breathe in",
+        "out": "Breathe out"
+      }
+    },
+    "box": {
+      "name": "Box",
+      "desc": "In, hold, out, hold. 4 each",
+      "steps": {
+        "in": "Breathe in",
+        "holdIn": "Hold",
+        "out": "Breathe out",
+        "holdOut": "Hold"
+      }
+    },
+    "senses": {
+      "name": "5-4-3-2-1 senses",
+      "desc": "Notice what is around you",
+      "steps": {
+        "see": "5 things you can see",
+        "touch": "4 things you can touch",
+        "hear": "3 things you can hear",
+        "smell": "2 things you can smell",
+        "taste": "1 thing you can taste"
+      }
+    }
+  },
+  "player": {
+    "aria": "Breathing",
+    "timeLeft": "{time} left",
+    "count": "{count} of {total}",
+    "takeTime": "Take your time",
+    "stop": "Stop",
+    "goOn": "Go on",
+    "pause": "Pause",
+    "soundOn": "Sound on",
+    "soundOff": "Sound off",
+    "volume": "Volume",
+    "vibrationOn": "Vibration on",
+    "vibrationOff": "Vibration off",
+    "doneTitle": "Well done",
+    "doneText": "Go again, or stop here. Both are fine.",
+    "again": "Go again",
+    "back": "Back to Calm",
+    "announce": {
+      "start": "{exercise} started",
+      "phase": "{phase}",
+      "paused": "Paused",
+      "resumed": "Going on",
+      "finished": "Finished. Well done.",
+      "stopped": "Stopped"
+    }
+  },
+  "panic": {
+    "lines": {
+      "rush": "There’s no rush.",
+      "next": "Just follow the next breath.",
+      "decide": "You don’t have to decide anything right now.",
+      "stay": "Stay here as long as you need."
+    }
+  },
+  "sounds": {
+    "off": "Off",
+    "rain": "Rain",
+    "sea": "Sea",
+    "night": "Night",
+    "tanpura": "Tanpura",
+    "music": "Soft music"
+  },
+  "pictures": {
+    "flower": "Flower",
+    "air": "Air",
+    "water": "Water"
+  },
+  "guides": {
+    "sleep": {
+      "title": "Can’t sleep",
+      "card": "Small steps for tonight",
+      "answer": "A few bad nights happen. Small habits can help. You do not have to force sleep.",
+      "now": {
+        "title": "Tonight",
+        "items": {
+          "sleepy": "Go to bed when you feel sleepy.",
+          "phone": "Put your phone and other screens away before bed.",
+          "room": "Make the room as dark and quiet as you can.",
+          "breathe": "Try slow breathing with a longer breath out."
+        }
+      },
+      "sections": {
+        "days": {
+          "title": "Over the next days",
+          "items": {
+            "wake": "Get up at the same time every day, even after a bad night.",
+            "relax": "Give yourself at least 1 hour to wind down before bed.",
+            "drinks": "Avoid tea, coffee, alcohol and smoking for at least 6 hours before bed.",
+            "meal": "Avoid a big meal late at night.",
+            "nap": "Try not to nap in the day."
+          }
+        }
+      },
+      "doctor": {
+        "title": "See a doctor if",
+        "items": {
+          "nohelp": "Changing your habits has not helped.",
+          "months": "You have had trouble sleeping for months.",
+          "cope": "It makes daily life hard to cope with.",
+          "talk": "To talk to someone now, call Tele-MANAS on {tel_mental}."
+        }
+      }
+    },
+    "after-fright": {
+      "title": "After something frightening",
+      "card": "What can happen, and what helps",
+      "answer": "Feeling shaken is a common response. Many people slowly feel better with time and support.",
+      "now": {
+        "title": "Right now",
+        "items": {
+          "safe": "If you are still in danger, call {tel_emergency}.",
+          "breathe": "Breathe slowly, with a longer breath out.",
+          "person": "Be with someone you trust, if you can.",
+          "choice": "You can talk about it, or not. Both are fine."
+        }
+      },
+      "sections": {
+        "common": {
+          "title": "What can happen",
+          "items": {
+            "sleep": "Trouble sleeping or bad dreams",
+            "memories": "Memories that keep coming back",
+            "avoid": "Avoiding people or places that remind you",
+            "mood": "Feeling low, angry or on edge",
+            "body": "Headaches or stomach pain"
+          }
+        },
+        "helps": {
+          "title": "What can help",
+          "items": {
+            "support": "Stay in touch with people who support you.",
+            "routine": "Keep simple routines: meals, sleep, a short walk.",
+            "options": "If someone did this to you, you can read your options when you are ready. Not deciding yet is fine."
+          }
+        }
+      },
+      "doctor": {
+        "title": "Get help if",
+        "items": {
+          "lasting": "These feelings go on and do not ease.",
+          "daily": "They get in the way of home, study or work.",
+          "talk": "You want to talk. Call Tele-MANAS on {tel_mental}, at any time.",
+          "harm": "You think about hurting yourself. Call {tel_mental} or {tel_emergency} now. You are not alone."
+        }
+      }
+    },
+    "overwhelmed": {
+      "title": "Overwhelmed at home or work",
+      "card": "One small step at a time",
+      "answer": "Stress is a natural response to a hard situation. You do not have to fix everything at once.",
+      "now": {
+        "title": "Right now",
+        "items": {
+          "breathe": "Take a few slow breaths.",
+          "one": "Pick one small thing to do next.",
+          "say": "Tell someone you trust how you feel."
+        }
+      },
+      "sections": {
+        "days": {
+          "title": "Over the next days",
+          "items": {
+            "routine": "Keep a daily routine, with time for meals and rest.",
+            "small": "Set small goals you can reach.",
+            "move": "Move a little each day, such as a walk.",
+            "news": "Limit time on news if it adds to the strain.",
+            "substance": "Try not to use alcohol, tobacco or drugs to cope."
+          }
+        },
+        "home": {
+          "title": "If someone at home hurts or frightens you",
+          "body": "That is not your fault. You can read your options at your own pace, or call the women helpline on {tel_women}."
+        }
+      },
+      "doctor": {
+        "title": "Get help if",
+        "items": {
+          "cope": "You are finding it hard to cope.",
+          "nohelp": "Things you try are not helping.",
+          "talk": "Call Tele-MANAS on {tel_mental} to talk, free, at any time.",
+          "urgent": "If you or someone else is in danger now, call {tel_emergency}."
+        }
+      }
+    }
+  }
+}

@@ -4,6 +4,37 @@
 > alive and trustworthy. Modern design is necessary but it is the *copyable*
 > part — do not let polish paper over the interpretation rules below.
 
+## v2 comes first
+
+The v2 handoff in `specs/design/atma-bal-v2-handoff/` (`HANDOFF.md`, `COPY.md`,
+screenshots, motion files) is the source of truth for look, words and motion.
+Where the older sections below differ, the handoff wins. In short:
+
+- Tokens: `apps/web/src/styles/tokens.css`, light and dark. No raw colours in components.
+- Home leads with "What do you need right now?". The crime page is "View crime stats", not the lead, and opens on "Before you look".
+- One header everywhere. Phones: menu, search, theme and language icons. Desktop: one floating pill with the four pages, a separator, then Search and Theme as icons, and the language. Light is the default theme, whatever the device uses. Get help now always (except on "I feel unsafe").
+- "Take a moment" (grounding) is now **Calm**, with a full-screen breathing player.
+- Offences are grouped as "By husband or family" and "All other types", never "public" and "domestic".
+- Health, Calm, Near me and numbers pages have real titles. Sensitive pages keep a neutral title.
+
+### Motion
+
+Short, once, never looping, `transform` and `opacity` only. Same feel as Kuber web.
+
+| What | Motion |
+|---|---|
+| Any link is tapped | At once: a line along the top, the tab lit. After 90 ms the page's outline covers the old page until the new one is ready (`layout/nav-loading.tsx`) |
+| City list and calendar (`ui/pop-sheet.tsx`) | Phones: slides up from the bottom, 260 ms, `cubic-bezier(.22,1,.36,1)`. Wide screens: a panel fades in under its button |
+| Page opens, next step in a form, toast, and content that changes after a choice (city, year, filter, phase, size, results, language list, breathing screen) | `.rise`: fade in and up 8 px, 260 ms, `cubic-bezier(0.2, 0, 0, 1)`; a group is staggered by 60 ms with `--i` |
+| Section scrolled to | the same, from 16 px, once (`reveal-on-scroll.tsx`). Never hidden before it moves |
+| Fold opens | height, 260 ms, where the browser supports it |
+| Choice, chip or tile picked | colour only, 150 ms |
+| Theme switch | one 240 ms cross-fade of the page |
+| Press, map sheet, cycle ring, breathing | as in `HANDOFF.md` section 8 |
+
+No motion on the menu, the emergency card or "I feel unsafe" (class `still`). With
+reduced motion nothing moves.
+
 ## Design references
 
 Before building UI, check **``design-assets/``** (placeholder — the owner will
@@ -117,7 +148,7 @@ ended in acquittal; tens of thousands pending trial.)
 - **Mobile-first, designed at 360px.** Desktop is the enhancement, not the base.
 - **Charts must work at 360px** — legible labels, no horizontal scroll, no
   reliance on hover (touch has no hover).
-- Safety-critical actions (call, quick-exit, directions) reachable one-handed.
+- Safety-critical actions (call, directions) reachable one-handed.
 
 ## Accessibility (not optional — users may be one-handed, at night, stressed)
 - Colour-blind-safe palettes; **never encode meaning by colour alone** (pair with
@@ -134,42 +165,11 @@ ended in acquittal; tens of thousands pending trial.)
   thana, and helplines. Client-side location (never leaves device), MapLibre +
   free tiles, "Directions" deep-links to Google Maps on tap. Filter by type
   (police station / mahila thana / helpline).
-## Quick exit vs the grounding page (two DIFFERENT things — do not merge)
-
-These solve two different needs. Merging them breaks the safety feature.
-
-### Quick exit = a true panic button (safety-critical)
-- Appears **only on sensitive pages** (options form, legal guides, get-help, and
-  v2 reporting) — NOT on the hero or general crime-data views.
-- On tap (and on **Esc** key): **instantly** replaces the current tab with a
-  genuinely **neutral, unrelated site** (e.g. Google or a weather page). No
-  interstitial, no animation, no message, nothing that references this site or
-  women's safety. Speed and camouflage are the whole point — the danger is
-  someone seeing the screen *right now*, and closing the browser outright looks
-  more suspicious than switching to weather.
-- First appearance gets a tiny "leave this site quickly" label so it isn't a
-  mystery button.
-- Pair with a short, honest **"browsing safely"** note on sensitive pages: quick
-  exit does NOT erase history; on a monitored device, clearing history / using
-  private browsing matters. (Every DV resource stresses this.)
-
-### Grounding page = "Take a moment" (a real page, reachable by choice)
-- A calm, reassuring page — gentle breathing animation, "you're going to be
-  okay" — with clear actions: go to home, call the Mahila helpline, call a
-  mental-health line.
-- Linked **gently** from the help and options pages for someone who *chooses* to
-  slow down. This is NOT what the quick-exit button triggers.
-- This is where the warmth-and-reassurance instinct belongs; putting it on the
-  escape hatch would keep a women's-safety screen visible at the exact moment it
-  needed to vanish.
-- **Helpline cards:** big tap-to-call, visible `last_verified` date.
-- **Station finder:** client-side nearest result; "Directions" deep-links to
-  Google Maps on tap only.
-- **Options form:** stepwise, calm, one decision at a time; "not deciding yet"
-  visually equal to other outcomes; print/save on the result.
-- **Trust footer:** who's behind it, contact, corrections link, (optional) repo
-  link, and the "we store nothing / no server, no analytics" statement — which is
-  architecturally true here, not just a claim.
+## No Quick exit
+The owner removed Quick exit and its Escape key on 26 December 2026. Escape only closes
+what is open: a list, a sheet, the menu, the fake call or the breathing screen. A short,
+honest note about browser history stays in the menu and the footer. The handoff still
+draws the button; ignore it there.
 
 ## Performance
 - Perf budget for a **low-end Android on 3G.** Ship minimal JS; static pages;
