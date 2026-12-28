@@ -15,6 +15,11 @@
           "call": "Call {tel_emergency}.",
           "people": "Move toward people, an open shop or a staffed counter.",
           "rail": "On a train or at a station, you can also call {travelRailHelpline} for security help."
+        },
+        "labels": {
+          "call": "Call {tel_emergency}",
+          "people": "Move toward people",
+          "rail": "On a train? Call {travelRailHelpline}"
         }
       },
       "sections": {
@@ -25,6 +30,12 @@
             "battery": "Charge your phone. Carry a power bank if you have one.",
             "paper": "Write key numbers and the address on paper, in case your phone dies.",
             "offline": "Save the map for offline use if your map app allows it."
+          },
+          "labels": {
+            "tell": "Tell someone your plan",
+            "battery": "Charge your phone",
+            "paper": "Write numbers on paper",
+            "offline": "Save the map offline"
           }
         },
         "ride": {

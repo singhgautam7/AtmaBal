@@ -135,6 +135,11 @@
         "talk": "Talk before it starts. Some girls begin at 8, so earlier is better.",
         "pads": "Keep pads where she can take one without asking.",
         "say": "Try saying: “This is normal. You can ask me anything, any time.”"
+      },
+      "labels": {
+        "talk": "Talk before it starts",
+        "pads": "Keep pads in reach",
+        "say": "Say it kindly"
       }
     }
   },
@@ -343,6 +348,11 @@
           "pad": "Put a pad in your underwear. The sticky side goes down.",
           "tell": "Tell someone you trust. At school, ask a teacher or the nurse for a pad.",
           "date": "Write down the date. That is day 1."
+        },
+        "labels": {
+          "pad": "Stick the pad in place",
+          "tell": "Tell someone you trust",
+          "date": "Note the date"
         }
       },
       "doctor": {
@@ -492,6 +502,12 @@
           "change": "Change your pad every few hours.",
           "wipe": "Wipe from front to back, every time.",
           "wash": "Wash the outside gently with water."
+        },
+        "labels": {
+          "hands": "Wash your hands",
+          "change": "Change your pad",
+          "wipe": "Front to back",
+          "wash": "Water, outside only"
         }
       },
       "care": {
@@ -582,6 +598,11 @@
           "write": "Write down the first day of each period.",
           "gaps": "After 2 or 3 months, look at the gaps.",
           "show": "If they are irregular, take the diary to a doctor."
+        },
+        "labels": {
+          "write": "Note each first day",
+          "gaps": "Look at the gaps",
+          "show": "Irregular? Show a doctor"
         }
       },
       "doctor": {
@@ -622,6 +643,11 @@
           "sleep": "Sleep and eat regularly. Small meals can help.",
           "move": "Move a little, even a short walk.",
           "note": "Note how you feel each day, for two cycles."
+        },
+        "labels": {
+          "sleep": "Sleep and eat regularly",
+          "move": "Move a little",
+          "note": "Note how you feel"
         }
       },
       "doctor": {
@@ -657,6 +683,11 @@
           "start": "Start gently: a walk, stretching, yoga or cycling.",
           "change": "Change your pad before you start, and after.",
           "water": "Drink water. Slow down or stop if you feel unwell."
+        },
+        "labels": {
+          "start": "Start gently",
+          "change": "Change before and after",
+          "water": "Drink water"
         }
       },
       "doctor": {
@@ -746,6 +777,13 @@
           "rub": "Gently massage your tummy and back.",
           "move": "Try gentle movement, like a short walk or yoga.",
           "rest": "Rest, and breathe slowly."
+        },
+        "labels": {
+          "heat": "Warmth on your tummy",
+          "bath": "Warm bath or shower",
+          "rub": "Gentle massage",
+          "move": "Move a little",
+          "rest": "Rest and breathe slowly"
         }
       },
       "sections": {
@@ -806,6 +844,12 @@
           "outside": "Keep it outside your body. Do not push it inside.",
           "ask": "Ask a friend or teacher, someone at your office, or a pharmacy. A washroom may have pads too.",
           "change": "Change it often, and as soon as it feels wet."
+        },
+        "labels": {
+          "use": "Fold clean cloth or tissue",
+          "outside": "Keep it outside your body",
+          "ask": "Ask someone nearby",
+          "change": "Change it often"
         }
       },
       "sections": {

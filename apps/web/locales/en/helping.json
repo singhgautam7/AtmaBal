@@ -14,6 +14,10 @@
         "items": {
           "call": "Call {tel_emergency}.",
           "self": "Do not step between them. Get help instead."
+        },
+        "labels": {
+          "call": "Call {tel_emergency}",
+          "self": "Do not step between them"
         }
       },
       "sections": {
@@ -23,7 +27,7 @@
             "private": "Find a private moment, away from the person who worries you.",
             "patient": "Let her talk at her own pace. Silence is fine.",
             "believe": "Believe her. Ask what she needs, not why.",
-            "words": "You can say: “It is not your fault.” “You are not alone.”",
+            "words": "You can say, “It is not your fault,” or “You are not alone.”",
             "secret": "Keep what she tells you to yourself. Say so if you may have to report it."
           }
         },

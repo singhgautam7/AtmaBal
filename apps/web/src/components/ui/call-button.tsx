@@ -6,7 +6,7 @@ import { IconCopy, IconPhone } from '@/components/icons';
 import { cn } from '@/lib/cn';
 import { CopyButton } from './copy-button';
 
-export type CallVariant = 'emergency' | 'hero' | 'row' | 'compact';
+export type CallVariant = 'emergency' | 'hero' | 'row' | 'compact' | 'step';
 
 /** "Call not connecting?" Native <details>, so it opens without JavaScript. */
 export function CallTrouble({ id, className }: { id: HelplineId; className?: string }) {
@@ -39,11 +39,13 @@ export function CallTrouble({ id, className }: { id: HelplineId; className?: str
  *
  * emergency: its own dark card. hero: inside an emergency surface you provide.
  * row: white list row with a name. compact: two pills, takes the text colour.
+ * step: both buttons on one line in a picture step, for touch and mouse.
  */
 export function CallButton({
   id,
   variant = 'compact',
   label,
+  spokenName = label,
   trouble,
   className,
 }: {
@@ -51,6 +53,8 @@ export function CallButton({
   variant?: CallVariant;
   /** Who she is calling, for example the helpline's name. */
   label?: string;
+  /** The same, only for screen readers, where the page already shows it nearby. */
+  spokenName?: string;
   trouble?: boolean;
   className?: string;
 }) {
@@ -58,7 +62,7 @@ export function CallButton({
   const { number, dial } = HELPLINES[id];
   const action = t('call.action', { number });
   // Screen readers read the digits one by one.
-  const spoken = [t('call.action', { number: dial.split('').join(' ') }), label].filter(Boolean).join(', ');
+  const spoken = [t('call.action', { number: dial.split('').join(' ') }), spokenName].filter(Boolean).join(', ');
   const link = { href: `tel:${dial}`, 'aria-label': spoken };
   const copyAria = t('call.copyAria', { number: dial.split('').join(' ') });
   const showTrouble = trouble ?? (variant === 'emergency' || variant === 'row');
@@ -165,24 +169,35 @@ export function CallButton({
     );
   }
 
+  // Beside a picture there is less room, and both buttons should share a line.
+  const narrow = variant === 'step';
   return (
     <div className={cn('flex flex-wrap items-center gap-2', className)}>
       <a
         {...link}
-        className="touch-only press min-h-[52px] flex-auto grow-[99] items-center justify-center gap-2 py-1.5 rounded-pill border-[1.5px] border-current px-4 text-[17px] font-bold text-current"
+        className={cn(
+          'press min-h-[52px] flex-auto grow-[99] items-center justify-center rounded-pill border-[1.5px] border-current py-1.5 font-bold text-current',
+          narrow ? 'flex gap-1.5 px-2.5 text-[16px] lg:px-5' : 'touch-only gap-2 px-4 text-[17px]',
+        )}
       >
         <IconPhone size={20} strokeWidth={2} />
         {action}
       </a>
-      <a {...link} className="mouse-only min-h-12 flex-1 flex-col justify-center text-current">
-        <span className="text-[26px] font-bold leading-tight">{number}</span>
-        <span className="text-[15px]">{label ?? t('call.anyPhone')}</span>
-      </a>
+      {!narrow && (
+        <a {...link} className="mouse-only min-h-12 flex-1 flex-col justify-center text-current">
+          <span className="text-[26px] font-bold leading-tight">{number}</span>
+          <span className="text-[15px]">{label ?? t('call.anyPhone')}</span>
+        </a>
+      )}
       <CopyButton
         value={dial}
         ariaLabel={copyAria}
-        className="min-h-[52px] rounded-pill border-[1.5px] border-current/60 px-4 [@media(pointer:coarse)]:grow text-[16px] font-semibold"
+        className={cn(
+          'min-h-[52px] rounded-pill border-[1.5px] border-current/60 text-[16px] font-semibold [@media(pointer:coarse)]:grow',
+          narrow ? 'px-3' : 'px-4',
+        )}
       />
+      {narrow && <span className="mouse-only w-0 min-w-full text-[15px] text-ink-soft">{t('call.anyPhone')}</span>}
       {showTrouble && <CallTrouble id={id} className="basis-full" />}
     </div>
   );

@@ -133,6 +133,12 @@
           "phone": "Put your phone and other screens away before bed.",
           "room": "Make the room as dark and quiet as you can.",
           "breathe": "Try slow breathing with a longer breath out."
+        },
+        "labels": {
+          "sleepy": "Bed when you feel sleepy",
+          "phone": "Put screens away",
+          "room": "Dark and quiet room",
+          "breathe": "Breathe out slowly"
         }
       },
       "sections": {
@@ -168,6 +174,12 @@
           "breathe": "Breathe slowly, with a longer breath out.",
           "person": "Be with someone you trust, if you can.",
           "choice": "You can talk about it, or not. Both are fine."
+        },
+        "labels": {
+          "safe": "Still in danger? Call {tel_emergency}",
+          "breathe": "Breathe slowly",
+          "person": "Be with someone you trust",
+          "choice": "Talk about it, or not"
         }
       },
       "sections": {
@@ -210,6 +222,11 @@
           "breathe": "Take a few slow breaths.",
           "one": "Pick one small thing to do next.",
           "say": "Tell someone you trust how you feel."
+        },
+        "labels": {
+          "breathe": "Take a few slow breaths",
+          "one": "One small thing next",
+          "say": "Tell someone you trust"
         }
       },
       "sections": {

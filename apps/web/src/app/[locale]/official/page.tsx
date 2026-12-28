@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
+import { ArtTile } from '@/components/art/art';
 import { PlatformLinks } from '@/components/official/platform-links';
 import { PageShell } from '@/components/layout/page-shell';
-import { LinkList } from '@/components/ui/link-list';
-import { OFFICIAL_IDS } from '@/data/official';
+import { PictureChoice } from '@/components/ui/picture-choice';
+import { OFFICIAL_IDS, OFFICIAL_SITES } from '@/data/official';
 import { pageI18n, pageMetadata } from '@/i18n/server';
 
 const NAMESPACES = ['official'];
@@ -20,20 +21,33 @@ export default async function OfficialPage({ params }: Props) {
   const i18n = pageI18n(locale, NAMESPACES);
   const t = i18n.t('official');
   const c = i18n.t('common');
+  const card = 'rounded-lg border border-line-strong bg-surface px-4';
 
   return (
     <PageShell i18n={i18n} page="official">
-      <div className="mx-auto flex w-full max-w-[700px] flex-col gap-5">
+      <div className="flex flex-col gap-4">
         <h1 className="title-page">{t('hub.title')}</h1>
         <p className="text-[19px]">{t('hub.intro')}</p>
-        <LinkList
-          items={OFFICIAL_IDS.map((id) => ({
-            href: `/${i18n.locale}/official/${id}/`,
-            title: c(`guide.official.${id}`),
-            text: t(`sites.${id}.card`),
-          }))}
-        />
-        <PlatformLinks i18n={i18n} />
+        <ul role="list" className="grid gap-3 lg:grid-cols-2">
+          {OFFICIAL_IDS.map((id) => (
+            <li key={id}>
+              <PictureChoice
+                row
+                href={`/${i18n.locale}/official/${id}/`}
+                picture={<ArtTile name={OFFICIAL_SITES[id].art} size="choice" />}
+                title={c(`guide.official.${id}`)}
+                text={t(`sites.${id}.card`)}
+              />
+            </li>
+          ))}
+        </ul>
+        {/* Closed on a phone, open on a computer. Two copies, so it needs no JavaScript. */}
+        <div className={`${card} lg:hidden`}>
+          <PlatformLinks i18n={i18n} />
+        </div>
+        <div className={`${card} max-lg:hidden`}>
+          <PlatformLinks i18n={i18n} open />
+        </div>
       </div>
     </PageShell>
   );

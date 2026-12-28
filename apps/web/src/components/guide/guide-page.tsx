@@ -1,24 +1,28 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { IconChevronLeft, IconQuestion } from '@/components/icons';
+import { Art, ArtTile } from '@/components/art/art';
+import { Icon } from '@/components/icon';
+import { IconChevronLeft } from '@/components/icons';
 import { PageShell } from '@/components/layout/page-shell';
-import { ButtonLink, type ButtonVariant } from '@/components/ui/button';
-import { CallButton } from '@/components/ui/call-button';
 import { Card } from '@/components/ui/card';
 import { ExternalLink } from '@/components/ui/external-link';
 import { Fold } from '@/components/ui/fold';
 import { LinkList, pageLink } from '@/components/ui/link-list';
+import { NoteCard } from '@/components/ui/note-card';
+import { PictureChoice } from '@/components/ui/picture-choice';
+import { PictureSteps, readSteps } from '@/components/ui/picture-steps';
+import { CallButton } from '@/components/ui/call-button';
 import { ShareRow } from '@/components/ui/share-row';
 import { SOURCES } from '@/data/facts';
+import { HELPLINES } from '@/data/helplines';
 import { namespacesFor } from '@/data/guides';
-import type { Action, Guide, GuideBlock } from '@/data/guides/types';
+import type { Action, Block, FoldPath, Guide } from '@/data/guides/types';
 import { formatDate } from '@/i18n/dates';
 import type { PageI18n } from '@/i18n/server';
-import { cn } from '@/lib/cn';
+import { actionLink, Actions } from './actions';
 import { EXTRAS } from './extras';
+import { RefusedPath, SayCard } from './fir-refused';
 import { List } from './list';
-
-const ORDER: GuideBlock[] = ['now', 'sections', 'care', 'doctor', 'extra', 'more'];
 
 const parentOf = (slug: string) => (slug.includes('/') ? slug.split('/')[0]! : 'guides');
 
@@ -37,9 +41,8 @@ export function guideNamespaces(guide: Guide): string[] {
 }
 
 /**
- * A guide from its data and text. Phone order: answer, do this now, care,
- * doctor, questions, share, sources, next. On a computer, care, doctor, share
- * and next move to a side column.
+ * A guide from its data and text, in the order of `guide.order`. On a computer,
+ * care, doctor, share and next move to a side column.
  */
 export function GuidePage({ i18n, guide }: { i18n: PageI18n; guide: Guide }) {
   const c = i18n.t('common');
@@ -55,110 +58,239 @@ export function GuidePage({ i18n, guide }: { i18n: PageI18n; guide: Guide }) {
   const reviewer = guide.reviewer === 'doctor' ? 'Doctor' : 'Lawyer';
   const parent = pageLink(i18n, parentOf(guide.slug));
   const next = guide.next.map((route) => pageLink(i18n, route));
+  const playAgain = c.has('guide.playAgain') ? c('guide.playAgain') : i18n.borrow('calm', 'player.again');
 
-  const actions = (at: string, inCare = false): ReactNode => {
-    const list = guide.actions?.[at];
-    if (!list?.length) return null;
-    const variant: ButtonVariant = inCare ? 'onEmergency' : 'outline';
-    const button = (a: Exclude<Action, { kind: 'call' }>) => {
-      if (a.kind === 'near') {
-        return {
-          href: `/${i18n.locale}/map/?type=${a.type}`,
-          label: a.type === 'hospital' ? c('guide.hospital') : c(`guide.near.${a.type}`),
-        };
-      }
-      if (a.kind === 'official') {
-        return { href: `/${i18n.locale}/official/${a.id}/`, label: c(`guide.official.${a.id}`) };
-      }
-      const link = pageLink(i18n, a.to);
-      return { href: link.href, label: link.title };
-    };
+  const actions = (at: string, inCare = false) => <Actions i18n={i18n} list={guide.actions?.[at]} inCare={inCare} />;
+
+  /** Does any item of this list have a picture? */
+  const pictured = (at: string) => t.keys(`${base}.${at}.items`).some((k) => guide.art?.[`${at}.${k}`]);
+
+  const steps = (at: string, only?: string[]) =>
+    readSteps(t, { items: `${base}.${at}.items`, art: guide.art, hideText: guide.hideText, only });
+
+  /**
+   * A picture list with its buttons. A call goes into the step that says its
+   * number, so the number is not on the page twice; the rest stay underneath.
+   */
+  const stepsWithActions = (at: string, act: string, props: { only?: string[]; numbered?: boolean; play?: boolean }) => {
+    const { only, ...rest } = props;
+    const list = guide.actions?.[act] ?? [];
+    const said = (key: string, number: string) =>
+      new RegExp(`(?<!\\d)${number}(?!\\d)`).test(t(`${base}.${at}.items.${key}`));
+    const rows = steps(at, only);
+    const home = new Map<Action, string>(
+      list.flatMap((a) => {
+        const row = a.kind === 'call' && rows.find((r) => said(r.key, HELPLINES[a.id].number));
+        return row ? [[a, row.key] as const] : [];
+      }),
+    );
     return (
-      <div className="flex flex-col gap-2" data-noprint>
-        {list.map((a, i) => {
-          if (a.kind === 'call') {
-            return a.id === 'mental' ? (
-              <div key={i} className="text-ink">
-                <CallButton id={a.id} variant="row" label={c('guide.talk')} />
-              </div>
-            ) : (
-              <CallButton key={i} id={a.id} />
-            );
-          }
-          const { href, label } = button(a);
-          return (
-            <ButtonLink key={i} href={href} variant={variant} className="min-h-[52px]">
-              {label}
-            </ButtonLink>
-          );
-        })}
-      </div>
+      <>
+        <PictureSteps
+          {...rest}
+          playAgain={playAgain}
+          rows={rows.map((row) => {
+            const calls = list.filter((a) => home.get(a) === row.key);
+            return calls.length
+              ? { ...row, action: calls.map((a) => a.kind === 'call' && <CallButton key={a.id} id={a.id} variant="step" />) }
+              : row;
+          })}
+        />
+        <Actions i18n={i18n} list={list.filter((a) => !home.has(a))} />
+      </>
     );
   };
 
-  const box = (block: 'now' | 'care' | 'doctor') => {
+  const now = () => {
+    if (!t.has(`${base}.now`)) return null;
+    const own = t.has(`${base}.now.title`) ? t(`${base}.now.title`) : c('guide.now');
+    // "Do this now" over numbered steps says nothing new, and the path shows the station's name itself.
+    const quiet = own === c('guide.now') || guide.order.includes('path');
+    const only = guide.order.includes('say') ? t.keys(`${base}.now.items`).filter((k) => k !== 'say') : undefined;
+    return (
+      <section key="now" className="flex flex-col gap-2">
+        <h2 className={quiet ? 'sr-only' : 'title-section'}>{own}</h2>
+        {stepsWithActions('now', 'now', { only, numbered: !guide.unnumbered, play: guide.play })}
+      </section>
+    );
+  };
+
+  /** The items of `now` as links to the pages of its buttons. */
+  const choices = () => (
+    <section key="choices" className="flex flex-col gap-3">
+      {t.has(`${base}.now.title`) && <h2 className="title-section">{t(`${base}.now.title`)}</h2>}
+      <ul role="list" className="flex flex-col gap-3">
+        {steps('now').map((row) => {
+          const to = guide.actions?.now?.find((a) => a.kind === 'page' && a.to.split('/').at(-1) === row.key);
+          if (!to || to.kind !== 'page') return null;
+          return (
+            <li key={row.key}>
+              <PictureChoice
+                row
+                href={actionLink(i18n, to).href}
+                picture={row.art && <ArtTile name={row.art} size="choice" />}
+                title={row.label ?? row.text!}
+                text={row.label ? row.text : undefined}
+              />
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+
+  const urgentBox = (block: 'care' | 'doctor') => {
     if (!t.has(`${base}.${block}`)) return null;
     const heading = t.has(`${base}.${block}.title`) ? t(`${base}.${block}.title`) : c(`guide.${block}`);
+    const care = block === 'care';
     return (
-      <Card
-        key={block}
-        as="section"
-        variant={block === 'now' ? 'warm' : block === 'care' ? 'emergency' : 'outlined'}
-        className="flex flex-col gap-3.5"
-      >
+      <Card key={block} as="section" variant={care ? 'emergency' : 'outlined'} className="flex flex-col gap-3.5">
         <h2 className="title-section">{heading}</h2>
-        <List t={t} path={`${base}.${block}.items`} numbered={block === 'now'} />
-        {block === 'doctor' && t.has(`${base}.doctor.talk`) && <p>{t(`${base}.doctor.talk`)}</p>}
-        {actions(block, block === 'care')}
+        <List
+          t={t}
+          path={`${base}.${block}.items`}
+          icons={guide.icons}
+          at={block}
+          iconClass="text-current"
+          size={26}
+        />
+        {!care && t.has(`${base}.doctor.talk`) && <p>{t(`${base}.doctor.talk`)}</p>}
+        {actions(block, care)}
       </Card>
     );
   };
 
-  const block = (name: GuideBlock): ReactNode => {
+  /** An open section: pictures, icons, a note, or a plain list. */
+  const section = (key: string) => {
+    const short = `sections.${key}`;
+    const at = `${base}.${short}`;
+    const heading = t(`${at}.title`);
+    const body = t.has(`${at}.body`) && <p>{t(`${at}.body`)}</p>;
+    const items = `${at}.items`;
+    const list = <List t={t} path={items} icons={guide.icons} at={short} />;
+
+    if (!t.has(items)) {
+      return (
+        <NoteCard key={short} title={heading} art={guide.art?.[short]} actions={actions(`section:${key}`)}>
+          {body}
+        </NoteCard>
+      );
+    }
+    const icons = t.keys(items).some((k) => guide.icons?.[`${short}.${k}`]);
+    return icons ? (
+      <Card key={short} as="section" variant="strong" className="flex flex-col gap-3">
+        <h2 className="title-section">{heading}</h2>
+        {body}
+        {list}
+        {actions(`section:${key}`)}
+      </Card>
+    ) : (
+      <section key={short} className="flex flex-col gap-2">
+        <h2 className="title-section">{heading}</h2>
+        {body}
+        {pictured(short) ? (
+          stepsWithActions(short, `section:${key}`, {})
+        ) : (
+          <>
+            {list}
+            {actions(`section:${key}`)}
+          </>
+        )}
+      </section>
+    );
+  };
+
+  const fold = (path: FoldPath) => {
+    const [kind, key] = path.split('.') as ['sections' | 'more', string];
+    const at = `${base}.${path}`;
+    const name = guide.icons?.[path];
+    const icon = name && <Icon name={name} size={24} />;
+    if (kind === 'more') {
+      return (
+        <Fold key={path} icon={icon} title={t(`${at}.q`)}>
+          <p>{t(`${at}.a`)}</p>
+        </Fold>
+      );
+    }
+    return (
+      <Fold key={path} icon={icon} title={t(`${at}.title`)}>
+        <div className="flex flex-col gap-3">
+          {t.has(`${at}.body`) && <p>{t(`${at}.body`)}</p>}
+          {t.has(`${at}.items`) && <List t={t} path={`${at}.items`} icons={guide.icons} at={path} />}
+          {actions(`section:${key}`)}
+        </div>
+      </Fold>
+    );
+  };
+
+  const folds = (
+    <div key="folds" className="rounded-lg border border-line-strong bg-surface px-4">
+      {guide.folds.map(fold)}
+      <Fold title={c('guide.sources')}>
+        <div className="flex flex-col gap-2 text-ink-soft">
+          <ul className="list-disc ps-5">
+            {sources.map((s) => (
+              <li key={s.url} className="py-3">
+                <ExternalLink href={s.url} className="py-[13px] text-ink-soft underline underline-offset-4">
+                  {s.title}
+                </ExternalLink>
+              </li>
+            ))}
+          </ul>
+          {checked && <p>{c('guide.sourcesDate', { date: formatDate(i18n.lang, checked) })}</p>}
+          <Link
+            href={`/${i18n.locale}/corrections/`}
+            prefetch={false}
+            data-noprint
+            className="flex min-h-12 items-center self-start font-bold"
+          >
+            {c('guide.report')}
+          </Link>
+        </div>
+      </Fold>
+    </div>
+  );
+
+  const block = (name: Block): ReactNode => {
     switch (name) {
       case 'now':
+        return now();
       case 'care':
       case 'doctor':
-        return box(name);
-      case 'sections':
-        return t.keys(`${base}.sections`).map((k) => {
-          const at = `${base}.sections.${k}`;
-          return (
-            <section key={k} className={cn('flex flex-col gap-3', guide.warmSections && 'card rounded-lg bg-accent-soft')}>
-              <h2 className="title-section">{t(`${at}.title`)}</h2>
-              {t.has(`${at}.body`) && <p className="text-[17px]">{t(`${at}.body`)}</p>}
-              {t.has(`${at}.items`) && <List t={t} path={`${at}.items`} />}
-              {actions(`section:${k}`)}
-            </section>
-          );
-        });
+        return urgentBox(name);
       case 'extra':
         return extra ? <extra.Component key="extra" i18n={i18n} guide={guide} /> : null;
-      case 'more': {
-        const keys = t.keys(`${base}.more`);
-        if (!keys.length) return null;
+      case 'topic':
+        return guide.topic ? (
+          <Art key="topic" cover name={guide.topic} className="h-[140px] w-full rounded-lg lg:h-[240px]" />
+        ) : null;
+      case 'say':
+        return <SayCard key="say" i18n={i18n} guide={guide} />;
+      case 'path':
+        return <RefusedPath key="path" i18n={i18n} guide={guide} />;
+      case 'choices':
+        return choices();
+      case 'end':
+        return <Actions key="end" i18n={i18n} list={guide.actions?.end} />;
+      case 'folds':
+        return folds;
+      default: {
+        const [kind, key] = name.split('.') as ['sections' | 'more', string];
+        if (kind === 'sections') return section(key);
         return (
-          <section key="more" className="flex flex-col gap-3">
-            <h2 className="title-section">{c('guide.more')}</h2>
-            <Card variant="strong" className="py-1">
-              {keys.map((k, i) => (
-                <Fold key={k} open={i === 0} title={t(`${base}.more.${k}.q`)}>
-                  <p>{t(`${base}.more.${k}.a`)}</p>
-                </Fold>
-              ))}
-            </Card>
-          </section>
+          <NoteCard key={name} title={t(`${base}.${name}.q`)}>
+            <p>{t(`${base}.${name}.a`)}</p>
+          </NoteCard>
         );
       }
     }
   };
 
   // care and doctor sit together (side column on a computer); the rest keeps its order.
-  const order = guide.order ?? ORDER;
-  const urgent = (b: GuideBlock) => b === 'care' || b === 'doctor';
-  const at = order.findIndex(urgent);
-  const before = at < 0 ? order : order.slice(0, at);
-  const after = at < 0 ? [] : order.slice(at).filter((b) => !urgent(b));
+  const urgent = (b: Block) => b === 'care' || b === 'doctor';
+  const at = guide.order.findIndex(urgent);
+  const before = at < 0 ? guide.order : guide.order.slice(0, at);
+  const after = at < 0 ? [] : guide.order.slice(at).filter((b) => !urgent(b));
 
   const share = (className: string) => (
     <ShareRow
@@ -172,7 +304,7 @@ export function GuidePage({ i18n, guide }: { i18n: PageI18n; guide: Guide }) {
     next.length > 0 && (
       <nav aria-label={c('guide.next')} className={`flex-col gap-2.5 ${className}`} data-noprint>
         <h2 className="title-section">{c('guide.next')}</h2>
-        <LinkList items={next} />
+        <LinkList items={next} titlesOnly />
       </nav>
     );
 
@@ -191,53 +323,19 @@ export function GuidePage({ i18n, guide }: { i18n: PageI18n; guide: Guide }) {
           </Link>
           <h1 className="title-guide">{title}</h1>
           <p className="text-[19px] lg:text-[21px]">{answer}</p>
-          <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2 text-ink-soft">
-            <span className="inline-flex items-center gap-[7px] rounded-[6px] border-[1.5px] border-dashed border-ink-faint py-[5px] ps-2 pe-[11px] text-[15px] font-semibold leading-snug">
-              <IconQuestion size={17} strokeWidth={1.8} className="flex-none" />
-              {c(`guide.review${reviewer}${level}`)}
-            </span>
-            <span>{c('guide.minutes', { minutes: guide.minutes })}</span>
-          </div>
+          <p className="text-[15px] text-ink-faint">{c(`guide.review${reviewer}${level}`)}</p>
           {before.map(block)}
         </div>
 
         <div className="flex flex-col gap-4 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:pt-[52px]">
-          {order.filter(urgent).map(block)}
+          {guide.order.filter(urgent).map(block)}
           {share('max-lg:hidden')}
           {readNext('hidden lg:flex')}
         </div>
 
         <div className="flex flex-col gap-4 lg:col-start-1">
           {after.map(block)}
-          {actions('end')}
           {share('lg:hidden')}
-          <section className="flex flex-col gap-2 border-t border-line-strong pt-4 text-ink-soft">
-            <h2 className="font-sans text-[17px] font-bold text-ink">{c('guide.sources')}</h2>
-            <ul className="list-disc ps-5">
-              {sources.map((s) => (
-                <li key={s.url}>
-                  <ExternalLink href={s.url} className="inline-block py-1 align-top text-ink-soft underline underline-offset-4">
-                    {s.title}
-                  </ExternalLink>
-                </li>
-              ))}
-            </ul>
-            {checked && (
-              <p>
-                {c('guide.sourcesDate', {
-                  date: formatDate(i18n.lang, checked),
-                })}
-              </p>
-            )}
-            <Link
-              href={`/${i18n.locale}/corrections/`}
-              prefetch={false}
-              data-noprint
-              className="flex min-h-12 items-center self-start font-bold"
-            >
-              {c('guide.report')}
-            </Link>
-          </section>
           {readNext('flex lg:hidden')}
         </div>
       </article>

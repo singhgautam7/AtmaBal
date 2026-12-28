@@ -4,6 +4,7 @@ import { useCallback, useState } from 'react';
 import { IconDownload, IconPrint } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { useT } from '@/i18n/client';
+import { saveFile } from '@/lib/save-file';
 import { toCsv } from '@/lib/csv';
 import { useUnsavedWarning } from './use-unsaved-warning';
 
@@ -36,12 +37,8 @@ export function IncidentLogTool() {
   const download = () => {
     const table = [COLS.map((c) => t(`log.cols.${c}`)), ...rows.map((r) => COLS.map((c) => r[c] ?? ''))];
     if (siteDate.trim()) table.push([t('log.siteDate'), siteDate]);
-    const url = URL.createObjectURL(new Blob([toCsv(table)], { type: 'text/csv;charset=utf-8' }));
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'table.csv'; // neutral file name on a shared phone
-    a.click();
-    URL.revokeObjectURL(url);
+    // Neutral file name on a shared phone.
+    saveFile(new Blob([toCsv(table)], { type: 'text/csv;charset=utf-8' }), 'table.csv');
     saved();
   };
 

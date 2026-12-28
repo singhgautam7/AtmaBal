@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
+import { ArtTile } from '@/components/art/art';
+import { TopicTiles } from '@/components/guide/topic-tiles';
 import { PageShell } from '@/components/layout/page-shell';
+import { searchIcons } from '@/components/tools/search-icons';
 import { SiteSearch } from '@/components/tools/site-search';
 import { LinkList, pageLink } from '@/components/ui/link-list';
 import { GUIDES, getGuide, namespacesFor } from '@/data/guides';
@@ -9,7 +12,9 @@ type Props = { params: Promise<{ locale: string }> };
 
 const of = (section: string) => GUIDES.filter((g) => g.slug.startsWith(`${section}/`)).map((g) => g.slug);
 
-const GROUPS: Record<string, string[]> = {
+type Group = 'safety' | 'photos' | 'work' | 'periods' | 'body' | 'calm' | 'under18' | 'tools';
+
+const GROUPS: Record<Group, string[]> = {
   safety: ['unsafe', 'map', 'options', ...of('rights'), 'rights', 'first-24-hours', 'how-it-works', ...['helping', 'travel'].filter(getGuide)],
   photos: ['photos', ...of('photos')],
   work: ['work', ...of('work')],
@@ -34,15 +39,20 @@ export default async function GuidesPage({ params }: Props) {
     <PageShell i18n={i18n} page="guides" client={['search']}>
       <h1 className="title-page mb-4">{i18n.t('meta')('pages.guides.title')}</h1>
       <div className="flex flex-col gap-4">
-        <SiteSearch locale={i18n.locale} className="max-w-[700px]">
-          <div className="gap-6 lg:columns-2">
-            {Object.entries(GROUPS).map(([group, routes]) => (
-              <section key={group} className="mb-6 flex break-inside-avoid flex-col gap-2.5">
-                <h2 className="title-section">{t(`hub.${group}`)}</h2>
-                <LinkList items={[...new Set(routes)].map((r) => pageLink(i18n, r))} />
-              </section>
-            ))}
-          </div>
+        <SiteSearch locale={i18n.locale} icons={searchIcons()}>
+          <TopicTiles
+            topics={(Object.entries(GROUPS) as [Group, string[]][]).map(([group, routes]) => ({
+              id: group,
+              title: t(`hub.${group}`),
+              art: <ArtTile name={`topic-${group}`} size="choice" />,
+              list: (
+                <LinkList
+                  className="lg:grid lg:grid-cols-2 lg:gap-x-8"
+                  items={[...new Set(routes)].map((r) => pageLink(i18n, r))}
+                />
+              ),
+            }))}
+          />
         </SiteSearch>
       </div>
     </PageShell>

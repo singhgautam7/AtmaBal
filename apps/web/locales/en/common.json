@@ -106,7 +106,8 @@
       "takeitdown": "Using Take It Down",
       "shebox": "Using SHe-Box",
       "ncw": "Complaining to the Commission for Women"
-    }
+    },
+    "playAgain": "Play again"
   },
   "privacy": {
     "short": "Free and private. No account, no tracking. Nothing you type is saved or sent.",
@@ -125,5 +126,29 @@
     "choose": "Choose a date",
     "previous": "Month before",
     "next": "Month after"
+  },
+  "close": "Close",
+  "install": {
+    "row": "Add to your phone",
+    "warning": "The icon and the name Atma Bal will show on this phone. Anyone who uses it can see them.",
+    "button": "Add now",
+    "done": "Added. Look for Atma Bal on your phone.",
+    "inApp": "Open this page in your browser first",
+    "copy": "Copy link",
+    "iphone": "On an iPhone",
+    "android": "On Android",
+    "share": "Tap “Share”. It may be inside the three dots.",
+    "toHome": "Tap “Add to Home Screen”",
+    "add": "Tap “Add”",
+    "menu": "Tap the menu with three dots",
+    "chromeAdd": "Tap “Add to Home screen” or “Install app”",
+    "confirm": "Tap “Install” or “Add”",
+    "samsungMenu": "Tap the menu with three lines",
+    "samsungAdd": "Tap “Add page to”",
+    "samsungHome": "Tap “Home screen”",
+    "firefoxAdd": "Tap “Add app to Home screen” or “Install”"
+  },
+  "slow": {
+    "still": "Still loading"
   }
 }

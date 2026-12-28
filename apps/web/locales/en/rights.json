@@ -5,7 +5,7 @@
     "reviewed": false
   },
   "title": "Your rights",
-  "intro": "One right on each part. You can save any of them as a picture and keep it on your phone.",
+  "intro": "One right in each part. You can save any of them as a picture and keep it on your phone.",
   "law": "The law behind this",
   "refused": "If the police will not file your FIR",
   "cards": {
@@ -58,7 +58,9 @@
           "area": "If they say it is another area, say it must still be recorded. This is often called a Zero FIR.",
           "note": "Write down the date, time, station, who you spoke to by rank, and what they said.",
           "copy": "If they record it, ask for your free copy."
-        }
+        },
+        "labels": { "say": "Say this" },
+        "large": "Show it large"
       },
       "sections": {
         "rights": {
@@ -75,6 +77,11 @@
             "sp": "Send the facts in writing, by post, to the Superintendent of Police. Keep a copy and the postal receipt.",
             "magistrate": "If that fails, you can apply to a Magistrate. Your application needs a sworn statement (affidavit).",
             "help": "You can ask for free legal help on {tel_legalAid}."
+          },
+          "labels": {
+            "sp": "Post it to the Superintendent",
+            "magistrate": "Apply to a Magistrate",
+            "help": "Free legal help"
           }
         },
         "wait": {

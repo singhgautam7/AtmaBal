@@ -1,19 +1,59 @@
 {
+  "id": "/en/",
+  "scope": "/",
+  "start_url": "/en/",
+  "lang": "en",
+  "dir": "ltr",
   "name": "Atma Bal",
   "short_name": "Atma Bal",
-  "description": "Understand local data, know your rights, and find help.",
-  "start_url": "/en/",
+  "description": "Local information, guides and resources.",
   "display": "standalone",
   "background_color": "#fbf8f2",
   "theme_color": "#fbf8f2",
-  "lang": "en",
-  "dir": "ltr",
   "icons": [
     {
-      "src": "/icons/icon-maskable.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Get help now",
+      "url": "/en/unsafe/",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Near me",
+      "url": "/en/map/",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
     }
   ]
 }

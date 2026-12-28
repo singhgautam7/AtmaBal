@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { Segmented } from '@/components/periods/segmented';
 import { useT } from '@/i18n/client';
 import { cn } from '@/lib/cn';
 import { PAPER } from '@/lib/theme';
@@ -68,15 +69,29 @@ function ThemeIcon({ theme }: { theme: Theme }) {
   );
 }
 
-/** One icon in the header. It opens the list of themes. */
-export function ThemeMenu({ className }: { className?: string }) {
+/** The three themes as one switch, in the phone menu. */
+export function ThemeSwitch() {
   const t = useT('common');
   const theme = useTheme();
   return (
-    <details data-menu name="header-menu" className={cn('fold relative', className)}>
+    <Segmented
+      label={t('theme.label')}
+      value={theme}
+      onChange={pick}
+      options={(['system', 'light', 'dark'] as const).map((id) => ({ id, text: t(`theme.${id}`) }))}
+    />
+  );
+}
+
+/** One icon in the header. It opens the list of themes. */
+export function ThemeMenu() {
+  const t = useT('common');
+  const theme = useTheme();
+  return (
+    <details data-menu name="header-menu" className="fold relative">
       <summary
         aria-label={t('theme.button', { name: t(`theme.${theme}`) })}
-        className="flex h-12 w-12 items-center justify-center rounded-pill text-ink-soft lg:hover:bg-accent-soft"
+        className="flex h-12 w-12 items-center justify-center rounded-pill text-ink-soft hover:bg-accent-soft"
       >
         {/* In a span, or it would turn like an arrow when the list opens. */}
         <span>

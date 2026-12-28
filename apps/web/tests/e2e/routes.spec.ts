@@ -22,8 +22,6 @@ for (const route of ROUTES) {
     await page.waitForLoadState('networkidle');
     await expect(page.locator('h1')).toHaveCount(1);
     if (route === '/en/unsafe/') await expect(page.getByRole('link', { name: help })).toHaveCount(0);
-    // Home on a phone shows the unsafe card first; the strip comes on scroll.
-    else if (route === '/en/' && phone) await expect(page.locator('a[href="/en/unsafe/"]:visible').first()).toBeVisible();
     else await expect(page.getByRole('link', { name: help }).filter({ visible: true }).first()).toBeVisible();
 
     const wide = () => page.evaluate(() => document.documentElement.scrollWidth);

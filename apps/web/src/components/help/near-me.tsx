@@ -110,7 +110,7 @@ export function NearMe({ cities }: { cities: NearCity[] }) {
   );
 
   return (
-    <div className="relative h-[calc(100dvh-123px)] min-h-[420px] overflow-hidden bg-map-land lg:h-dvh">
+    <div className="relative h-[calc(100dvh-63px)] min-h-[420px] overflow-hidden bg-map-land lg:h-dvh">
       <MapCanvas places={sorted} center={city.center} me={me} selected={selected} sheet={height} onSelect={pick} />
 
       <div

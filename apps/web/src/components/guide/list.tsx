@@ -1,7 +1,27 @@
+import { Icon, type IconName } from '@/components/icon';
 import type { T } from '@/i18n/translate';
 
-/** Every item under a text path, as bullets or numbered steps. */
-export function List({ t, path, numbered }: { t: T; path: string; numbered?: boolean }) {
+/**
+ * Every item under a text path, as numbered steps, icon rows or bullets.
+ * `icons` takes a guide's icons and `at` the path they are named by.
+ */
+export function List({
+  t,
+  path,
+  numbered,
+  icons,
+  at,
+  iconClass = 'text-accent-deep',
+  size = 24,
+}: {
+  t: T;
+  path: string;
+  numbered?: boolean;
+  icons?: Partial<Record<string, IconName>>;
+  at?: string;
+  iconClass?: string;
+  size?: number;
+}) {
   const keys = t.keys(path);
   if (numbered) {
     return (
@@ -18,6 +38,18 @@ export function List({ t, path, numbered }: { t: T; path: string; numbered?: boo
           </li>
         ))}
       </ol>
+    );
+  }
+  if (keys.some((k) => icons?.[`${at}.${k}`])) {
+    return (
+      <ul role="list" className="flex flex-col gap-3">
+        {keys.map((k) => (
+          <li key={k} className="flex items-start gap-3">
+            <Icon name={icons?.[`${at}.${k}`] ?? 'chev'} size={size} className={`flex-none ${iconClass}`} />
+            <span className="min-w-0">{t(`${path}.${k}`)}</span>
+          </li>
+        ))}
+      </ul>
     );
   }
   return (

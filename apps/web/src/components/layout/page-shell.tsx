@@ -3,16 +3,16 @@ import type { ReactNode } from 'react';
 import { TextProvider } from '@/i18n/client';
 import { getLanguage } from '@/i18n/routing';
 import type { PageI18n } from '@/i18n/server';
+import { parentHref } from '@/components/install/back-href';
+import { Install } from '@/components/install/install';
 import { IconLock } from '@/components/icons';
 import { cn } from '@/lib/cn';
-import { GetHelpLink } from './get-help';
-import { Header, type HelpStrip } from './header';
+import { Header } from './header';
 import { FOOT } from './nav';
 import { NavLoading } from './nav-loading';
-import { RevealOnScroll } from './reveal-on-scroll';
 
 /**
- * The frame of every page: header, menu, Get help now, footer row.
+ * The frame of every page: header, menu, footer row. "Get help now" is in the header.
  * `page` is the route without language ('' for home). `client` lists the text
  * files your client components read with useT ('common' is always there).
  * `bare` drops the content column (full-width pages such as the map).
@@ -22,19 +22,16 @@ export function PageShell({
   page,
   client = [],
   bare,
-  helpStrip = page === 'unsafe' ? 'none' : 'default',
   children,
 }: {
   i18n: PageI18n;
   page: string;
   client?: string[];
   bare?: boolean;
-  helpStrip?: HelpStrip;
   children: ReactNode;
 }) {
   const t = i18n.t('common');
   const home = page === '';
-  const moves = !bare && page !== 'unsafe';
   // The first screen of these two is for acting, so the notice comes last there.
   const late = home || page === 'unsafe';
   const machine = i18n.machine && !bare && (
@@ -52,7 +49,7 @@ export function PageShell({
       <div
         lang={i18n.fallback ? i18n.lang : undefined}
         dir={i18n.fallback ? getLanguage(i18n.lang)?.direction : undefined}
-        className="flex min-h-dvh flex-col"
+        className="flex min-h-dvh flex-col pb-[env(safe-area-inset-bottom)]"
       >
         <a
           href="#main"
@@ -61,7 +58,13 @@ export function PageShell({
         >
           {t('skip')}
         </a>
-        <Header locale={i18n.locale} page={page} helpStrip={helpStrip} machine={i18n.machine} />
+        <Header
+          locale={i18n.locale}
+          page={page}
+          machine={i18n.machine}
+          backHref={parentHref(i18n.locale, page)}
+          menuExtra={page !== 'unsafe' && <Install i18n={i18n} variant="menu" />}
+        />
         {i18n.fallback && (
           <p data-behind-menu className="bg-accent-soft px-4 py-2 text-center text-[15px] lg:mt-[92px]">
             {t('language.notice', { name: getLanguage(i18n.locale)?.nativeName ?? i18n.locale })}
@@ -73,8 +76,6 @@ export function PageShell({
           data-behind-menu
           className={cn(
             'w-full flex-1 outline-none',
-            // Never on the unsafe page. Home staggers its own parts. The map keeps fixed parts inside.
-            moves && !home && 'rise',
             !bare && 'mx-auto max-w-[1168px] px-4 pb-7 pt-3 lg:px-6 lg:pb-8',
             !bare && (i18n.fallback ? 'lg:pt-6' : 'lg:pt-[104px]'),
           )}
@@ -83,16 +84,14 @@ export function PageShell({
           {children}
           {late && machine}
         </main>
-        <NavLoading />
-        {moves && <RevealOnScroll />}
+        <NavLoading retry={i18n.borrow('crime', 'retry')} />
         {!bare && (
           <footer
             data-behind-menu
             data-noprint
             className={cn(
-              'mx-auto w-full max-w-[1168px] flex-col gap-2.5 px-4 pb-6 lg:flex lg:pb-8 lg:ps-6 lg:pe-[250px]',
+              'mx-auto w-full max-w-[1168px] flex-col gap-2.5 px-4 pb-6 lg:flex lg:px-6 lg:pb-8',
               home ? 'flex' : 'hidden',
-              helpStrip === 'none' && 'lg:pe-6',
             )}
           >
             <p className="flex gap-2.5 px-1 text-ink-soft lg:px-0">
@@ -110,11 +109,6 @@ export function PageShell({
               <p className="text-[15px] text-ink-faint">{t('privacy.history')}</p>
             </div>
           </footer>
-        )}
-        {helpStrip !== 'none' && (
-          <div data-behind-menu className="fixed bottom-6 end-6 z-40 hidden lg:block">
-            <GetHelpLink locale={i18n.locale} label={t('help.now')} shape="button" className="flex" />
-          </div>
         )}
       </div>
     </TextProvider>

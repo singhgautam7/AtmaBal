@@ -3,7 +3,6 @@
 import { useCallback, useRef, useState } from 'react';
 import { useUnsavedWarning } from '@/components/tools/use-unsaved-warning';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 import { copyText } from '@/components/ui/copy-button';
 import { FACT_VALUES } from '@/data/facts/values';
 import { useT } from '@/i18n/client';
@@ -34,8 +33,7 @@ export function ComplaintHelper() {
   };
 
   return (
-    <Card as="section" variant="outlined" className="flex flex-col gap-3" data-noprint>
-      <h2 className="title-section">{t('helper.title')}</h2>
+    <div className="flex flex-col gap-3" data-noprint>
       <p>{t('helper.intro')}</p>
       <label className="flex flex-col gap-1.5 font-bold">
         {t('helper.label')}
@@ -64,6 +62,6 @@ export function ComplaintHelper() {
       )}
       <Button onClick={copy} disabled={!cleaned}>{t('helper.copy')}</Button>
       <p role="status">{failed ? t('helper.failed') : copied && copied === cleaned ? t('helper.copied') : ''}</p>
-    </Card>
+    </div>
   );
 }

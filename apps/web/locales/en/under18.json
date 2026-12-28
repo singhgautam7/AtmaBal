@@ -15,6 +15,11 @@
           "safe": "If you are in danger, call {tel_emergency}.",
           "talk": "Call {tel_child}. It is a helpline for children.",
           "adult": "Tell a grown-up you trust. If they do not listen, tell another one."
+        },
+        "labels": {
+          "safe": "In danger? Call {tel_emergency}",
+          "talk": "Call {tel_child}",
+          "adult": "Tell a grown-up you trust"
         }
       },
       "sections": {
@@ -41,6 +46,12 @@
           "call": "In danger, call {tel_emergency}.",
           "tell": "Tell a grown-up you trust, or call {tel_child}.",
           "police": "You, or a grown-up with you, can go to the police."
+        },
+        "labels": {
+          "safe": "Go somewhere safe",
+          "call": "In danger? Call {tel_emergency}",
+          "tell": "Tell a grown-up you trust",
+          "police": "You can go to the police"
         }
       },
       "sections": {
@@ -90,6 +101,13 @@
           "save": "Keep the messages. Do not copy, forward, screenshot or upload the pictures.",
           "tell": "Tell a grown-up you trust, or call {tel_child}.",
           "danger": "In danger now, call {tel_emergency}."
+        },
+        "labels": {
+          "send": "Do not send or pay",
+          "meet": "Do not meet them",
+          "save": "Keep the messages",
+          "tell": "Tell a grown-up you trust",
+          "danger": "In danger? Call {tel_emergency}"
         }
       },
       "sections": {

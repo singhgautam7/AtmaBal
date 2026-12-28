@@ -5,12 +5,15 @@
  * Checks: missing or extra keys, broken ICU, placeholders that differ from
  * English or are unknown, empty values, facts typed into text, and English
  * that changed after it was translated. Problems in a `ready` language fail.
+ * A missing optional key (src/i18n/optional.ts) is only counted; `--labels hi`
+ * lists each one.
  */
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createTranslator } from 'use-intl/core';
 import { FACT_VALUES } from '../src/data/facts/values';
+import { isOptional } from '../src/i18n/optional';
 
 type Tree = { [key: string]: string | Tree };
 const SOURCE = 'en';
@@ -63,7 +66,7 @@ export function typedFact(text: string): string | null {
 const hash = (text: string) => createHash('sha1').update(text).digest('hex').slice(0, 8);
 const read = (file: string) => JSON.parse(fs.readFileSync(file, 'utf8')) as Tree;
 
-export function check(root: string): { errors: string[]; warnings: string[] } {
+export function check(root: string, list?: string): { errors: string[]; warnings: string[] } {
   const errors: string[] = [];
   const warnings: string[] = [];
   const languages = read(path.join(root, 'languages.json')) as unknown as { code: string; ready: boolean }[];
@@ -95,7 +98,14 @@ export function check(root: string): { errors: string[]; warnings: string[] } {
       if (ready && !meta?.complete) say(`${code}/${file}: not complete`);
 
       const mine = flatten(tree);
-      for (const key of source.keys()) if (!mine.has(key)) say(`${code}/${file}: missing key ${key}`);
+      let labels = 0;
+      for (const key of source.keys()) {
+        if (mine.has(key)) continue;
+        if (!isOptional(file.replace('.json', ''), key)) say(`${code}/${file}: missing key ${key}`);
+        else if (list === code) warnings.push(`${code}/${file}: label missing ${key}`);
+        else labels++;
+      }
+      if (labels) warnings.push(`${code}/${file}: label missing (${labels})`);
       for (const [key, text] of mine) {
         const where = `${code}/${file}: ${key}`;
         const original = source.get(key);
@@ -138,7 +148,8 @@ if (import.meta.main) {
     stamp(root, code);
     console.log(`Recorded today's English for ${code}`);
   }
-  const { errors, warnings } = check(root);
+  const labels = process.argv.indexOf('--labels');
+  const { errors, warnings } = check(root, labels > 0 ? process.argv[labels + 1] : undefined);
   for (const w of warnings) console.log(`warn  ${w}`);
   for (const e of errors) console.error(`error ${e}`);
   console.log(`${errors.length} errors, ${warnings.length} warnings`);

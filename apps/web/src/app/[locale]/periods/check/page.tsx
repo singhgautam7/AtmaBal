@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
+import { ArtTile } from '@/components/art/art';
+import type { ArtName } from '@/components/art/pictures';
 import { PageShell } from '@/components/layout/page-shell';
 import { BackLink } from '@/components/periods/back-link';
 import { SelfCheckSteps } from '@/components/periods/self-check-steps';
@@ -9,6 +11,20 @@ import { pageI18n, pageMetadata } from '@/i18n/server';
 
 const LINKS = ['periods/diary', 'periods/doctor-note', 'periods/pain', 'periods/irregular'];
 const NAMESPACES = ['periods', ...namespacesFor(LINKS)];
+/** One picture for each question of the check, then one for each result. */
+const ART: Record<string, ArtName> = {
+  now: 'phone-call',
+  pregnant: 'two-chairs',
+  fever: 'tampon',
+  flow: 'change-pad',
+  length: 'note-the-date',
+  pain: 'hot-water-bottle',
+  gap: 'look-at-gaps',
+  between: 'topic-periods',
+  care: 'hospital',
+  doctor: 'show-diary',
+  common: 'note-the-date',
+};
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -32,8 +48,13 @@ export default async function PeriodCheckPage({ params }: Props) {
       <div className="flex max-w-[700px] flex-col gap-4">
         <BackLink i18n={i18n} />
         <h1 className="title-guide">{t('check.title')}</h1>
-        <p className="text-[19px]">{t('check.intro')}</p>
-        <SelfCheckSteps locale={i18n.locale} links={<LinkList items={LINKS.map((r) => pageLink(i18n, r))} />} />
+        <SelfCheckSteps
+          locale={i18n.locale}
+          links={<LinkList items={LINKS.map((r) => pageLink(i18n, r))} />}
+          art={Object.fromEntries(
+            Object.entries(ART).map(([key, name]) => [key, <ArtTile key={key} name={name} size="step" />]),
+          )}
+        />
       </div>
     </PageShell>
   );

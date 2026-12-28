@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { ArtTile } from '@/components/art/art';
+import type { ArtName } from '@/components/art/pictures';
 import { PageShell } from '@/components/layout/page-shell';
 import { SafetyChecklist } from '@/components/tools/safety-checklist';
 import { ReviewLabel } from '@/components/tools/review-banner';
@@ -6,6 +8,7 @@ import { pageI18n, pageMetadata } from '@/i18n/server';
 
 type Props = { params: Promise<{ locale: string }> };
 const NS = ['tools'];
+const ART: Record<string, ArtName> = { papers: 'folder', bag: 'bag', people: 'safe-home', leaving: 'open-door' };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -23,7 +26,11 @@ export default async function SafetyPlanPage({ params }: Props) {
           <p className="text-[17px]">{t('safety.intro')}</p>
           <ReviewLabel />
         </div>
-        <SafetyChecklist />
+        <SafetyChecklist
+          pictures={Object.fromEntries(
+            Object.entries(ART).map(([id, name]) => [id, <ArtTile key={id} name={name} size="step" />]),
+          )}
+        />
       </div>
     </PageShell>
   );

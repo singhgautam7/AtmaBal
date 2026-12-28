@@ -1,26 +1,32 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { useT } from '@/i18n/client';
 import {
   DiyaMark,
+  IconBag,
+  IconBars,
   IconBook,
+  IconBrief,
   IconClose,
+  IconGirl,
   IconHome,
   IconMenu,
+  IconPeople,
+  IconPhone,
   IconPin,
   IconSearch,
+  IconShield,
   IconWind,
 } from '@/components/icons';
+import { AppBack } from '@/components/install/app-back';
 import { getGuide } from '@/data/guides';
 import { cn } from '@/lib/cn';
 import { GetHelpLink } from './get-help';
-import { LanguageMenu } from './language-menu';
+import { LanguageMenu, LanguageRow } from './language-menu';
 import { FOOT } from './nav';
-import { ThemeMenu } from './theme-switch';
-
-export type HelpStrip = 'default' | 'home' | 'none';
+import { ThemeMenu, ThemeSwitch } from './theme-switch';
 
 const NAV = [
   { route: '', key: 'home', Icon: IconHome },
@@ -31,7 +37,16 @@ const NAV = [
 
 const OPEN_MENU = 'details[data-menu][open]';
 
-const MORE = ['options', 'helping', 'travel', 'work', 'under18', 'crime'] as const;
+/** The menu's second group. */
+const MORE = [
+  { route: 'options', Icon: IconShield },
+  { route: 'helping', Icon: IconPeople },
+  { route: 'travel', Icon: IconBag },
+  { route: 'work', Icon: IconBrief },
+  { route: 'under18', Icon: IconGirl },
+  { route: 'crime', Icon: IconBars },
+  { route: 'helplines', Icon: IconPhone },
+] as const;
 
 const GUIDE_SECTIONS = ['guides', 'periods', 'photos', 'work', 'body', 'under18'];
 
@@ -44,18 +59,21 @@ function navRoute(page: string): string {
 export function Header({
   locale,
   page,
-  helpStrip,
   machine,
+  backHref,
+  menuExtra,
 }: {
   locale: string;
   page: string;
-  helpStrip: HelpStrip;
   /** The text is a translation no person has checked. */
   machine: boolean;
+  /** Where "back" goes, in the installed app. */
+  backHref?: string;
+  /** Shown at the end of the phone menu. */
+  menuExtra?: ReactNode;
 }) {
   const t = useT('common');
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const href = (route: string) => `/${locale}/${route ? `${route}/` : ''}`;
   const current = navRoute(page);
@@ -71,15 +89,6 @@ export function Header({
       setTimeout(() => document.getElementById('site-search')?.focus());
     },
   };
-
-  // Home: the strip appears once the unsafe card has scrolled away.
-  useEffect(() => {
-    if (helpStrip !== 'home') return;
-    const onScroll = () => setScrolled((past) => window.scrollY > (past ? 110 : 190));
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [helpStrip]);
 
   // While the menu is open the rest of the page cannot be reached.
   useEffect(() => {
@@ -122,7 +131,7 @@ export function Header({
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
-  const strip = helpStrip === 'default' || (helpStrip === 'home' && (open || scrolled));
+  const row = 'flex flex-none items-center gap-3.5 rounded-md px-3.5 text-ink aria-[current]:bg-accent-soft aria-[current]:font-bold aria-[current]:text-accent-deep';
 
   return (
     <header
@@ -130,14 +139,13 @@ export function Header({
       role={open ? 'dialog' : undefined}
       aria-modal={open || undefined}
       aria-label={open ? t('header.main') : undefined}
-      className={cn(
-        'z-40 bg-paper lg:pointer-events-none lg:fixed lg:inset-x-0 lg:top-0 lg:border-0 lg:bg-transparent',
-        open ? 'fixed inset-0 flex flex-col' : 'sticky top-0 border-b border-line',
-      )}
+      className={`z-40 bg-paper pt-[env(safe-area-inset-top)] lg:pointer-events-none lg:fixed lg:inset-x-0 lg:top-0 lg:border-0 lg:bg-transparent ${
+        open ? 'fixed inset-0 flex flex-col' : 'sticky top-0 border-b border-line'
+      }`}
     >
-      <div
-        className="flex flex-none items-center py-2 ps-1.5 pe-4 lg:justify-between lg:gap-4 lg:px-6 lg:py-4"
-      >
+      {/* 63 px tall on phones, with the line under it. */}
+      <div className="flex h-[62px] flex-none items-center gap-1 pl-[max(6px,env(safe-area-inset-left))] pr-[max(12px,env(safe-area-inset-right))] lg:h-auto lg:gap-4 lg:px-6 lg:py-4">
+        {backHref && <AppBack href={backHref} className="site-nav lg:pointer-events-auto" />}
         <button
           ref={toggle}
           type="button"
@@ -149,16 +157,20 @@ export function Header({
           {open ? <IconClose size={26} /> : <IconMenu size={26} />}
         </button>
 
-        <div className="site-nav min-w-0 flex-1 lg:flex lg:flex-none xl:flex-1">
+        <div className="site-nav min-w-0 flex-1 xl:flex-1 lg:max-xl:flex-none">
           <Link
             href={href('')}
             prefetch={false}
             aria-label={t('header.homeLabel')}
-            className="ms-0.5 inline-flex max-w-full min-h-12 min-w-12 items-center gap-[7px] text-ink lg:pointer-events-auto lg:rounded-pill lg:bg-paper lg:ps-2.5 lg:pe-4"
+            className="inline-flex max-w-full min-h-12 min-w-12 items-center gap-[7px] text-ink lg:pointer-events-auto lg:rounded-pill lg:bg-paper lg:ps-2.5 lg:pe-4"
           >
             <DiyaMark />
             <span
-              className="truncate font-display text-[18px] font-semibold max-[345px]:hidden lg:text-[19px]"
+              className={cn(
+                'truncate font-display text-[18px] font-semibold max-[345px]:hidden max-lg:slim:hidden max-[374px]:tight:hidden lg:text-[19px] lg:max-xl:hidden',
+                // The installed app's back arrow needs the room.
+                backHref && 'max-lg:[@media(display-mode:standalone)]:hidden',
+              )}
             >
               {t('brand')}
             </span>
@@ -175,13 +187,13 @@ export function Header({
               href={href(route)}
               prefetch={false}
               aria-current={current === route ? 'page' : undefined}
-              className="flex h-12 items-center gap-2 whitespace-nowrap rounded-pill ps-3.5 pe-[18px] font-semibold text-ink-soft aria-[current]:bg-accent-soft aria-[current]:font-bold aria-[current]:text-accent-deep"
+              className="flex h-12 items-center gap-2 whitespace-nowrap rounded-pill px-3 font-semibold text-ink-soft aria-[current]:bg-accent-soft aria-[current]:font-bold aria-[current]:text-accent-deep xl:ps-3.5 xl:pe-[18px]"
             >
-              <Icon size={22} strokeWidth={1.8} />
+              <Icon size={22} strokeWidth={1.8} className="lg:max-xl:hidden" />
               {t(`nav.${key}`)}
             </Link>
           ))}
-          <span aria-hidden className="mx-1.5 h-7 w-px bg-line-strong" />
+          <span aria-hidden className="mx-1 h-7 w-px bg-line-strong xl:mx-1.5" />
           <Link
             {...search}
             aria-label={t('header.search')}
@@ -193,37 +205,22 @@ export function Header({
           <LanguageMenu locale={locale} page={page} machine={machine} />
         </nav>
 
-        <Link {...search} aria-label={t('header.search')} className="site-nav flex h-12 w-12 flex-none items-center justify-center text-ink-soft lg:hidden">
-          <IconSearch size={23} strokeWidth={1.8} />
-        </Link>
-        <ThemeMenu className="site-nav flex-none lg:hidden" />
-        <LanguageMenu locale={locale} page={page} machine={machine} className="site-nav flex-none lg:hidden" />
-
         {/* As wide as the brand's side, so the bar sits in the middle where there is room. */}
-        <span className="hidden xl:block xl:flex-1" />
-      </div>
-
-      {strip && (
-        <div
-          className={cn(
-            'px-4 pb-2 lg:hidden',
-            // On Home it floats under the header, so the page does not jump.
-            helpStrip === 'home' && !open && 'absolute inset-x-0 top-full border-b border-line bg-paper',
-          )}
-        >
-          <GetHelpLink locale={locale} label={t('help.now')} shape="strip" />
+        <div className="pointer-events-auto flex flex-none justify-end lg:flex-1">
+          {page !== 'unsafe' && <GetHelpLink locale={locale} label={t('help.now')} shape="pill" />}
         </div>
-      )}
+      </div>
 
       {open && (
         <nav
           aria-label={t('header.main')}
           onClick={(e) => (e.target as HTMLElement).closest('a') && setOpen(false)}
-          className="flex min-h-0 flex-1 flex-col overflow-y-auto border-t border-line px-4 pb-5 pt-3 lg:hidden"
+          className="flex min-h-0 flex-1 flex-col overflow-y-auto border-t border-line px-4 pb-[calc(20px+env(safe-area-inset-bottom))] pt-3 lg:hidden"
         >
+          <LanguageRow locale={locale} page={page} machine={machine} />
           <Link
             {...search}
-            className="mb-2 flex min-h-[52px] flex-none items-center gap-2.5 rounded-pill border-[1.5px] border-line-control bg-surface px-4 text-ink-faint"
+            className="my-2 flex min-h-[52px] flex-none items-center gap-2.5 rounded-pill border-[1.5px] border-line-control bg-surface px-4 text-ink-faint"
           >
             <IconSearch size={20} strokeWidth={1.8} />
             {t('header.searchAll')}
@@ -234,32 +231,33 @@ export function Header({
               href={href(route)}
               prefetch={false}
               aria-current={current === route ? 'page' : undefined}
-              className="flex min-h-[54px] flex-none items-center gap-3.5 rounded-md px-3.5 text-[19px] font-semibold text-ink aria-[current]:bg-accent-soft aria-[current]:font-bold aria-[current]:text-accent-deep"
+              className={`${row} min-h-[52px] text-[19px] font-semibold`}
             >
               <Icon size={24} strokeWidth={1.8} />
               {t(`nav.${key}`)}
             </Link>
           ))}
           <span aria-hidden className="mx-3.5 my-2 h-px flex-none bg-line" />
-          {MORE.map((route) => (
-            <Link
-              key={route}
-              href={href(route)}
-              prefetch={false}
-              className="flex min-h-12 flex-none items-center px-3.5 text-[17px] font-medium text-ink"
-            >
+          {MORE.map(({ route, Icon }) => (
+            <Link key={route} href={href(route)} prefetch={false} className={`${row} min-h-12 text-[17px] font-medium`}>
+              <Icon size={22} strokeWidth={1.8} className="text-accent-deep" />
               {t(`nav.${route}`)}
             </Link>
           ))}
-          <span aria-hidden className="mx-3.5 my-2 h-px flex-none bg-line" />
-          <div className="flex flex-none flex-wrap gap-x-[22px] px-3.5">
-            {FOOT.map((route) => (
+          <p className="mt-3 mb-1.5 flex-none font-bold">{t('theme.label')}</p>
+          <div className="flex-none">
+            <ThemeSwitch />
+          </div>
+          <span aria-hidden className="my-3 h-px flex-none bg-line" />
+          <div className="flex flex-none flex-wrap gap-x-[22px]">
+            {FOOT.filter((route) => route !== 'helplines').map((route) => (
               <Link key={route} href={href(route)} prefetch={false} className="flex min-h-12 items-center font-semibold">
                 {t(`nav.${route}`)}
               </Link>
             ))}
           </div>
-          <p className="mt-3 flex-none px-3.5 text-[15px] text-ink-soft">{t('privacy.history')}</p>
+          <p className="mt-3 flex-none text-[15px] text-ink-soft">{t('privacy.history')}</p>
+          {menuExtra}
         </nav>
       )}
     </header>

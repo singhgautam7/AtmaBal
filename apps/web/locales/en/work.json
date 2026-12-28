@@ -19,7 +19,7 @@
           "body": "Behaviour of a sexual kind that you did not want.",
           "items": {
             "touch": "Unwanted touch or advances",
-            "favours": "Asking or demanding sexual favours",
+            "favours": "Asking for or demanding sexual favours",
             "remarks": "Sexual remarks or jokes about you",
             "pictures": "Showing you porn",
             "other": "Any other unwelcome sexual act, in words or without them"
@@ -32,6 +32,12 @@
             "local": "If there are fewer workers, or your complaint is against the employer, the district’s Local Committee hears it. The District Officer sets it up.",
             "home": "Domestic workers in a home are covered too. They go to the Local Committee.",
             "shebox": "You can also complain online on SHe-Box, a government portal. It sends your complaint to the right committee."
+          },
+          "labels": {
+            "internal": "{workPoshIcMin} or more workers",
+            "local": "Fewer, or against the employer",
+            "home": "Work in a home?",
+            "shebox": "Or online, on SHe-Box"
           }
         },
         "how": {
@@ -42,6 +48,13 @@
             "extend": "The committee can allow up to {workPoshExtendMonths} more months if something stopped you.",
             "inquiry": "The inquiry must finish within {workPoshInquiryDays} days.",
             "settle": "A settlement is tried only if you ask for it. Money cannot be its basis."
+          },
+          "labels": {
+            "write": "Complain in writing",
+            "time": "Within {workPoshFileMonths} months",
+            "extend": "More time may be allowed",
+            "inquiry": "Inquiry within {workPoshInquiryDays} days",
+            "settle": "Settlement only if you ask"
           }
         },
         "protect": {
@@ -81,6 +94,13 @@
             "much": "{workPeriodDays} day a month, up to {workPeriodYearDays} a year. Unused leave does not move to the next month.",
             "certificate": "You do not need a medical certificate.",
             "govt": "A separate order covers women in state government jobs."
+          },
+          "labels": {
+            "who": "Women aged {workPeriodMinAge} to {workPeriodMaxAge}",
+            "where": "Workplaces under these laws",
+            "much": "{workPeriodDays} day a month",
+            "certificate": "No medical certificate needed",
+            "govt": "State jobs: a separate order"
           }
         },
         "status": {
@@ -93,6 +113,11 @@
             "hr": "Ask HR in writing and keep a copy.",
             "labour": "You can contact the Karnataka Labour Department.",
             "aid": "Free legal aid is available to women."
+          },
+          "labels": {
+            "hr": "Ask HR in writing",
+            "labour": "Contact the Labour Department",
+            "aid": "Free legal aid"
           }
         }
       },

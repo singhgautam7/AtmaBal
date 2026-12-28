@@ -3,6 +3,7 @@ import { text } from './helpers';
 
 test('calendar: keyboard, no future days, and Escape closes it', async ({ page }) => {
   await page.goto('/en/periods/');
+  await page.locator('summary', { hasText: text('periods').cycle.title }).click();
   const field = page.getByRole('button', { name: text('periods').cycle.lastLabel });
   await field.click();
   const days = page.locator('[data-day]');

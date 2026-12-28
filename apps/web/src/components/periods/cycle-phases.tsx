@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Fold } from '@/components/ui/fold';
 import { useT } from '@/i18n/client';
 import { cn } from '@/lib/cn';
 import { curveAt, dayFor, phaseOf, type Phase } from '@/lib/cycle';
@@ -18,7 +19,16 @@ const DOT = [
  * Ring, part buttons and the part's text, as two blocks for the parent to lay
  * out. `today` is her day in the cycle, or null for the fixed example.
  */
-export function CyclePhases({ length, today }: { length: number; today: number | null }) {
+export function CyclePhases({
+  length,
+  today,
+  art,
+}: {
+  length: number;
+  today: number | null;
+  /** One finished picture per part, from the server. */
+  art: ReactNode[];
+}) {
   const t = useT('periods');
   const [picked, setPicked] = useState<Phase | null>(null);
   const day =
@@ -74,10 +84,8 @@ export function CyclePhases({ length, today }: { length: number; today: number |
               <circle cy="-104" r="13" fill="none" strokeWidth="3" className="stroke-ink" />
             </g>
           </svg>
-          <p className="absolute inset-0 flex flex-col items-center justify-center px-12 text-center">
-            <span className="font-display text-[34px] font-semibold leading-tight">{t('cycle.day', { day })}</span>
-            <span className="text-ink-soft">{t('cycle.of', { total: length })}</span>
-            <span className="mt-1.5 font-bold leading-tight">{t(`${at}.name`)}</span>
+          <p className="absolute inset-0 flex items-center justify-center px-12 text-center font-display text-[26px] font-semibold leading-tight">
+            {t(`${at}.name`)}
           </p>
         </div>
         <div className="grid grid-cols-2 gap-2 long:grid-cols-1">
@@ -105,43 +113,56 @@ export function CyclePhases({ length, today }: { length: number; today: number |
       </div>
 
       <div aria-live="polite" className="flex min-w-0 flex-col gap-3 self-start rounded-md bg-teal-soft p-3.5">
-        <p className="font-bold text-teal">
-          {t(today === null ? 'phasesGuide.tap' : day === today ? 'cycle.mayBeHere' : 'cycle.another')}
-        </p>
-        <h3 key={phase} className="title-section rise">
-          {t(`${at}.name`)}
-        </h3>
-        <svg aria-hidden viewBox="0 0 280 80" className="block h-auto w-full">
-          <path d={OESTROGEN} fill="none" strokeWidth="2.5" className="stroke-accent-deep" />
-          <path d={PROGESTERONE} fill="none" strokeWidth="2.5" strokeDasharray="6 4" className="stroke-teal" />
-          <g ref={marker}>
-            <path d="M0 4V74" strokeWidth="2" className="stroke-ink" />
-            <circle cy="74" r="4" className="fill-ink" />
-          </g>
-        </svg>
-        <p className="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[14px] text-ink-soft">
-          {(['oestrogen', 'progesterone'] as const).map((hormone, i) => (
-            <span key={hormone} className="flex items-center gap-1.5">
-              <svg aria-hidden width="22" height="4">
-                <path
-                  d="M0 2h22"
-                  strokeWidth="3"
-                  strokeDasharray={i ? '5 3' : undefined}
-                  className={i ? 'stroke-teal' : 'stroke-accent-deep'}
-                />
-              </svg>
-              {t(`cycle.${hormone}`)}
-            </span>
-          ))}
-          <span>{t('cycle.notToScale')}</span>
-        </p>
-        {(['hormones', 'notice', 'help'] as const).map((part) => (
-          <p key={`${part}-${phase}`} className="rise">
-            <strong className="block">{t(`cycle.${part}Label`)}</strong>
-            {t(`${at}.${part}`)}
+        {today !== null && (
+          <p className="flex flex-wrap gap-x-2 font-bold text-teal">
+            <span>{t(day === today ? 'cycle.mayBeHere' : 'cycle.another')}</span>
+            <span>{t('cycle.day', { day })}</span>
           </p>
-        ))}
+        )}
+        <h3 className="sr-only">{t(`${at}.name`)}</h3>
+        <div className="flex items-center gap-3">
+          {art[phase]}
+          <p key={phase} className="rise min-w-0 flex-1">
+            <strong className="block">{t('cycle.helpLabel')}</strong>
+            {t(`${at}.help`)}
+          </p>
+        </div>
+        <p key={`notice-${phase}`} className="rise">
+          <strong className="block">{t('cycle.noticeLabel')}</strong>
+          {t(`${at}.notice`)}
+        </p>
         {phase === 2 && <p className="rise font-semibold">{t('cycle.states.guess')}</p>}
+        <div className="border-t border-line-control">
+          <Fold title={t('cycle.hormonesLabel')}>
+            <div className="flex flex-col gap-3">
+              <svg aria-hidden viewBox="0 0 280 80" className="block h-auto w-full">
+                <path d={OESTROGEN} fill="none" strokeWidth="2.5" className="stroke-accent-deep" />
+                <path d={PROGESTERONE} fill="none" strokeWidth="2.5" strokeDasharray="6 4" className="stroke-teal" />
+                <g ref={marker}>
+                  <path d="M0 4V74" strokeWidth="2" className="stroke-ink" />
+                  <circle cy="74" r="4" className="fill-ink" />
+                </g>
+              </svg>
+              <p className="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[14px] text-ink-soft">
+                {(['oestrogen', 'progesterone'] as const).map((hormone, i) => (
+                  <span key={hormone} className="flex items-center gap-1.5">
+                    <svg aria-hidden width="22" height="4">
+                      <path
+                        d="M0 2h22"
+                        strokeWidth="3"
+                        strokeDasharray={i ? '5 3' : undefined}
+                        className={i ? 'stroke-teal' : 'stroke-accent-deep'}
+                      />
+                    </svg>
+                    {t(`cycle.${hormone}`)}
+                  </span>
+                ))}
+                <span>{t('cycle.notToScale')}</span>
+              </p>
+              <p>{t(`${at}.hormones`)}</p>
+            </div>
+          </Fold>
+        </div>
       </div>
     </>
   );

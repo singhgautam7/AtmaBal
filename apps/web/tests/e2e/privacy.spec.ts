@@ -11,6 +11,7 @@ test('what she types is not stored or sent', async ({ page, context }) => {
   await page.goto('/en/complaint-letter/');
   await page.getByLabel(text('tools').complaint.fields.yourName).fill('test words');
   await page.goto('/en/periods/');
+  await page.locator('summary', { hasText: text('periods').cycle.title }).click();
   await page.getByRole('button', { name: text('periods').cycle.lastLabel }).click();
   await page.locator('[data-day][aria-current=date]').click();
 

@@ -21,7 +21,7 @@
     "child": { "name": "Child Helpline", "what": "Help for anyone under {safetyAdultAge}, or for a child you are worried about.", "hours": "24 hours" },
     "cyber": { "name": "Cyber fraud helpline", "what": "To report money lost to online fraud, as soon as you can." },
     "ncw": { "name": "National Commission for Women helpline", "what": "Support and complaints about violence against women.", "hours": "24 hours" },
-    "mental": { "name": "Tele MANAS", "what": "Free mental health support from trained people.", "hours": "24 hours" },
+    "mental": { "name": "Tele-MANAS", "what": "Free mental health support from trained people.", "hours": "24 hours" },
     "legalAid": { "name": "Legal aid helpline", "what": "Run by the National Legal Services Authority. Ask about free legal help." }
   }
 }

@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { IconSearch } from '@/components/icons';
+import { routeIcon } from '@/components/route-icons';
 import { LinkList } from '@/components/ui/link-list';
 import { useT } from '@/i18n/client';
 import { cn } from '@/lib/cn';
@@ -14,9 +16,15 @@ export function SiteSearch({
   locale,
   focus,
   className,
+  icons,
+  note,
   children,
 }: {
   locale: string;
+  /** Finished icons by name, from searchIcons(). */
+  icons: Record<string, ReactNode>;
+  /** Shows under the results. */
+  note?: ReactNode;
   /** Ready to type as soon as the page opens. */
   focus?: boolean;
   className?: string;
@@ -51,8 +59,9 @@ export function SiteSearch({
 
   return (
     <>
-      <label className={cn('flex flex-col gap-1 font-semibold', className)}>
-        {t('label')}
+      <label className={cn('relative block', className)}>
+        <span className="sr-only">{t('label')}</span>
+        <IconSearch size={20} strokeWidth={1.8} className="pointer-events-none absolute start-4 top-[18px] text-ink-faint" />
         <input
           ref={box}
           id="site-search"
@@ -63,10 +72,11 @@ export function SiteSearch({
             setWanted(true);
             setQuery(e.target.value);
           }}
-          placeholder={t('placeholder')}
+          // The guides page has no heading for the box, so it names itself there.
+          placeholder={focus ? t('placeholder') : t('label')}
           autoComplete="off"
           enterKeyHint="search"
-          className="min-h-14 w-full rounded-pill border border-line-control bg-surface px-5 text-[17px] font-normal text-ink"
+          className="min-h-14 w-full rounded-pill border border-line-control bg-surface pe-5 ps-12 text-[17px] text-ink"
         />
       </label>
       <p role="status" className="text-ink-soft empty:hidden">
@@ -81,8 +91,17 @@ export function SiteSearch({
                 : t('nothing')}
       </p>
       {results.length > 0 && (
-        <LinkList className="rise" items={results.map((e) => ({ href: `/${locale}/${e.route}/`, title: e.title, text: e.text }))} />
+        <LinkList
+          className="rise"
+          items={results.map((e) => ({
+            href: `/${locale}/${e.route}/`,
+            title: e.title,
+            text: e.text,
+            icon: icons[routeIcon(e.route)],
+          }))}
+        />
       )}
+      {note}
       {(!asked || empty) && children}
     </>
   );

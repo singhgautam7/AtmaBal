@@ -24,6 +24,11 @@
             "noCopy": "Do not copy, forward, screenshot or upload the image. Not even as proof.",
             "tell": "Call {tel_child}, or go to the police. In danger now, call {tel_emergency}.",
             "words": "You can still note the username, the link and the date in words."
+          },
+          "labels": {
+            "noCopy": "Do not copy it",
+            "tell": "Call {tel_child} or the police",
+            "words": "Note it in words"
           }
         },
         "wait": {
@@ -53,6 +58,12 @@
           "app": "Report it inside the app or site. Say it shows you and you did not agree.",
           "block": "Use StopNCII to help stop copies on the sites that have joined it.",
           "police": "If you choose, report on the cyber crime portal or to the police."
+        },
+        "labels": {
+          "proof": "{safetyAdultAge} or over? Save proof",
+          "app": "Report it in the app",
+          "block": "Help stop copies",
+          "police": "Report it, if you choose"
         }
       },
       "sections": {
@@ -62,6 +73,11 @@
             "noCopy": "Do not copy, forward, screenshot or upload the image. Not even as proof.",
             "tell": "Call {tel_child}, or go to the police. In danger now, call {tel_emergency}.",
             "words": "You can still note the username, the link and the date in words."
+          },
+          "labels": {
+            "noCopy": "Do not copy it",
+            "tell": "Call {tel_child} or the police",
+            "words": "Note it in words"
           }
         },
         "rule": {
@@ -71,7 +87,7 @@
         "stop": {
           "title": "About StopNCII",
           "items": {
-            "who": "It is for people {safetyAdultAge} or over, in images taken at {safetyAdultAge} or over.",
+            "who": "It is for people aged {safetyAdultAge} or over, in images taken when they were {safetyAdultAge} or over.",
             "how": "It makes a digital fingerprint on your phone. The image is not uploaded.",
             "limit": "Only sites that have joined will look for it. It cannot clear the whole internet.",
             "cost": "It is free. It is not an Indian government site."
@@ -109,6 +125,13 @@
           "keep": "Do not delete the chats. Save usernames, numbers, links, dates and screenshots of the threats.",
           "block": "Report the account in the app, then block it.",
           "tell": "Tell one person you trust. You do not have to handle this alone."
+        },
+        "labels": {
+          "pay": "Do not pay",
+          "send": "Do not send more",
+          "keep": "Keep the chats",
+          "block": "Report, then block",
+          "tell": "Tell one person you trust"
         }
       },
       "sections": {
@@ -118,6 +141,11 @@
             "noCopy": "Do not copy, forward, screenshot or upload the image. Not even as proof.",
             "tell": "Call {tel_child}, or go to the police. In danger now, call {tel_emergency}.",
             "words": "You can still note the username, the link and the date in words."
+          },
+          "labels": {
+            "noCopy": "Do not copy it",
+            "tell": "Call {tel_child} or the police",
+            "words": "Note it in words"
           }
         },
         "money": {
@@ -159,6 +187,12 @@
           "app": "Report it inside the app. Say it is fake and uses your face or body.",
           "block": "If it is an intimate image and you are {safetyAdultAge} or over, use StopNCII.",
           "police": "If you choose, report on the cyber crime portal or to the police."
+        },
+        "labels": {
+          "proof": "{safetyAdultAge} or over? Save proof",
+          "app": "Say it is fake",
+          "block": "{safetyAdultAge} or over? Use StopNCII",
+          "police": "Report it, if you choose"
         }
       },
       "sections": {
@@ -168,6 +202,11 @@
             "noCopy": "Do not copy, forward, screenshot or upload the image. Not even as proof.",
             "tell": "Call {tel_child}, or go to the police. In danger now, call {tel_emergency}.",
             "words": "You can still note the username, the link and the date in words."
+          },
+          "labels": {
+            "noCopy": "Do not copy it",
+            "tell": "Call {tel_child} or the police",
+            "words": "Note it in words"
           }
         },
         "rule": {

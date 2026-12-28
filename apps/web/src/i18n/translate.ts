@@ -12,7 +12,7 @@ export interface T {
   keys(path?: string): string[];
 }
 
-function at(messages: Messages, path: string): string | Messages | undefined {
+export function at(messages: Messages, path: string): string | Messages | undefined {
   return path
     .split('.')
     .reduce<string | Messages | undefined>(

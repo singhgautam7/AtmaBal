@@ -82,6 +82,21 @@
   --ease-rise: cubic-bezier(0.2, 0, 0, 1);
   --dur-rise: 260ms;
   --hover-brightness: 0.97;
+
+  /* Pictures (v3) */
+  --art-ground: #f5e6db; /* picture tile */
+  --art-ground-calm: #e1ecec; /* picture tile, calm pages */
+  --art-skin-1: #dba67c; /* skin, light */
+  --art-skin-2: #b97c55; /* skin, medium */
+  --art-skin-3: #8c583a; /* skin, deep */
+  --art-hair: #33261f; /* hair and dark parts */
+  --art-cloth: #d9a441; /* cloth, yellow */
+  --art-sheet: #fffdf8; /* paper */
+  --art-rule: #cbbca8; /* lines on paper */
+  --art-uniform: #a98f62; /* uniform, wood, metal */
+  --art-blood: #a5433c; /* blood */
+  --art-accent-soft: #f1d3bf; /* light part of --accent */
+  --art-teal-soft: #a9c8cd; /* light part of --teal */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -119,6 +134,19 @@
     --shadow-help: 0 4px 16px rgba(0, 0, 0, 0.24);
     --shadow-sheet: 0 -6px 24px rgba(0, 0, 0, 0.18);
     --hover-brightness: 1.08;
+    --art-ground: #47342a; /* picture tile */
+    --art-ground-calm: #26444a; /* picture tile, calm pages */
+    --art-skin-1: #dba67c; /* skin, light */
+    --art-skin-2: #bd8059; /* skin, medium */
+    --art-skin-3: #93603f; /* skin, deep */
+    --art-hair: #15100d; /* hair and dark parts */
+    --art-cloth: #d9ab54; /* cloth, yellow */
+    --art-sheet: #efe4d6; /* paper */
+    --art-rule: #b3a28e; /* lines on paper */
+    --art-uniform: #b89d6e; /* uniform, wood, metal */
+    --art-blood: #c4655c; /* blood */
+    --art-accent-soft: #7a5040; /* light part of --accent */
+    --art-teal-soft: #4d7f88; /* light part of --teal */
   }
 }
 
@@ -157,4 +185,17 @@
   --shadow-help: 0 4px 16px rgba(0, 0, 0, 0.24);
   --shadow-sheet: 0 -6px 24px rgba(0, 0, 0, 0.18);
   --hover-brightness: 1.08;
+  --art-ground: #47342a; /* picture tile */
+  --art-ground-calm: #26444a; /* picture tile, calm pages */
+  --art-skin-1: #dba67c; /* skin, light */
+  --art-skin-2: #bd8059; /* skin, medium */
+  --art-skin-3: #93603f; /* skin, deep */
+  --art-hair: #15100d; /* hair and dark parts */
+  --art-cloth: #d9ab54; /* cloth, yellow */
+  --art-sheet: #efe4d6; /* paper */
+  --art-rule: #b3a28e; /* lines on paper */
+  --art-uniform: #b89d6e; /* uniform, wood, metal */
+  --art-blood: #c4655c; /* blood */
+  --art-accent-soft: #7a5040; /* light part of --accent */
+  --art-teal-soft: #4d7f88; /* light part of --teal */
 }

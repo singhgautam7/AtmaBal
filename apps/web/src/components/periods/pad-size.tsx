@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { Card } from '@/components/ui/card';
 import { useT } from '@/i18n/client';
-import { cn } from '@/lib/cn';
 import { Segmented } from './segmented';
 
 const SIZES = ['regular', 'large', 'xl', 'xxl'] as const;
@@ -18,6 +17,7 @@ export function PadSize() {
   const [flow, setFlow] = useState<(typeof FLOWS)[number]>('medium');
   const [wear, setWear] = useState<(typeof WEAR)[number]>('day');
   const pick = Math.min(3, FLOWS.indexOf(flow) + (wear === 'night' ? 1 : 0));
+  const width = WIDTH[pick]!;
 
   return (
     <Card as="section" variant="strong" className="flex flex-col gap-4">
@@ -40,31 +40,21 @@ export function PadSize() {
           options={WEAR.map((id) => ({ id, text: t(`size.wear.${id}`) }))}
         />
       </div>
-      <p aria-live="polite" className="rounded-md bg-teal-soft p-3.5">
-        {t('size.startWith')}
-        <span key={pick} className="rise block font-display text-[28px] font-semibold leading-tight">
-          {t(`size.sizes.${SIZES[pick]}`)}
-        </span>
-      </p>
-      <ul className="flex flex-col gap-3">
-        {SIZES.map((size, i) => (
-          <li key={size} className="flex flex-col gap-1">
-            <span className="font-bold">{t(`size.sizes.${size}`)}</span>
-            <svg aria-hidden viewBox="0 0 314 44" className="block h-auto w-full max-w-[420px]">
-              <rect x="127" y="1.5" width="60" height="41" rx="8" strokeWidth="2" className="fill-teal-soft stroke-teal" />
-              <rect
-                x={157 - WIDTH[i]! / 2}
-                y="6"
-                width={WIDTH[i]}
-                height="32"
-                rx="16"
-                strokeWidth="2"
-                className={cn('stroke-teal', i === pick ? 'fill-teal' : 'fill-teal-soft')}
-              />
-            </svg>
-          </li>
-        ))}
-      </ul>
+      <div aria-live="polite" className="flex flex-col gap-2 rounded-md bg-teal-soft p-3.5">
+        <p>
+          {t('size.startWith')}
+          <span key={pick} className="rise block font-display text-[28px] font-semibold leading-tight">
+            {t(`size.sizes.${SIZES[pick]}`)}
+          </span>
+        </p>
+        <svg aria-hidden viewBox="0 0 314 44" className="mx-auto block h-auto w-full max-w-[420px]">
+          <rect x="127" y="1.5" width="60" height="41" rx="8" strokeWidth="2" className="fill-surface stroke-line-control" />
+          <rect x={157 - width / 2} y="6" width={width} height="32" rx="16" strokeWidth="2" className="fill-surface stroke-line-control" />
+          <path d={`M${157 - width / 2 + 24} 18h${width - 48}M${157 - width / 2 + 24} 26h${width - 48}`} strokeWidth="2.5" strokeLinecap="round" className="stroke-teal" opacity="0.4" />
+        </svg>
+      </div>
+      {/* "Go up a size" needs the order. */}
+      <p className="font-semibold">{SIZES.map((size) => t(`size.sizes.${size}`)).join(' · ')}</p>
       <p>{t('size.guideNote')}</p>
       <p className="text-ink-soft">{t('size.note')}</p>
       <p className="text-[15px] text-ink-faint">{t('size.drawingNote')}</p>

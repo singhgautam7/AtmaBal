@@ -1,0 +1,56 @@
+/*
+ * The six teaching animations, from specs/design/atma-bal-v3-visual-handoff/motion.
+ * Each plays once, under `.play` (ui/play-once.tsx), and ends on the still picture.
+ * Without JavaScript, with less motion and in print, only the still picture shows.
+ */
+.mo {
+  transform-box: view-box;
+}
+.arc {
+  transform-origin: 16px 16px;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .play .pad-b{animation:padb 3.4s cubic-bezier(.33,1,.68,1) both;transform-origin:48px 52px}
+  .play .pad-s{animation:pads 3.4s cubic-bezier(.33,1,.68,1) both;transform-origin:48px 30px}
+  .play .pad-f{animation:padf 3.4s cubic-bezier(.33,1,.68,1) both;transform-origin:48px 52px}
+  .play .fold-l{animation:foldl 3.2s cubic-bezier(.2,0,0,1) both;transform-origin:37px 48px}
+  .play .fold-r{animation:foldr 3.2s cubic-bezier(.2,0,0,1) both;transform-origin:59px 48px}
+  .play .fold-a{animation:folda 3.2s linear both}
+  .play .ftb-s{animation:ftbs 1.6s .4s cubic-bezier(.2,0,0,1) both;transform-origin:48px 32px}
+  .play .ftb-h{animation:ftbh 1.6s .4s cubic-bezier(.2,0,0,1) both}
+  .play .fir-say{animation:pop .5s .1s cubic-bezier(.2,0,0,1) both;transform-origin:54px 42px}
+  .play .fir-l{animation:draw .2s linear both;transform-origin:23px 40px}
+  .play .fir-l0{animation-delay:.8s}
+  .play .fir-l1{animation-delay:1s}
+  .play .fir-l2{animation-delay:1.2s}
+  .play .fir-l3{animation-delay:1.4s}
+  .play .fir-l4{animation-delay:1.6s}
+  .play .fir-l5{animation-delay:1.8s}
+  .play .fir-w{animation:pen 1.2s .8s linear both}
+  .play .fir-t{animation:pop .5s 2.2s cubic-bezier(.2,0,0,1) both;transform-origin:66px 20px}
+  .play .fir-c{animation:copy .9s 2.9s cubic-bezier(.2,0,0,1) both}
+  .play .stop{animation:stop .5s cubic-bezier(.2,0,0,1) both}
+  .play .stop2{animation-delay:1.3s}
+  .play .stop3{animation-delay:2.6s}
+  .play .join{animation:join .8s .5s linear both;transform-origin:50% 0}
+  .play .join2{animation-delay:1.8s}
+  .play .arc{animation:arc 1.6s .4s linear both;transform-origin:16px 16px}
+  .play .arc2{animation-delay:2s}
+}
+
+@keyframes padb{0%,14%{opacity:1;transform:translateY(-12px)}46%{opacity:1;transform:translateY(-12px) scaleX(1)}58%{opacity:1;transform:translateY(-12px) scaleX(0)}59%,100%{opacity:0;transform:translateY(-12px) scaleX(0)}}
+@keyframes pads{0%,14%{transform:none;opacity:1}40%{transform:translate(22px,-8px) rotate(38deg);opacity:1}48%,100%{transform:translate(30px,-6px) rotate(48deg);opacity:0}}
+@keyframes padf{0%,58%{opacity:0;transform:translateY(-12px) scaleX(0)}59%{opacity:1;transform:translateY(-12px) scaleX(0)}72%{opacity:1;transform:translateY(-12px)}100%{opacity:1;transform:none}}
+@keyframes foldl{0%,16%{opacity:1;transform:none}48%{opacity:1;transform:scaleX(-.96)}56%,100%{opacity:0;transform:scaleX(-.96)}}
+@keyframes foldr{0%,42%{opacity:1;transform:none}74%{opacity:1;transform:scaleX(-.96)}84%,100%{opacity:0;transform:scaleX(-.96)}}
+@keyframes folda{0%,82%{opacity:0}100%{opacity:1}}
+@keyframes ftbs{from{transform:scaleY(0)}to{transform:none}}
+@keyframes ftbh{from{transform:translateY(-32px)}to{transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes draw{from{transform:scaleX(0)}to{transform:none}}
+@keyframes pen{0%{transform:translate(-20px,-30px)}16%{transform:translate(9px,-30px)}18%{transform:translate(-20px,-24px)}34%{transform:translate(9px,-24px)}36%{transform:translate(-20px,-17px)}66%{transform:translate(9px,-8px)}68%{transform:translate(-20px,-3px)}100%{transform:none}}
+@keyframes copy{from{opacity:0;transform:translate(-9px,-8px)}to{opacity:1;transform:none}}
+@keyframes stop{from{opacity:.3;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes join{from{transform:scaleY(0)}to{transform:none}}
+@keyframes arc{from{transform:rotate(0)}}

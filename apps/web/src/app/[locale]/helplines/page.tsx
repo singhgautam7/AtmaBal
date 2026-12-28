@@ -20,7 +20,7 @@ export default async function HelplinesPage({ params }: Props) {
   const t = i18n.t('helplines');
   return (
     <PageShell i18n={i18n} page="helplines" client={NS}>
-      <div className="flex max-w-[700px] flex-col gap-4 text-[17px]">
+      <div className="flex flex-col gap-4 text-[17px]">
         <h1 className="title-page">{t('title')}</h1>
         <p>{t('intro')}</p>
         <p className="font-semibold">{t('emergency')}</p>

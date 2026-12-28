@@ -1,3 +1,4 @@
+import type { ArtName } from '@/components/art/pictures';
 import type { Action } from './guides/types';
 
 /**
@@ -18,6 +19,14 @@ export interface OfficialSite {
   /** Keys of SOURCES. */
   sources: string[];
   stepsCheckedOn: string;
+  /** Picture on the hub. */
+  art: ArtName;
+  /** Picture of each step, by step key. */
+  stepArt: Record<string, ArtName>;
+  /** Steps that show only the label, where the label exists. */
+  hideText?: string[];
+  /** The site's own button names, exactly as the English steps write them. */
+  buttons: string[];
   /** Show the "under 18 in the picture" warning. */
   images?: boolean;
 }
@@ -27,6 +36,17 @@ const stepsCheckedOn = '2026-12-26';
 export const OFFICIAL_SITES: Record<OfficialId, OfficialSite> = {
   cybercrime: {
     id: 'cybercrime',
+    art: 'open-site',
+    stepArt: {
+      open: 'open-site',
+      read: 'read-notice',
+      register: 'phone-code',
+      fill: 'fill-form',
+      save: 'save-number',
+      track: 'track-later',
+    },
+    hideText: ['fill'],
+    buttons: ['Register a Complaint', 'Track your Complaint', 'Acknowledgement No.', 'Get OTP'],
     url: 'https://cybercrime.gov.in/',
     extraUrls: {
       track: 'https://cybercrime.gov.in/check-status',
@@ -47,6 +67,15 @@ export const OFFICIAL_SITES: Record<OfficialId, OfficialSite> = {
   },
   stopncii: {
     id: 'stopncii',
+    art: 'block-copies',
+    stepArt: {
+      open: 'open-site',
+      agree: 'press-agree',
+      choose: 'choose-file',
+      save: 'case-and-key',
+      check: 'track-later',
+    },
+    buttons: ['Create Your Case', 'Agree', 'Check Case Status', 'Withdraw'],
     url: 'https://stopncii.org/',
     extraUrls: { create: 'https://stopncii.org/create-your-case/' },
     related: ['photos', 'incident-log'],
@@ -62,6 +91,10 @@ export const OFFICIAL_SITES: Record<OfficialId, OfficialSite> = {
   },
   takeitdown: {
     id: 'takeitdown',
+    art: 'choose-file',
+    stepArt: { open: 'open-site', answer: 'answer-questions', choose: 'choose-file', after: 'do-not-share' },
+    hideText: ['answer'],
+    buttons: ['Get Started'],
     url: 'https://takeitdown.ncmec.org/',
     extraUrls: {},
     related: ['under18', 'photos'],
@@ -76,6 +109,15 @@ export const OFFICIAL_SITES: Record<OfficialId, OfficialSite> = {
   },
   shebox: {
     id: 'shebox',
+    art: 'work-group',
+    stepArt: {
+      banner: 'close-banner',
+      start: 'press-button',
+      fill: 'fill-form',
+      otp: 'phone-code',
+      save: 'save-number',
+    },
+    buttons: ['Register Your Complaint', 'Proceed', 'Next'],
     url: 'https://shebox.wcd.gov.in/',
     extraUrls: {},
     related: ['work', 'complaint-letter', 'incident-log'],
@@ -89,6 +131,9 @@ export const OFFICIAL_SITES: Record<OfficialId, OfficialSite> = {
   },
   ncw: {
     id: 'ncw',
+    art: 'written-complaint',
+    stepArt: { open: 'open-site', you: 'fill-form', other: 'notebook', picture: 'picture-box', save: 'save-number' },
+    buttons: ['Not-Mentioned', 'Complaint Status'],
     url: 'https://ncwapps.nic.in/onlinecomplaintsv2/frmPubRegistration.aspx',
     extraUrls: {},
     related: ['complaint-letter', 'incident-log'],
@@ -116,3 +161,7 @@ export const PLATFORM_LINKS: { id: string; url: string; source: string }[] = [
   { id: 'snapchat', source: 'officialSnapchat', url: 'https://help.snapchat.com/hc/en-us/articles/7012399221652-How-do-I-report-abuse-illegal-content-or-other-violations-on-Snapchat' },
   { id: 'google', source: 'officialGoogle', url: 'https://support.google.com/websearch/answer/16305143' },
 ];
+
+/** `text` cut at the button names: the odd parts are the names. */
+export const splitNames = (text: string, names: string[]) =>
+  text.split(new RegExp(`(${names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`));

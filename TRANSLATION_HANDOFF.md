@@ -27,6 +27,36 @@ Translate the new or changed lines, run the check, then stamp the language from 
 bun -e 'import fs from "node:fs"; import os from "node:os"; import path from "node:path"; const { check } = await import(process.cwd() + "/scripts/i18n-check.ts"); const t = fs.mkdtempSync(path.join(os.tmpdir(), "i18n-")); fs.cpSync("locales", t, { recursive: true }); const codes = ["en","hi","bn","mr","te","ta","gu","kn","ml","pa","or","as","ur"]; fs.writeFileSync(path.join(t, "languages.json"), JSON.stringify(codes.map((code) => ({ code, ready: true })))); const { errors } = check(t); const stamp = errors.filter((e) => e.includes("English changed")); console.log(errors.filter((e) => !stamp.includes(e)).join("\n")); console.log("real errors:", errors.length - stamp.length, "| not stamped:", stamp.length);'
 ```
 
+## v3 labels
+
+New short words: picture labels, "Add to your phone" and slow loading. A language without them stays valid (a warning, never English on a translated page).
+
+List what a language is missing, from `apps/web`: `bun scripts/i18n-check.ts --labels <code>`. All paths are in `apps/web/locales/<code>/`:
+
+- `labels` objects beside `items` in guide files, `stepLabels` beside `steps` in `tools.json` and `official.json`
+- `common.json`: `guide.playAgain`, `close`, `install.*`, `slow.*`
+- `rights.json`: `guides.fir-refused.now.large`
+- `official.json`: `shared.under18Label`
+
+Rules: labels are 2 to 5 words, with no change of meaning. Translate all labels of one list or none of them. Keep every `{placeholder}`. In `official.json` and `install.*`, button names in quotes stay in English, as the site or phone shows them. "Add to your phone" appears only when `close` and every `install` line are there.
+
+Then run `bun run i18n:check` and `bun scripts/i18n-check.ts --stamp <code>`.
+
+New keys in English since v2, 177 in all (`a.{x,y}` means `a.x` and `a.y`):
+
+- `body.json` (9): `guides.hpv.sections.before.labels.{eat,wait,tell}` `guides.low-cost-pads.sections.find.labels.{app,map,ask}` `guides.see-doctor.sections.happens.labels.{ask,exam,stop}`
+- `calm.json` (11): `guides.sleep.now.labels.{sleepy,phone,room,breathe}` `guides.after-fright.now.labels.{safe,breathe,person,choice}` `guides.overwhelmed.now.labels.{breathe,one,say}`
+- `common.json` (21): `guide.playAgain` `close` `install.{row,warning,button,done,inApp,copy,iphone,android,share,toHome,add,menu,chromeAdd,confirm,samsungMenu,samsungAdd,samsungHome,firefoxAdd}` `slow.still`
+- `helping.json` (2): `guides.main.now.labels.{call,self}`
+- `official.json` (26): `shared.under18Label` `sites.cybercrime.stepLabels.{open,read,register,fill,save,track}` `sites.stopncii.stepLabels.{open,agree,choose,save,check}` `sites.takeitdown.stepLabels.{open,answer,choose,after}` `sites.shebox.stepLabels.{banner,start,fill,otp,save}` `sites.ncw.stepLabels.{open,you,other,picture,save}`
+- `periods.json` (28): `first.parentGuide.labels.{talk,pads,say}` `guides.first.now.labels.{pad,tell,date}` `guides.clean.now.labels.{hands,change,wipe,wash}` `guides.irregular.now.labels.{write,gaps,show}` `guides.before.now.labels.{sleep,move,note}` `guides.active.now.labels.{start,change,water}` `guides.pain.now.labels.{heat,bath,rub,move,rest}` `guides.noPad.now.labels.{use,outside,ask,change}`
+- `photos.json` (25): `guides.hub.sections.kids.labels.{noCopy,tell,words}` `guides.shared.now.labels.{proof,app,block,police}` `guides.shared.sections.kids.labels.{noCopy,tell,words}` `guides.threat.now.labels.{pay,send,keep,block,tell}` `guides.threat.sections.kids.labels.{noCopy,tell,words}` `guides.fake.now.labels.{proof,app,block,police}` `guides.fake.sections.kids.labels.{noCopy,tell,words}`
+- `rights.json` (5): `guides.fir-refused.now.labels.say` `guides.fir-refused.now.large` `guides.fir-refused.sections.refused.labels.{sp,magistrate,help}`
+- `tools.json` (14): `how.fir.stepLabels.{tell,woman,read,copy}` `how.exam.stepLabels.{go,consent,samples,early,support}` `how.osc.stepLabels.{walk,listen,choose,shelter,cost}`
+- `travel.json` (7): `guides.main.now.labels.{call,people,rail}` `guides.main.sections.before.labels.{tell,battery,paper,offline}`
+- `under18.json` (12): `guides.hub.now.labels.{safe,talk,adult}` `guides.someone-hurt-me.now.labels.{safe,call,tell,police}` `guides.online.now.labels.{send,meet,save,tell,danger}`
+- `work.json` (17): `guides.harassment.sections.where.labels.{internal,local,home,shebox}` `guides.harassment.sections.how.labels.{write,time,extend,inquiry,settle}` `guides.periodLeave.sections.karnataka.labels.{who,where,much,certificate,govt}` `guides.periodLeave.sections.ask.labels.{hr,labour,aid}`
+
 ## Rules for any later change
 
 You may write only inside `apps/web/locales/<code>/` for the 12 languages above. Do not change code, English files, data files, config, `glossary.json` or `languages.json`. Do not commit or push. Read only `locales/` and this file. If a language already has good translations, leave them alone.

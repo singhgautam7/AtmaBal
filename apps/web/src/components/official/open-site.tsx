@@ -5,7 +5,7 @@ import { Button, buttonClass } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { CopyButton } from '@/components/ui/copy-button';
 import { ExternalLink } from '@/components/ui/external-link';
-import { Fold } from '@/components/ui/fold';
+import { IconExt } from '@/components/icons';
 import { useT } from '@/i18n/client';
 
 function subscribe(change: () => void) {
@@ -47,19 +47,22 @@ export function OpenSite({ url, calls, fallbacks }: { url: string; calls: ReactN
           {calls}
         </Card>
       )}
-      <ExternalLink href={url} onClick={() => setClicked(true)} className={buttonClass('primary', 'min-h-14')}>
-        {t('shared.open')}
-      </ExternalLink>
-      <p className="text-ink-soft">{t('shared.opens')}</p>
-      <div className="flex flex-wrap items-center gap-2">
-        <p className="min-w-0 flex-1 basis-56 break-all">
-          <span className="sr-only">{t('shared.address')}: </span>
-          <bdi dir="ltr">{url}</bdi>
-        </p>
-        <CopyButton value={url} className="rounded-pill border-[1.5px] border-line-control px-4 font-semibold">
-          {t('shared.copyAddress')}
-        </CopyButton>
-      </div>
+      <Card variant="strong" className="flex flex-col gap-3">
+        <ExternalLink href={url} onClick={() => setClicked(true)} className={buttonClass('primary', 'min-h-14 gap-2')}>
+          {t('shared.open')}
+          <IconExt size={18} />
+        </ExternalLink>
+        <p className="text-[15px] text-ink-soft">{t('shared.opens')}</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="min-w-0 flex-1 basis-40 break-all font-semibold">
+            <span className="sr-only">{t('shared.address')}: </span>
+            <bdi dir="ltr">{url.replace(/^https:\/\/|\/$/g, '')}</bdi>
+          </p>
+          <CopyButton value={url} className="rounded-pill border-[1.5px] border-line-control px-4 font-semibold">
+            {t('shared.copyAddress')}
+          </CopyButton>
+        </div>
+      </Card>
 
       <div aria-live="polite">
         {back === 'ask' && (
@@ -75,19 +78,6 @@ export function OpenSite({ url, calls, fallbacks }: { url: string; calls: ReactN
         {back === 'yes' && <p className="rise">{t('shared.backYesNote')}</p>}
         {back === 'failed' && <div className="rise">{fallbacks}</div>}
       </div>
-
-      <Card variant="strong" className="py-0.5">
-        <Fold title={t('shared.troubleTitle')}>
-          <p>{t('shared.troubleIntro')}</p>
-          <ul className="mt-2 flex list-disc flex-col gap-1.5 ps-5">
-            {t.keys('shared')
-              .filter((k) => /^try[A-Z]/.test(k))
-              .map((k) => (
-                <li key={k}>{t(`shared.${k}`)}</li>
-              ))}
-          </ul>
-        </Fold>
-      </Card>
     </div>
   );
 }

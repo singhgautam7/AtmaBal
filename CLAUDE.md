@@ -130,7 +130,7 @@ design tokens so a later reconciliation with ``design-assets/`` is cheap.
 
 ## How to work
 
-- Read `specs/v2-plan.md` for what is built and `specs/non-goals.md` for the
+- Read `specs/v2-plan.md` and `specs/v3-plan.md` for what is built and `specs/non-goals.md` for the
   guardrails, before proposing an implementation plan.
 - Propose the plan and folder structure first; wait for confirmation before
   generating the full app.

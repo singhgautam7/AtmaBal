@@ -34,6 +34,11 @@
             "eat": "Eat something first. Do not go on an empty stomach.",
             "wait": "Stay for {bodyHpvWait} minutes after the dose.",
             "tell": "Tell the staff if you are ill, pregnant, allergic to yeast, have reacted to a vaccine before, or have had an HPV vaccine."
+          },
+          "labels": {
+            "eat": "Eat something first",
+            "wait": "Stay {bodyHpvWait} minutes after",
+            "tell": "Tell the staff about your health"
           }
         },
         "effects": {
@@ -131,7 +136,7 @@
       }
     },
     "low-cost-pads": {
-      "title": "Low cost pads",
+      "title": "Low-cost pads",
       "card": "₹{bodyPadPrice} a pad at Jan Aushadhi Kendras",
       "answer": "Jan Aushadhi Kendras sell Suvidha sanitary pads at ₹{bodyPadPrice} a pad.",
       "sections": {
@@ -145,6 +150,11 @@
             "app": "Use the official Jan Aushadhi Sugam app to find a Kendra near you.",
             "map": "Our Near me page shows pharmacies. Not all of them are Jan Aushadhi Kendras.",
             "ask": "At the shop, ask for Suvidha sanitary napkins."
+          },
+          "labels": {
+            "app": "Use the official app",
+            "map": "Look near you",
+            "ask": "Ask for Suvidha napkins"
           }
         }
       }
@@ -160,6 +170,11 @@
             "ask": "The doctor may ask about your periods, pain and health.",
             "exam": "They may suggest an examination or a test. Ask what it is for first.",
             "stop": "You can ask them to stop at any time."
+          },
+          "labels": {
+            "ask": "You may be asked questions",
+            "exam": "Ask what it is for",
+            "stop": "You can say stop"
           }
         },
         "rights": {

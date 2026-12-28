@@ -4,6 +4,7 @@ import path from 'node:path';
 import { expect, test } from 'vitest';
 import { check, icuError, placeholders, stamp, typedFact } from '../../scripts/i18n-check';
 import { scan, findHardcodedText } from '../../scripts/hardcoded-text';
+import { isOptional } from '../../src/i18n/optional';
 
 const meta = { kind: 'ui', complete: true, reviewed: false };
 function fixture(en: object, hi: object) {
@@ -37,6 +38,18 @@ test('finds missing, extra, empty, broken and changed text', () => {
   expect(check(root).errors).toEqual(['hi/a.json: bye: empty']);
   write('en/a.json', { _meta: meta, hi: 'Hi {name}', bye: 'Bye', n: '{n, plural, one {# day} other {# days}}' });
   expect(check(root).errors.join()).toContain('hi: English changed since translation');
+});
+
+test('an optional label may be missing, but is checked when there', () => {
+  const { root, write } = fixture({ x: 'Hi', labels: { x: 'Say {name}' } }, { x: 'नमस्ते' });
+  stamp(root, 'hi');
+  expect(check(root)).toEqual({ errors: [], warnings: ['hi/a.json: label missing (1)'] });
+  expect(check(root, 'hi').warnings).toEqual(['hi/a.json: label missing labels.x']);
+  write('hi/a.json', { _meta: meta, x: 'नमस्ते', labels: { x: 'बोलें' } });
+  expect(check(root).errors).toEqual(['hi/a.json: labels.x: placeholders differ from English']);
+  // The older labels of the methodology page are not optional.
+  expect(isOptional('about', 'methodology.labels.none')).toBe(false);
+  expect(isOptional('common', 'install.title')).toBe(true);
 });
 
 test('helpers', () => {

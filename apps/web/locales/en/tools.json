@@ -55,7 +55,13 @@
         "area": "If they say it happened in another area, they must still record it. This is often called a Zero FIR."
       },
       "note": "You can take a trusted person. You can file when you are ready.",
-      "law": "Bharatiya Nagarik Suraksha Sanhita: section {safetyBnssFir} on recording and section {safetyBnssCopy} on the free copy. For rape, stalking and some other offences, a woman with a disability can have it recorded at home or a place she chooses."
+      "law": "Bharatiya Nagarik Suraksha Sanhita: section {safetyBnssFir} on recording and section {safetyBnssCopy} on the free copy. For rape, stalking and some other offences, a woman with a disability can have it recorded at home or a place she chooses.",
+      "stepLabels": {
+        "tell": "Say what happened",
+        "woman": "The officer writes it",
+        "read": "Check, then sign",
+        "copy": "Take your free copy"
+      }
     },
     "exam": {
       "title": "A medical examination",
@@ -68,7 +74,14 @@
         "support": "You can ask a trusted person or support worker to be with you."
       },
       "note": "You decide how much happens. You can take treatment and refuse evidence collection, or change your mind.",
-      "law": "Section {legalBnssTreat} of the Bharatiya Nagarik Suraksha Sanhita is the duty to treat, for all hospitals. Section {legalBnssExam} is the rape examination. The Health Ministry guidelines cover consent."
+      "law": "Section {legalBnssTreat} of the Bharatiya Nagarik Suraksha Sanhita is the duty to treat, for all hospitals. Section {legalBnssExam} is the rape examination. The Health Ministry guidelines cover consent.",
+      "stepLabels": {
+        "go": "Go to any hospital",
+        "consent": "You say yes or no",
+        "samples": "Samples only if you agree",
+        "early": "Try not to wash first",
+        "support": "Bring someone you trust"
+      }
     },
     "osc": {
       "title": "A One Stop Centre",
@@ -81,7 +94,14 @@
         "cost": "Legal aid for women is free by law. Ask the centre if anything costs money."
       },
       "note": "You can simply ask questions and decide later.",
-      "law": "A government scheme of the Ministry of Women and Child Development, not a law section."
+      "law": "A government scheme of the Ministry of Women and Child Development, not a law section.",
+      "stepLabels": {
+        "walk": "No FIR needed",
+        "listen": "Someone listens",
+        "choose": "Pick the help you want",
+        "shelter": "You may be able to stay",
+        "cost": "Ask about cost"
+      }
     }
   },
   "complaint": {

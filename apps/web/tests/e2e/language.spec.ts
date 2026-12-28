@@ -50,10 +50,12 @@ for (const { code, nativeName, direction } of others) {
   });
 }
 
-test('the language list: every language opens, and the choice is kept', async ({ page }) => {
+test('the language list: every language opens, and the choice is kept', async ({ page, isMobile }) => {
   await page.goto('/en/helplines/');
-  await page.locator('details[data-menu]:visible summary').last().click();
-  const menu = page.locator('details[data-menu][open]');
+  const c = text('common');
+  if (isMobile) await page.getByRole('button', { name: c.header.openMenu }).click();
+  const menu = page.locator('header details:visible', { hasText: 'தமிழ்' }).last();
+  await menu.locator('summary').click();
   await expect(menu.getByRole('link')).toHaveCount(languages.length);
   await menu.getByRole('link', { name: 'தமிழ்' }).click();
   await expect(page).toHaveURL(/\/ta\/helplines\/$/);

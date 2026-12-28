@@ -1,3 +1,5 @@
+import { saveFile } from '@/lib/save-file';
+
 /** Draws a plain card on a canvas and downloads it. Loaded only when asked for. */
 export interface ImageCard {
   title: string;
@@ -60,10 +62,6 @@ export function saveImage({ title, answer, list, site }: ImageCard): void {
 
   canvas.toBlob((blob) => {
     if (!blob) return;
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'card.png'; // neutral file name on a shared phone
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    saveFile(blob, 'card.png'); // neutral file name on a shared phone
   });
 }

@@ -10,6 +10,11 @@ export const rootMetadata: Metadata = {
   title: meta('neutral.title'),
   description: meta('neutral.description'),
   manifest: '/manifest.webmanifest',
+  // Added to her phone: the neutral brand name under the flame, opened without browser bars.
+  appleWebApp: { capable: true, title: meta('brand') },
+  icons: { apple: '/icons/apple-touch-icon.png' },
+  // Older iPhones only read Apple's own name for this.
+  other: { 'apple-mobile-web-app-capable': 'yes' },
   openGraph: {
     type: 'website',
     siteName: meta('brand'),
@@ -26,6 +31,7 @@ export const rootMetadata: Metadata = {
 export const rootViewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
   themeColor: PAPER.light,
 };
 

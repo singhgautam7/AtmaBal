@@ -8,7 +8,16 @@ import { useT } from '@/i18n/client';
 import { assess } from '@/lib/self-check';
 
 /** One question per step. A "get care" answer ends it at once. In memory only. */
-export function SelfCheckSteps({ locale, links }: { locale: string; links: ReactNode }) {
+export function SelfCheckSteps({
+  locale,
+  links,
+  art,
+}: {
+  locale: string;
+  links: ReactNode;
+  /** A finished picture for each question and each result, from the server. */
+  art: Record<string, ReactNode>;
+}) {
   const t = useT('periods');
   const c = useT('common');
   const questions = t.keys('check.questions');
@@ -34,13 +43,20 @@ export function SelfCheckSteps({ locale, links }: { locale: string; links: React
   );
 
   if (!done) {
-    const at = `check.questions.${questions[given.length]}`;
+    const question = questions[given.length]!;
+    const at = `check.questions.${question}`;
     return (
       <div key={given.length} className="rise flex flex-col gap-3">
-        <p className="text-ink-soft">{t('check.step', { step: given.length + 1, total: questions.length })}</p>
-        <h2 ref={heading} tabIndex={-1} className="title-section">
-          {t(`${at}.q`)}
-        </h2>
+        {given.length === 0 && <p className="text-[19px]">{t('check.intro')}</p>}
+        <div className="flex items-center gap-3.5 lg:gap-5">
+          {art[question]}
+          <div className="flex min-w-0 flex-1 flex-col">
+            <p className="text-ink-soft">{t('check.step', { step: given.length + 1, total: questions.length })}</p>
+            <h2 ref={heading} tabIndex={-1} className="title-section">
+              {t(`${at}.q`)}
+            </h2>
+          </div>
+        </div>
         {t.keys(`${at}.a`).map((a) => (
           <Button
             key={`${given.length}-${a}`}
@@ -59,9 +75,12 @@ export function SelfCheckSteps({ locale, links }: { locale: string; links: React
   return (
     <div key="result" className="rise flex flex-col gap-4">
       <Card variant={level === 'care' ? 'emergency' : level === 'doctor' ? 'outlined' : 'calm'} className="flex flex-col gap-3">
-        <h2 ref={heading} tabIndex={-1} className="title-card">
-          {t(`check.results.${level}.title`)}
-        </h2>
+        <div className="flex items-center gap-3.5">
+          {art[level]}
+          <h2 ref={heading} tabIndex={-1} className="title-card min-w-0 flex-1">
+            {t(`check.results.${level}.title`)}
+          </h2>
+        </div>
         <p className="text-[17px]">{t(`check.results.${level}.body`)}</p>
         {level === 'care' && (
           <>

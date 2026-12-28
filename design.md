@@ -4,15 +4,18 @@
 > alive and trustworthy. Modern design is necessary but it is the *copyable*
 > part — do not let polish paper over the interpretation rules below.
 
-## v2 comes first
+## v3 comes first, then v2
 
-The v2 handoff in `specs/design/atma-bal-v2-handoff/` (`HANDOFF.md`, `COPY.md`,
-screenshots, motion files) is the source of truth for look, words and motion.
-Where the older sections below differ, the handoff wins. In short:
+The v3 handoff in `specs/design/atma-bal-v3-visual-handoff/` (pictures, shorter
+pages) comes first. Where it says nothing, the v2 handoff in
+`specs/design/atma-bal-v2-handoff/` (`HANDOFF.md`, `COPY.md`, screenshots, motion
+files) is the source of truth for look, words and motion. Safety rules in
+`CLAUDE.md` win over both (`specs/v3-decisions.md`). Where the older sections
+below differ, the handoffs win. In short:
 
 - Tokens: `apps/web/src/styles/tokens.css`, light and dark. No raw colours in components.
 - Home leads with "What do you need right now?". The crime page is "View crime stats", not the lead, and opens on "Before you look".
-- One header everywhere. Phones: menu, search, theme and language icons. Desktop: one floating pill with the four pages, a separator, then Search and Theme as icons, and the language. Light is the default theme, whatever the device uses. Get help now always (except on "I feel unsafe").
+- One header everywhere. Phones: a 63 px row that stays on top with menu, flame, name and a dark "Get help now" pill; language, search and theme are in the menu. Malayalam, Telugu, Tamil and Kannada leave the name out. Desktop: one floating row with the name, the navigation pill (four pages, search, theme, globe and language) and the same pill at the end. No floating corner button. No pill on "I feel unsafe". Light is the default theme, whatever the device uses.
 - "Take a moment" (grounding) is now **Calm**, with a full-screen breathing player.
 - Offences are grouped as "By husband or family" and "All other types", never "public" and "domestic".
 - Health, Calm, Near me and numbers pages have real titles. Sensitive pages keep a neutral title.
@@ -25,8 +28,8 @@ Short, once, never looping, `transform` and `opacity` only. Same feel as Kuber w
 |---|---|
 | Any link is tapped | At once: a line along the top, the tab lit. After 90 ms the page's outline covers the old page until the new one is ready (`layout/nav-loading.tsx`) |
 | City list and calendar (`ui/pop-sheet.tsx`) | Phones: slides up from the bottom, 260 ms, `cubic-bezier(.22,1,.36,1)`. Wide screens: a panel fades in under its button |
-| Page opens, next step in a form, toast, and content that changes after a choice (city, year, filter, phase, size, results, language list, breathing screen) | `.rise`: fade in and up 8 px, 260 ms, `cubic-bezier(0.2, 0, 0, 1)`; a group is staggered by 60 ms with `--i` |
-| Section scrolled to | the same, from 16 px, once (`reveal-on-scroll.tsx`). Never hidden before it moves |
+| Next step in a form, menu, sheet, toast, and content that changes after a choice (city, year, filter, phase, size, results, language list, breathing screen) | `.rise`: fade in and up 8 px, 260 ms, `cubic-bezier(0.2, 0, 0, 1)`. Page text never waits: it is visible on first paint |
+| Six teaching pictures (first pad, no pad, front to back, pad dials, FIR sheet, refused path) | once, when half in view, with "Play again"; no loop, no sound (`styles/motion.css`, `ui/play-once.tsx`). With reduced motion, without JavaScript and in print only the finished still picture shows |
 | Fold opens | height, 260 ms, where the browser supports it |
 | Choice, chip or tile picked | colour only, 150 ms |
 | Theme switch | one 240 ms cross-fade of the page |

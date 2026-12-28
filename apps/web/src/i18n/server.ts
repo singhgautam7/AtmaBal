@@ -4,7 +4,7 @@ import { createTranslator } from 'next-intl';
 import type { Metadata } from 'next';
 import { withDigits } from './dates';
 import { defaultLocale, getLanguage, locales } from './routing';
-import { makeT, type Messages, type T } from './translate';
+import { at, makeT, type Messages, type T } from './translate';
 
 /**
  * Build-time text loader. Pages list the namespaces they need. If any is
@@ -21,6 +21,8 @@ export interface PageI18n {
   /** True when the text is a translation that no person has checked. */
   machine: boolean;
   t(ns: string): T;
+  /** A word already translated in another file, or undefined. Does not count towards completeness. */
+  borrow(ns: string, key: string): string | undefined;
   /** Raw text for client components. Pass only what they use. */
   messages(ns: readonly string[]): Record<string, Messages>;
 }
@@ -67,6 +69,11 @@ export function pageI18n(locale: string, namespaces: readonly string[] = []): Pa
     lang,
     fallback: lang !== locale,
     machine: lang !== defaultLocale && !all.every((ns) => isReviewed(lang, ns)),
+    borrow: (ns, key) => {
+      const data = load(lang, ns);
+      const value = data ? at(data, key) : undefined;
+      return typeof value === 'string' ? value : undefined;
+    },
     t: (ns) => {
       const messages = get(ns);
       const translate = createTranslator({

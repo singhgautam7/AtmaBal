@@ -5,7 +5,7 @@
  * tiles) are never cached.
  */
 const params = new URL(self.location.href).searchParams;
-const CACHE = 'atmabal-v6-' + (params.get('v') || '1');
+const CACHE = 'atmabal-v7-' + (params.get('v') || '1');
 const LANG = /^[a-z]{2,3}$/.test(params.get('lang') || '') ? params.get('lang') : 'en';
 const TIMEOUT_MS = 4000;
 const ASSET = /(?:\/_next\/)?static\/(?:chunks|css|media)\/[^"'\\\s)<>]+/g;
@@ -32,10 +32,20 @@ async function savePage(cache, url) {
 async function precache() {
   const cache = await caches.open(CACHE);
   const list = await (await fetch('/precache.json', { cache: 'no-store' })).json();
+  const page = (p) => `/${LANG}/${p ? p + '/' : ''}`;
+  // "I feel unsafe" comes first, in case the connection drops during the rest.
+  await savePage(cache, page('unsafe')).catch(() => {});
+  // The installed app may be in another language than the first visit: each language saves its own.
+  const files = new Set([
+    ...list.files,
+    '/manifest.webmanifest',
+    `/manifests/${LANG}.webmanifest`,
+    `/search-index/${LANG}.json`,
+  ]);
   // A few at a time, so a weak connection is not swamped. One failure never stops the rest.
   const jobs = [
-    ...list.pages.map((p) => () => savePage(cache, `/${LANG}/${p ? p + '/' : ''}`)),
-    ...[...list.files, '/manifest.webmanifest'].map((f) => () => addOnce(cache, f)),
+    ...list.pages.filter((p) => p !== 'unsafe').map((p) => () => savePage(cache, page(p))),
+    ...[...files].map((f) => () => addOnce(cache, f)),
   ];
   const next = async () => {
     for (let job = jobs.shift(); job; job = jobs.shift()) await job().catch(() => {});

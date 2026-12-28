@@ -24,7 +24,7 @@
     "tryComputer": "If the form breaks on a phone, use a computer.",
     "tryTime": "Try early in the morning or late in the evening.",
     "tryOtp": "If a code does not arrive, wait a minute and ask for it again.",
-    "tryWarning": "If you see a certificate or not private warning, do not enter any details.",
+    "tryWarning": "If you see a certificate or “not private” warning, do not enter any details.",
     "offlineTitle": "You are offline",
     "offlineBody": "The website needs the internet. Calls still work.",
     "backTitle": "Did it work?",
@@ -37,7 +37,7 @@
     "stepsTitle": "Steps",
     "problemsTitle": "Common problems",
     "fallbackTitle": "If the site does not work",
-    "fallbackPrint": "You can print the complaint letter or the incident log from here. Write on the top: Date the website failed, and the date.",
+    "fallbackPrint": "You can print the complaint letter or the incident log from here. Write at the top: “Date the website failed”, and the date.",
     "linksTitle": "Other pages on this site",
     "relatedTitle": "Read next",
     "safetyTitle": "Stay safe",
@@ -48,7 +48,8 @@
     "safetyOtp": "Never share a code sent to your phone with a caller.",
     "safetyClose": "The official website opens in its own tab. Close that tab too when you are done.",
     "checked": "Steps checked on {date}. Sites change, so a button may look different.",
-    "sourcesTitle": "Sources"
+    "sourcesTitle": "Sources",
+    "under18Label": "Under {safetyAdultAge} in the picture?"
   },
   "platforms": {
     "title": "Report on the app itself",
@@ -124,6 +125,14 @@
         "track": "Track your complaint",
         "social": "Report abuse to social media",
         "anonymous": "Report anonymously"
+      },
+      "stepLabels": {
+        "open": "Open the site",
+        "read": "Read the notice",
+        "register": "Register with your phone",
+        "fill": "Add details and files",
+        "save": "Save your number",
+        "track": "Track it later"
       }
     },
     "stopncii": {
@@ -137,7 +146,7 @@
       },
       "ready": {
         "who": "You are the person in the picture, and you were {safetyAdultAge} or older in it",
-        "file": "The picture or video on your device. Nude, semi nude or sexual, real or fake",
+        "file": "The picture or video on your device. Nude, semi-nude or sexual, real or fake",
         "note": "A safe place to write down a case number and PIN"
       },
       "steps": {
@@ -168,6 +177,13 @@
       },
       "links": {
         "create": "Create your case"
+      },
+      "stepLabels": {
+        "open": "Open the site",
+        "agree": "Read, then agree",
+        "choose": "Choose your files",
+        "save": "Save number and PIN",
+        "check": "Check it later"
       }
     },
     "takeitdown": {
@@ -201,6 +217,12 @@
       "fallbacks": {
         "child": "Call {tel_child} and tell a trusted adult.",
         "police": "Go to any police station with a trusted adult. Do not copy or forward the picture."
+      },
+      "stepLabels": {
+        "open": "Open the site",
+        "answer": "Answer the questions",
+        "choose": "Choose the file",
+        "after": "Do not share it after"
       }
     },
     "shebox": {
@@ -217,7 +239,7 @@
         "proof": "Files in PDF, JPEG or PNG, up to {officialShMb} MB each"
       },
       "steps": {
-        "banner": "Close the pop up banner and the cookie bar.",
+        "banner": "Close the pop-up banner and the cookie bar.",
         "start": "Press Register Your Complaint, then Proceed.",
         "fill": "Fill in each part and press Next.",
         "otp": "Enter the code sent to your mobile. It works for {officialShOtpMinutes} minutes.",
@@ -236,6 +258,13 @@
       "fallbacks": {
         "ic": "Give a written complaint straight to the Internal Committee at work.",
         "lc": "Or give it to the Local Committee through the district office."
+      },
+      "stepLabels": {
+        "banner": "Close the pop-ups",
+        "start": "Start your complaint",
+        "fill": "Fill in each part",
+        "otp": "Enter the code",
+        "save": "Save the reference number"
       }
     },
     "ncw": {
@@ -270,8 +299,15 @@
         }
       },
       "fallbacks": {
-        "call": "Call {tel_ncw}. If it fails, use the other number under Call not connecting.",
+        "call": "Call {tel_ncw}. If it fails, use the other number under “Call not connecting?”.",
         "email": "Or email {officialNcwEmail}."
+      },
+      "stepLabels": {
+        "open": "Open the form",
+        "you": "Your details first",
+        "other": "Then the other person",
+        "picture": "Type the picture text",
+        "save": "Save the complaint number"
       }
     }
   }

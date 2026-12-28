@@ -26,6 +26,7 @@ export function GET() {
   ];
   const audio = path.join(process.cwd(), 'public', 'audio');
   const files = fs.existsSync(audio) ? fs.readdirSync(audio).map((f) => `/audio/${f}`) : [];
-  // Search text for offline search.
-  return Response.json({ pages: [...new Set(pages)], files: [...files, '/search-index/en.json'] });
+  const icons = ['icon-192', 'icon-512', 'icon-maskable-512', 'apple-touch-icon'].map((i) => `/icons/${i}.png`);
+  // English search text for offline search. The worker adds her language and its manifest.
+  return Response.json({ pages: [...new Set(pages)], files: [...files, ...icons, '/search-index/en.json'] });
 }

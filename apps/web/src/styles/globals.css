@@ -1,8 +1,13 @@
 @import 'tailwindcss';
 @import './tokens.css';
+@import './motion.css';
 
 /* Languages with long words: layouts stack or shrink. */
 @custom-variant long (&:lang(ta), &:lang(ml));
+/* "Get help now" is too long to share the header with the site name. */
+@custom-variant slim (&:lang(ml), &:lang(te), &:lang(ta), &:lang(kn));
+/* At 16px the pill still leaves too little for the name on a narrow phone. */
+@custom-variant tight (&:lang(bn), &:lang(or), &:lang(as));
 
 /* Tokens as Tailwind utilities: bg-accent-fill, bg-emergency, border-line-control, shadow-help... */
 @theme inline {
@@ -23,6 +28,8 @@
   --color-on-fill: var(--on-fill);
   --color-teal: var(--teal);
   --color-teal-soft: var(--teal-soft);
+  --color-art-ground: var(--art-ground);
+  --color-art-ground-calm: var(--art-ground-calm);
   --color-emergency: var(--emergency);
   --color-on-emergency: var(--on-emergency);
   --color-cat-4: var(--cat-4);
@@ -58,7 +65,12 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 130px;
+    scroll-padding-top: 80px;
+  }
+  @media (min-width: 64rem) {
+    html {
+      scroll-padding-top: 100px;
+    }
   }
 
   body {
@@ -81,8 +93,15 @@
   svg {
     flex-shrink: 0;
   }
-  [dir='rtl'] svg[data-flip] {
+  [dir='rtl'] svg[data-flip],
+  [dir='rtl'] svg.mir {
     scale: -1 1;
+  }
+  /* A tick must not turn around with its picture. */
+  [dir='rtl'] svg.mir .keep {
+    transform: scaleX(-1);
+    transform-box: fill-box;
+    transform-origin: center;
   }
 
   /* Indian scripts and Urdu stand taller than Latin letters. */
@@ -210,13 +229,12 @@
   }
 
   /*
-   * Rise: pages, steps and messages fade in and move up a little. Runs once,
-   * never loops, only transform and opacity. `--i` staggers a group by 60 ms.
-   * Not on "I feel unsafe" (page-shell.tsx leaves the class out there).
+   * Rise: only for what changes after a choice, sheets, menus and the toast.
+   * Page text is fully visible on first paint.
    */
   @media (prefers-reduced-motion: no-preference) {
     .rise {
-      animation: rise var(--dur-rise) var(--ease-rise) calc(var(--i, 0) * 60ms) backwards;
+      animation: rise var(--dur-rise) var(--ease-rise) backwards;
     }
     details.fold {
       interpolate-size: allow-keywords;
@@ -289,7 +307,7 @@
     max-height: 85dvh;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 0;
+    padding: 0 0 env(safe-area-inset-bottom);
     border: 0;
     border-radius: 24px 24px 0 0;
     background: var(--paper);
@@ -454,6 +472,8 @@
     --accent-deep: #9b4526;
     --emergency: #fff;
     --on-emergency: #2a2420;
+    --art-ground: #f5e6db;
+    --art-ground-calm: #e1ecec;
   }
   .no-print,
   [data-noprint] {

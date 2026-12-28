@@ -1,7 +1,7 @@
 {
   "_meta": { "kind": "ui", "complete": true, "reviewed": false },
   "title": "Search",
-  "intro": "Type a few words. The search runs on your device and what you type is not saved or sent.",
+  "intro": "Type a few words. The search runs on your device, and what you type is not saved or sent.",
   "label": "Search all help",
   "placeholder": "For example: late period",
   "results": "{count, plural, one {# result} other {# results}}",

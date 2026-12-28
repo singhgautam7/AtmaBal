@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import { IconChevronRight, IconPhone } from '@/components/icons';
+import { IconPhone } from '@/components/icons';
 import { cn } from '@/lib/cn';
 
-/** "Get help now". On every page. */
+/** "Get help now". On every page. `pill` sits in the header, `button` on the breathing player. */
 export function GetHelpLink({
   locale,
   label,
@@ -11,7 +11,7 @@ export function GetHelpLink({
 }: {
   locale: string;
   label: string;
-  shape: 'strip' | 'button';
+  shape: 'pill' | 'button';
   className?: string;
 }) {
   return (
@@ -19,16 +19,15 @@ export function GetHelpLink({
       href={`/${locale}/unsafe/`}
       data-noprint
       className={cn(
-        'press items-center rounded-lg bg-emergency font-bold leading-tight text-on-emergency',
-        shape === 'strip'
-          ? 'flex min-h-[50px] gap-2.5 px-4 text-[18px] long:text-[16px]'
-          : 'h-16 gap-3 ps-[22px] pe-[26px] text-[19px] shadow-help',
+        'press items-center bg-emergency font-bold leading-tight text-on-emergency',
+        shape === 'pill'
+          ? 'flex min-h-12 flex-none gap-2 whitespace-nowrap rounded-pill px-4 text-[16px] slim:text-[14px]'
+          : 'h-16 gap-3 rounded-lg ps-[22px] pe-[26px] text-[19px] shadow-help',
         className,
       )}
     >
-      <IconPhone size={21} strokeWidth={2} />
-      <span className="flex-1">{label}</span>
-      {shape === 'strip' && <IconChevronRight strokeWidth={2.2} />}
+      <IconPhone size={shape === 'pill' ? 19 : 21} strokeWidth={2} />
+      <span>{label}</span>
     </Link>
   );
 }

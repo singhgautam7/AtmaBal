@@ -1,13 +1,31 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { IconChevronLeft } from '@/components/icons';
+import { useEffect, useRef, useState, type ComponentType } from 'react';
+import {
+  IconBrief,
+  IconCar,
+  IconChevronLeft,
+  IconFlask,
+  IconGirl,
+  IconHome,
+  IconImagelock,
+  IconNo,
+  IconQuestion,
+  IconRing,
+  IconRoute,
+  IconShield,
+  IconSteps,
+  IconStreet,
+  IconTick,
+  IconWind,
+  type IconProps,
+} from '@/components/icons';
 import { ReviewLabel } from '@/components/tools/review-banner';
 import { Button, ButtonLink } from '@/components/ui/button';
 import { CallButton } from '@/components/ui/call-button';
 import { Card } from '@/components/ui/card';
 import type { LinkItem } from '@/components/ui/link-list';
-import { SCENARIOS } from '@/data/options';
+import { SCENARIOS, type Scenario } from '@/data/options';
 import { useT } from '@/i18n/client';
 import { cn } from '@/lib/cn';
 import { Outcome, type Answers } from './outcome';
@@ -16,6 +34,26 @@ const WHEN = ['after', 'before', 'unsure'] as const;
 const SAFE = ['yes', 'no', 'skip'] as const;
 const POSTURE = ['act', 'understand'] as const;
 const STEPS = 4;
+
+/** Questions about dates and safety have none: those are clearer as words. */
+const WHAT_ICONS: Record<Scenario, ComponentType<IconProps>> = {
+  rape: IconShield,
+  home: IconHome,
+  dowry: IconRing,
+  work: IconBrief,
+  stalking: IconRoute,
+  image_abuse: IconImagelock,
+  street: IconStreet,
+  acid: IconFlask,
+  kidnapping: IconCar,
+  trafficking: IconNo,
+  pocso: IconGirl,
+  unsure: IconQuestion,
+};
+const ICONS: Partial<Record<keyof Answers, Partial<Record<string, ComponentType<IconProps>>>>> = {
+  what: WHAT_ICONS,
+  posture: { act: IconSteps, understand: IconWind },
+};
 
 type Props = { locale: string; links: Record<string, LinkItem> };
 
@@ -41,25 +79,33 @@ export function OptionsForm({ locale, links }: Props) {
   const radios = <K extends keyof Answers>(key: K, ids: readonly NonNullable<Answers[K]>[], label: string) => (
     <fieldset className="flex flex-col gap-2.5">
       <legend className="sr-only">{label}</legend>
-      {ids.map((id) => (
-        <label
-          key={id}
-          className={cn(
-            'press flex min-h-[56px] cursor-pointer items-center gap-3 rounded-lg border px-4 py-2 text-[17px] font-semibold leading-snug',
-            answers[key] === id ? 'border-accent-fill bg-accent-soft' : 'border-line-control bg-surface',
-          )}
-        >
-          <input
-            type="radio"
-            name={key}
-            autoComplete="off"
-            checked={answers[key] === id}
-            onChange={() => setAnswers((a) => ({ ...a, [key]: id }))}
-            className="h-5 w-5 flex-none accent-accent"
-          />
-          {t(`${key}.${id}`)}
-        </label>
-      ))}
+      {ids.map((id) => {
+        const Picture = ICONS[key]?.[id];
+        const chosen = answers[key] === id;
+        return (
+          <label
+            key={id}
+            className={cn(
+              'press relative flex min-h-[56px] cursor-pointer items-center gap-3 rounded-lg border px-4 py-2 text-[17px] font-semibold leading-snug has-[:focus-visible]:[outline:3px_solid_var(--focus-ring)] has-[:focus-visible]:outline-offset-4',
+              // 1 px border and 1.5 px shadow: 2.5 px of ink without moving anything.
+              chosen ? 'border-ink bg-accent-soft shadow-[0_0_0_1.5px_var(--ink)]' : 'border-line-control bg-surface',
+            )}
+          >
+            <input
+              type="radio"
+              name={key}
+              autoComplete="off"
+              checked={chosen}
+              onChange={() => setAnswers((a) => ({ ...a, [key]: id }))}
+              // Unseen but over the whole row, so it is what gets tapped.
+              className="absolute inset-0 cursor-pointer appearance-none opacity-0"
+            />
+            {Picture && <Picture size={24} className="flex-none text-accent-deep" />}
+            <span className="min-w-0 flex-1">{t(`${key}.${id}`)}</span>
+            {chosen && <IconTick size={22} className="flex-none" />}
+          </label>
+        );
+      })}
     </fieldset>
   );
 

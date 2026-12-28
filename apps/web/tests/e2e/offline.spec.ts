@@ -18,5 +18,6 @@ test('safety pages open with no network', async ({ page, context }) => {
     await page.goto(route);
     await expect(page.locator('h1'), route).not.toHaveText(offline);
     await expect(page.locator('h1'), route).toBeVisible();
+    if (route.includes('pain')) await expect(page.locator('main svg[viewBox="0 0 96 96"]').first()).toBeVisible();
   }
 });
