@@ -21,3 +21,21 @@ test('what she types is not stored or sent', async ({ page, context }) => {
   expect(outside).toEqual([]);
   expect(sends).toEqual([]);
 });
+
+test('a script from another site cannot run, even if the host adds one', async ({ page }) => {
+  // The browser refuses it before anything leaves the device.
+  const refused = page.waitForEvent('requestfailed', (r) => r.url().includes('cloudflareinsights'));
+  await page.goto('/en/body/abortion/');
+  const blocked = await page.evaluate(
+    () =>
+      new Promise((done) => {
+        document.addEventListener('securitypolicyviolation', (e) => done(e.effectiveDirective), { once: true });
+        const s = document.createElement('script');
+        s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        s.onload = () => done('it ran');
+        document.head.append(s);
+      }),
+  );
+  expect(blocked).toBe('script-src-elem');
+  expect((await refused).failure()?.errorText).toBe('csp');
+});

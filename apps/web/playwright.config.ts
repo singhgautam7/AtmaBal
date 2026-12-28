@@ -7,7 +7,7 @@ export default defineConfig({
   workers: 4,
   reporter: 'list',
   webServer: {
-    command: 'python3 -m http.server 3222 -d out',
+    command: 'python3 tests/serve.py 3222',
     url: 'http://localhost:3222/en/',
     reuseExistingServer: true,
   },
